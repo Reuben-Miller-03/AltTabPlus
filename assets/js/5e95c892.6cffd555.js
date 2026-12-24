@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkalttabplus_website=self.webpackChunkalttabplus_website||[]).push([["1668"],{6569(e,s,a){a.r(s),a.d(s,{default:()=>p});var t=a(4848);a(6540);var r=a(4164),u=a(4308),l=a(8287),c=a(2831),n=a(816);function p(e){return(0,t.jsx)(u.e3,{className:(0,r.A)(l.G.wrapper.docsPages),children:(0,t.jsx)(n.A,{children:(0,c.v)(e.route.routes)})})}}}]);

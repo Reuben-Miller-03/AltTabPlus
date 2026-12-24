@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkalttabplus_website=self.webpackChunkalttabplus_website||[]).push([["773"],{9076(e){e.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"changelog"}')}}]);
