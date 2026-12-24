@@ -11,15 +11,11 @@ There are two versions of the same app. Pick one:
 
 Both need Windows 11 (Windows 10 21H2 or later should work) and about 70 MB of disk space. Everything else they need is included.
 
-There are files for two kinds of processor. **x64** is right for most PCs (Intel and AMD). Take **arm64** for a PC with an Arm processor, such as a Snapdragon laptop: Settings > System > About says "ARM-based processor" under **System type**.
-
-:::note
-The arm64 files are new and haven't been tried on a real Arm PC yet. If something is wrong, try the x64 ones: Windows 11 on Arm runs those as well.
-:::
+The files are for **x64** PCs (Intel and AMD). An Arm version is built from the same code but hasn't been tried on a real Arm PC, so the beta doesn't include it; Windows 11 on Arm can run x64 apps.
 
 ## Install it
 
-1. Download `AltTabPlus-<version>-setup-x64.exe` (or `-setup-arm64.exe`) from the [Download](/download) page (it links to the project's GitHub releases).
+1. Download `AltTabPlus-<version>-setup-x64.exe` from the [Download](/download) page (it links to the project's GitHub releases).
 2. Run it, allow it to make changes, and choose **Install**. Leave **Start when I sign in to Windows** ticked to have it there every time.
 3. The [welcome steps](first-run.mdx) appear the first time.
 
@@ -29,9 +25,15 @@ The installed app runs as administrator, so it works whatever is in front. Windo
 
 For scripts, `--quiet` installs without questions; add `--no-startup` to leave out starting at sign-in and `--no-launch` to not start it afterwards.
 
+## The SmartScreen warning
+
+The beta isn't signed with a paid certificate, so Windows may show "Windows protected your PC" when you run it. To be sure the file is the one published, compare its SHA-256 with the `.sha256` file on the release page first ([how](/download#check-the-download)). Then choose **More info** and **Run anyway**.
+
+Antivirus programs can also be wary of a new app that watches the keyboard, which is how AltTab+ sees <Keys combo="Alt+Tab" />. [Privacy](../../help/privacy.mdx) says what it keeps and sends.
+
 ## Use the portable zip
 
-1. Download `AltTabPlus-<version>-portable-x64.zip` (or `-portable-arm64.zip`) from the same page.
+1. Download `AltTabPlus-<version>-portable-x64.zip` from the same page.
 2. Unzip it into a folder of your own, for example `C:\Tools\AltTabPlus`. Keep the folder: the app runs from it.
 3. Run `AltTabPlus_UI.exe`.
 

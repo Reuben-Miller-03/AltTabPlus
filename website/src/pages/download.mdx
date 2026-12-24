@@ -9,15 +9,15 @@ AltTab+ is a free app for Windows 11. Install it, or run it from a folder.
 
 :::note
 
-No version has been released yet. The current development version is 0.12.0; the [changelog](/changelog) lists what's in it. Until the first release you can [build it yourself](#build-it-yourself).
+The current version is **0.12.0, a beta**. The [changelog](/changelog/0.12.0) lists what's in it and its known issues. Its files aren't signed yet, so [Windows may warn you](/documentation/get-started/install#the-smartscreen-warning) when you run them.
 
 :::
 
 ## Get it
 
 <Cards>
-<Card href="https://github.com/Reuben-Miller-03/AltTabPlus/releases/latest" title="Installer">`AltTabPlus-<version>-setup-x64.exe` (or `-arm64`): works over administrator windows and updates itself.</Card>
-<Card href="https://github.com/Reuben-Miller-03/AltTabPlus/releases/latest" title="Portable zip">`AltTabPlus-<version>-portable-x64.zip` (or `-arm64`): unzip and run, nothing is installed.</Card>
+<Card href="https://github.com/Reuben-Miller-03/AltTabPlus/releases/latest" title="Installer">`AltTabPlus-<version>-setup-x64.exe`: works over administrator windows and updates itself.</Card>
+<Card href="https://github.com/Reuben-Miller-03/AltTabPlus/releases/latest" title="Portable zip">`AltTabPlus-<version>-portable-x64.zip`: unzip and run, nothing is installed.</Card>
 <Card href="/changelog" title="What's new">The changelog, version by version.</Card>
 </Cards>
 
@@ -25,7 +25,7 @@ No version has been released yet. The current development version is 0.12.0; the
 
 | | |
 |---|---|
-| Runs on | Windows 11 (Windows 10 21H2 or later should work), on x64 or Arm |
+| Runs on | Windows 11 (Windows 10 21H2 or later should work), on x64 |
 | Download | About 25 MB, everything it needs included |
 | Disk space | About 70 MB |
 | Inside | The app, the command-line tool (`AltTabPlus.Cli.exe`), the browser extension and its helper |
@@ -41,7 +41,7 @@ Get-FileHash .\AltTabPlus-0.12.0-portable-x64.zip -Algorithm SHA256
 
 ## winget (planned)
 
-Once a release is out, AltTab+ will be submitted to the Windows Package Manager. It isn't there yet. When it is:
+AltTab+ will be submitted to the Windows Package Manager. It isn't there yet. When it is:
 
 ```powershell
 winget install Reuben-Miller-03.AltTabPlus

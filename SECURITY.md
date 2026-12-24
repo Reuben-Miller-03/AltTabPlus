@@ -10,7 +10,7 @@ You'll get an answer within a week. A fix goes into the next release, and the ad
 
 ## Supported versions
 
-Only the latest release gets security fixes. Nothing has been released yet; this applies from the first release on.
+Only the latest release gets security fixes.
 
 ## In scope
 

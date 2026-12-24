@@ -9,7 +9,7 @@ A fast, customisable replacement for the Windows 11 Alt+Tab switcher, built with
 ![Platform](https://img.shields.io/badge/platform-Windows%2011-blue)
 ![Language](https://img.shields.io/badge/language-C%2B%2B20-orange)
 ![UI](https://img.shields.io/badge/UI-WinUI%203-purple)
-![Architecture](https://img.shields.io/badge/architecture-x64%20%7C%20ARM64-darkgreen)
+![Architecture](https://img.shields.io/badge/architecture-x64-darkgreen)
 
 </div>
 
@@ -31,11 +31,11 @@ Press Alt+Tab as usual. AltTab+ (AltTabPlus in the code) shows your windows fast
 
 ## Get it
 
-**Nothing has been released yet**: a beta is being prepared, and until then you can [build it yourself](#building). It will come as an installer and a portable zip on the [Releases](https://github.com/Reuben-Miller-03/AltTabPlus/releases) page.
+**0.12.0 is a beta.** Download the installer or the portable zip from [Releases](https://github.com/Reuben-Miller-03/AltTabPlus/releases). The files aren't signed yet, so Windows SmartScreen may warn you; [the install guide](https://reuben-miller-03.github.io/AltTabPlus/documentation/get-started/install) explains it, and the [changelog](https://reuben-miller-03.github.io/AltTabPlus/changelog/0.12.0) lists the known issues.
 
-For the portable zip, unzip it anywhere and run `AltTabPlus_UI.exe`. It lives in the notification area; click its icon for Settings. The portable build keeps its settings in a `data` folder next to the exe.
+The installer works over administrator windows and updates itself. For the portable zip, unzip it anywhere and run `AltTabPlus_UI.exe`. It lives in the notification area; click its icon for Settings. The portable build keeps its settings in a `data` folder next to the exe.
 
-Requires Windows 11 (Windows 10 21H2 or later should work) on x64 or ARM64.
+Requires Windows 11 (Windows 10 21H2 or later should work) on x64.
 
 ## Roadmap
 

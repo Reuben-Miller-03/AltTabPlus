@@ -7,6 +7,7 @@ const sidebars: SidebarsConfig = {
   changelog: [
     {type: 'doc', id: 'index', label: 'All versions'},
     {type: 'doc', id: 'unreleased', label: 'Unreleased'},
+    '0.12.0',
     '0.11.0',
     '0.10.0',
     '0.9.0',

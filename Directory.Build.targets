@@ -12,7 +12,10 @@
       <!-- "Structure was padded due to alignment specifier": deliberate in anything that holds a
            cache-line aligned queue (Common/Queues.h), and it depends on the platform. -->
       <DisableSpecificWarnings>4324;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <!-- /d1trimfile: source paths kept in the exes (logs, asserts) start at the repository, so
+           they don't name the PC's user. The tests find the repository's files by theirs. -->
       <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AdditionalOptions Condition="'$(MSBuildProjectName)' != 'AltTabPlus.Tests'">%(AdditionalOptions) /d1trimfile:"$(AltTabPlusRoot.TrimEnd('\'))"</AdditionalOptions>
       <PreprocessorDefinitions>UNICODE;_UNICODE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <!-- src/ holds the engine libraries; include them as "AltTabPlus.Common/Log.h". -->
       <AdditionalIncludeDirectories>$(AltTabPlusRoot)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -20,6 +23,10 @@
       <PreprocessorDefinitions>SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions>ATP_VERSION_MAJOR=$(AltTabPlusVersionMajor);ATP_VERSION_MINOR=$(AltTabPlusVersionMinor);ATP_VERSION_PATCH=$(AltTabPlusVersionPatch);%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <Link>
+      <!-- An exe names its .pdb by file name only, not by the folder it was built in. -->
+      <AdditionalOptions>%(AdditionalOptions) /PDBALTPATH:%25_PDB%25</AdditionalOptions>
+    </Link>
   </ItemDefinitionGroup>
 
   <!-- Engine-side projects: strict warnings. The WinUI app is excluded because its XAML-generated code is not /W4 clean. -->
