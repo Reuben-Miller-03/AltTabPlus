@@ -1,0 +1,39 @@
+# Files and folders
+
+## The settings folder
+
+`%LOCALAPPDATA%\AltTabPlus` unless you moved it on the [System](../documentation/settings/system.mdx#backup-and-restore) page, or `data\` next to the exe in a [portable](../documentation/get-started/install.mdx#fully-portable) copy. **Open settings folder** (tray menu or settings window) opens it.
+
+| File or folder | What it holds | Format |
+|---|---|---|
+| `settings.json` | Your settings: only the ones you changed. | [Settings reference](settings/index.mdx), [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/settings.schema.json) |
+| `themes\<name>.json` | Your themes. | [Themes](file-formats/themes.mdx), [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/theme.schema.json) |
+| `layouts\<name>.json` | Your layouts. | [Layouts](file-formats/layouts.mdx), [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/layout.schema.json) |
+| `keymaps\<name>.json` | Your keymaps. | [Keymaps](file-formats/keymaps.mdx), [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/keymap.schema.json) |
+| `components\<name>.json` | Card parts saved from the layout designer. | [Layouts](file-formats/layouts.mdx) |
+| `rules.json` | [Per-app rules](../documentation/customize/rules.mdx). | [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/rules.schema.json) |
+| `profiles.json` | [Profiles](../documentation/customize/profiles.mdx). | [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/profiles.schema.json) |
+| `presets.json` | [Switcher presets](../documentation/use/presets-workspaces.mdx#switcher-presets). | [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/presets.schema.json) |
+| `workspaces.json` | [Workspaces](../documentation/use/presets-workspaces.mdx#workspaces). | [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/workspaces.schema.json) |
+| `packages\<id>\` | Installed [packages](../documentation/customize/packages.mdx) (read-only). | [schema](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/package.schema.json) |
+| `canvas.json` | Where you put cards in the Canvas layout. | |
+| `*.invalid.json` | A file that couldn't be read at all, kept for you to fix; the last good version is used meanwhile. | |
+
+## On each PC
+
+These stay in `%LOCALAPPDATA%\AltTabPlus` even if the settings folder moves:
+
+| File or folder | What it holds |
+|---|---|
+| `logs\` | `AltTabPlus.log`. How much goes in it: **Log detail** on the [System › Advanced](../documentation/settings/system.mdx#advanced) page. |
+| `crashes\` | Crash dumps, if AltTab+ ever crashes. |
+| `search-history.json` | What search has learned from what you pick. |
+| `history.json` | Recently closed windows, only with **Remember closed windows after a restart** on. |
+| `last-update-check.txt` | When the update check last ran. |
+
+## Editing files by hand
+
+- Files saved from Settings link their JSON Schema (`"$schema"`), so VS Code completes and checks them. The schemas are in the repository's `schemas` folder (linked above).
+- Comments (`//`, `/* */`) are allowed.
+- Changes apply as soon as you save. A file with problems never breaks the switcher: bad values are skipped or replaced by defaults, and the settings window lists what's wrong.
+- [Privacy](../help/privacy.mdx) says which of these files can hold window titles and how to clear them.

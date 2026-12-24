@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themes or layouts as picture tiles: a couple of rows, and the rest behind Show all. -->
+<UserControl
+    x:Class="AltTabPlus_UI.LookPicker"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    IsTabStop="False">
+
+    <StackPanel Spacing="4">
+        <GridView
+            x:Name="Tiles"
+            Margin="0,4,0,0"
+            ItemContainerStyle="{StaticResource SettingsLookTileStyle}"
+            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+            ScrollViewer.VerticalScrollMode="Disabled"
+            SelectionChanged="OnSelectionChanged"
+            SelectionMode="Single"
+            SizeChanged="OnSizeChanged" />
+        <HyperlinkButton x:Name="AllLink" Click="OnShowAll" Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

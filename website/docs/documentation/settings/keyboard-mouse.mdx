@@ -1,0 +1,46 @@
+import Settings from '../../_partials/settings/keyboard-mouse.mdx';
+
+# Keyboard & mouse
+
+Shortcuts, hint keys, the mouse, touch and controllers.
+
+<Screenshot src="settings/light/03-Keyboard---mouse.png" dark="settings/dark/03-Keyboard---mouse.png" alt="The Keyboard & mouse page" />
+
+## Keyboard
+
+The shortcuts most people change are at the top, drawn as keys: opening the switcher, switching within an app, and opening it so it stays open. Click the keys to change or remove a shortcut; **+** adds another.
+
+- **Shortcut set** is the keymap to start from: **Windows** (the default), **Vim** (h/j/k/l move; those letters then don't search), **Emacs-ish** or **macOS-like** (the Win key as Cmd). The [command reference](../../reference/commands/index.mdx) lists what each one changes.
+- **All shortcuts** opens a page with every action. See [below](#all-shortcuts).
+- **Win+Tab opens the switcher too** takes <Keys combo="Win+Tab" /> from Windows' Task View.
+- **Hint keys** show letters on each window after pressing <Keys combo=";" />, every time, or never. Open the card for the letters used.
+
+## All shortcuts
+
+Every action with its shortcuts, grouped into **Anywhere** (they work in every app, except the ones that keep Windows' Alt+Tab) and **While the switcher is open**. Search by action or by key, or tick **Has a shortcut** to see only the ones that have one.
+
+- Click **+** next to an action, or its keys to change them, and press the keys you want. Conflicts with another shortcut, or with one of Windows' own, are shown before anything is changed. Some keys (<Keys combo="Win+L" />, <Keys combo="Ctrl+Alt+Delete" />) are reserved by Windows and can't be used.
+- Changing a shortcut makes your own copy of the set and switches to it.
+- Caps Lock can be used as a modifier (<Keys combo="Caps Lock+Tab" />); tapping it on its own still toggles it.
+
+<Screenshot src="settings/light/03-Keyboard---mouse--All-shortcuts.png" dark="settings/dark/03-Keyboard---mouse--All-shortcuts.png" alt="Keyboard & mouse › All shortcuts" />
+
+### Apps
+
+**Add an app shortcut…** picks a program and a shortcut. Pressing it brings that app up, pressing it again cycles through its windows, and if the app isn't running it starts it.
+
+### Switchers of your own
+
+**Add a switcher** adds one with its own shortcut, layout, theme, list and order. See [Presets and workspaces](../use/presets-workspaces.mdx#switcher-presets).
+
+## Mouse
+
+**Hot corner**, **Screen edge** and **Side button** open the switcher with the mouse; **Select by hovering** selects the card under the pointer. See [The mouse](../use/mouse.mdx).
+
+## Touch and controller
+
+**Touchpad swipe**, **Touch screen swipe** and **Game controller** open the switcher without a keyboard. One your PC can't use is greyed out and says why. Windows' own three- and four-finger gestures need turning off for the swipes. See [Touchpad, touch, pen and controller](../use/touch-controller.mdx).
+
+## Every setting on this page
+
+<Settings />

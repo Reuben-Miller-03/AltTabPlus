@@ -1,0 +1,11 @@
+namespace AltTabPlus_UI
+{
+    // The settings window's XAML (SettingsShell.xaml). The controller is
+    // AltTabPlus::UI::SettingsWindow, which reaches the named elements through the
+    // implementation class. UI thread only.
+    [default_interface]
+    runtimeclass SettingsShell : Microsoft.UI.Xaml.Window
+    {
+        SettingsShell();
+    }
+}

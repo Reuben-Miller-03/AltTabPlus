@@ -1,0 +1,85 @@
+namespace AltTabPlus_UI
+{
+    // One setting from the settings registry as the settings window shows it: the view model
+    // behind a card in SettingsShell.xaml. Kind picks the template (SettingTemplateSelector):
+    // "toggle", "number", "percent" (a slider), "duration" (named amounts, or Custom in seconds),
+    // "choice", "text", "tick" (a tick box in a "group" card), "action" (a button), "section" for a
+    // heading between groups of settings (only Header is set), or "page" for a card that opens a
+    // page inside this one (Header, Description, Glyph; Open() goes there). Editing a value property reports the new
+    // value to the settings window, which validates and saves it. UI thread only.
+    runtimeclass SettingItem : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        String Key{ get; };
+        String Kind{ get; };
+        Microsoft.UI.Xaml.Thickness HeadingMargin{ get; }; // a section heading's
+        String Header{ get; };
+        String Description{ get; };
+        String Note{ get; };
+        // A Segoe Fluent Icons glyph for the card, or empty.
+        String Glyph{ get; };
+
+        // Settings shown inside this card, which then opens like a drop-down (null when none).
+        Windows.Foundation.Collections.IObservableVector<Object> Children{ get; };
+        // Shown inside another setting's card.
+        Boolean IsChild{ get; };
+        // The card is open (a search jumped to one of its settings opens it).
+        Boolean IsExpanded;
+        // False greys the card out (its parent switch is off).
+        Boolean IsAvailable{ get; };
+
+        // The value, through the property that matches Kind.
+        Boolean IsOn;
+        // "On" or "Off", shown beside the switch.
+        String StateText{ get; };
+        Double Number;
+        Int32 SelectedIndex;
+        String Text;
+
+        Double Minimum{ get; };
+        Double Maximum{ get; };
+        Windows.Foundation.Collections.IObservableVector<Object> Choices{ get; };
+
+        // Differs from the default: the card shows "Reset".
+        // Percent: "125%", beside the slider.
+        String NumberText{ get; };
+        // Duration: Custom is chosen, and the amount in seconds.
+        Boolean IsCustom{ get; };
+        Double Seconds;
+        // Tick: IsOn as a tick box wants it.
+        Windows.Foundation.IReference<Boolean> IsTicked;
+        // How it's going, before the control: "Working", "2 of 7 on". May be empty.
+        String Status{ get; };
+        // New and little tried: a "Preview" label by the name.
+        String Badge{ get; };
+        // Action: the button's text.
+        String ButtonText{ get; };
+        // Action: greyed out after a click that can only be done once.
+        Boolean CanPress{ get; };
+
+        Boolean IsModified{ get; };
+        void Reset();
+
+        // A "page" card: the glyph at its end (a chevron, or "opens outside the app"), and going there.
+        String Trailing{ get; };
+        void Open();
+    }
+
+    // Picks the card template for a SettingItem by its Kind.
+    runtimeclass SettingTemplateSelector : Microsoft.UI.Xaml.Controls.DataTemplateSelector
+    {
+        SettingTemplateSelector();
+        Microsoft.UI.Xaml.DataTemplate Toggle;
+        Microsoft.UI.Xaml.DataTemplate Number;
+        Microsoft.UI.Xaml.DataTemplate Choice;
+        Microsoft.UI.Xaml.DataTemplate Text;
+        Microsoft.UI.Xaml.DataTemplate List;
+        Microsoft.UI.Xaml.DataTemplate Percent;
+        Microsoft.UI.Xaml.DataTemplate Duration;
+        Microsoft.UI.Xaml.DataTemplate Tick;
+        Microsoft.UI.Xaml.DataTemplate Group;
+        Microsoft.UI.Xaml.DataTemplate Action;
+        Microsoft.UI.Xaml.DataTemplate Section;
+        Microsoft.UI.Xaml.DataTemplate Page;
+    }
+
+}

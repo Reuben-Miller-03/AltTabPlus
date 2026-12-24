@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "tidewater",
+  "displayName": "Tidewater",
+  "basedOn": "light",
+  "mode": "light",
+  "colors": {
+    "overlayBackground": "#F2F7F9",
+    "overlayBorder": "#C9DCE3",
+    "cardBackground": "#F2F7F9",
+    "cardHover": "#E3EEF2",
+    "cardSelected": "#D3E6EE",
+    "cardBorder": "#C9DCE3",
+    "selectedOutline": "#1F6F8B",
+    "textPrimary": "#10303B",
+    "textSecondary": "#3F6370",
+    "matchHighlight": "#0B5A75",
+    "searchBackground": "#FFFFFF",
+    "searchText": "#10303B",
+    "searchPlaceholder": "#5D7C87",
+    "hintBackground": "#1F6F8B",
+    "hintText": "auto"
+  },
+  "backdrop": { "type": "mica" },
+  "shape": { "overlayRadius": 10, "cardRadius": 6 }
+}

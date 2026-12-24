@@ -1,0 +1,22 @@
+# Keymaps
+
+A keymap says which keys do what. The built-in ones are `windows` (the [defaults](../commands/index.mdx)), `vim`, `emacs` and `macos`; yours go in `keymaps/<name>.json`.
+
+```json title="keymaps/mine.json"
+{
+  "version": 1,
+  "name": "mine",
+  "basedOn": "windows",
+  "bindings": [
+    { "keys": "CapsLock+Tab", "command": "switcher.open" },
+    { "keys": "Ctrl+Shift+T", "command": "app.focus:C:\\Program Files\\WindowsApps\\...\\WindowsTerminal.exe" }
+  ],
+  "remove": ["Ctrl+Q"]
+}
+```
+
+- `keys`: modifiers then a key, joined with `+`. Modifiers are `Ctrl`, `Alt`, `Shift`, `Win`, each optionally `Left…`/`Right…` (`LeftAlt+Tab`). A non-modifier can be held like one (`CapsLock+Tab`); tapped alone it still does its usual job. Key names include letters, digits, `F1`–`F24`, `Tab`, `Enter`, `Escape`, `Space`, `Backspace`, `Delete`, arrows, `Home`, `End`, `PageUp`, `PageDown`, `Backtick`, `Semicolon`, `Slash` and the other punctuation by name. Punctuation names mean a position on a US keyboard, so `Backtick` is the key left of 1 on every layout (`^` on German).
+- `command`: a command id. [Keyboard & mouse › All shortcuts](../../documentation/settings/keyboard-mouse.mdx#all-shortcuts) and the [command reference](../commands/index.mdx) list them all; `?` in the switcher shows what's bound. Commands with a target: `app.focus:<exe path or Store app ID>` brings up (or starts) that app, `profile.set:<name>` uses a profile, `switcher.open:<preset>` opens a switcher preset (below), `workspace.restore:<name>` restores a workspace (below), `window.moveToMonitor:<n>` moves the selected window to monitor n (while open), `desktop.goto:<n>` goes to virtual desktop n, and `plugin.run:<plugin>.<action>` runs a plugin's action ([plugins](../scripting/plugins.mdx); the binding waits until the plugin is running).
+- `remove` takes away bindings inherited from `basedOn`.
+- Shortcuts that open the switcher work anywhere; the rest work only while it's open. While it's open, unmodified letters are left for search unless you bind them (as `vim` does with h/j/k/l).
+- Problems are reported, not fatal: unknown commands, two bindings for the same keys, and keys Windows reserves (<Keys combo="Win+L" />, <Keys combo="Ctrl+Alt+Delete" />) are skipped. Overriding a Windows shortcut such as <Keys combo="Win+Tab" /> is allowed, with a warning.

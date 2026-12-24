@@ -1,0 +1,72 @@
+namespace AltTabPlus_UI
+{
+    // View models for ShortcutsPage. Immutable: the page is built again after every change.
+    // The *Name properties are accessible names that say which row a button acts on.
+
+    // One chord of a command, shown as its keys; clicked to change or remove it.
+    runtimeclass ChordChip
+    {
+        String Command{ get; };
+        Int32 Index{ get; }; // in KeymapEditor::ChordsFor(Command)
+        String Text{ get; };
+        Windows.Foundation.Collections.IVector<Object> Keys{ get; }; // "Ctrl", "Alt", "Tab"
+        String ChangeName{ get; };
+    }
+
+    // A command with its chords, an add button, and Reset (back to the keymap's own chords) or
+    // Remove (an app shortcut, all of it).
+    runtimeclass ShortcutEntry
+    {
+        String Command{ get; };
+        String Title{ get; };
+        String Detail{ get; };
+        String Glyph{ get; }; // the main shortcuts have an icon, as they sit among settings
+        Windows.Foundation.Collections.IVector<Object> Chords{ get; };
+        String AddName{ get; };
+        Boolean CanReset{ get; };
+        Boolean CanRemove{ get; };
+        String RemoveName{ get; };
+    }
+
+    // A switcher preset (presets.json). LayoutIndex/ThemeIndex 0 is "As in settings".
+    runtimeclass PresetEntry
+    {
+        String Name{ get; };
+        String Title{ get; };
+        String RemoveName{ get; };
+        ShortcutEntry Shortcut{ get; };
+        Windows.Foundation.Collections.IVector<Object> Layouts{ get; };
+        Int32 LayoutIndex{ get; };
+        Windows.Foundation.Collections.IVector<Object> Themes{ get; };
+        Int32 ThemeIndex{ get; };
+        Int32 ScopeIndex{ get; };
+        Int32 SortIndex{ get; };
+        Boolean CurrentMonitor{ get; };
+        Boolean CurrentDesktop{ get; };
+        Boolean CurrentApp{ get; };
+        String RuleGroup{ get; };
+    }
+
+    // A saved workspace (workspaces.json).
+    runtimeclass WorkspaceEntry
+    {
+        String Name{ get; };
+        String Title{ get; };
+        String Detail{ get; };
+        String RestoreName{ get; };
+        String RemoveName{ get; };
+        Boolean CanRestore{ get; };
+        ShortcutEntry Shortcut{ get; };
+    }
+
+    // Shortcuts and what has one (ShortcutsPage.xaml): the main commands, every command's chords
+    // grouped by where they work, app shortcuts, switcher presets and workspaces. Each
+    // change is saved at once (a built-in keymap becomes your own "-custom" copy) and the running
+    // switcher reloads it. The settings window attaches its SettingsHost before showing it.
+    // UI thread only.
+    [default_interface]
+    runtimeclass ShortcutsPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        ShortcutsPage();
+    }
+}

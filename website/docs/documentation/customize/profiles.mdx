@@ -1,0 +1,38 @@
+# Profiles
+
+A profile is a set of setting changes with a name. It can switch on by itself when its conditions hold (Automatic), or you can pick it by hand. Use them for "Presentation" (a high-contrast theme, no previews), "Docked" (a bigger layout on the external monitor), "Battery" (no live previews) and so on.
+
+Manage them on the [Profiles](../settings/profiles.mdx) settings page.
+
+## Choosing a profile
+
+- **Automatic** (the default): the first profile whose conditions all hold is used; with none, your normal settings apply.
+- Pick one profile on the Profiles page, the tray's **Profile** menu, or with a shortcut: `profile.next` cycles through them, `profile.set:<name>` picks one, `profile.set:auto` goes back to automatic.
+- **Which profile is used now** on the Profiles page says, for every profile, why it is or isn't in use.
+
+## The profile form
+
+**Edit…** next to a profile (or **New profile from current settings…**) opens a form.
+
+**Switch on by itself when all of these hold** (leave everything empty for a profile you only choose by hand):
+
+| Condition | Choices |
+|---|---|
+| **At least / At most this many monitors** | A number. |
+| **Power** | Any, On battery, Plugged in. |
+| **From / Until** | A time window, in 24-hour time. |
+| **Presenting, full screen or do not disturb** | Any, Yes, No. |
+| **App in front** | A process name, `*` allowed. |
+| **This monitor connected** | A monitor's name, `*` allowed (e.g. `*U3419W*`). The form lists your monitors' names. |
+| **Windows in** | Any mode, Dark mode, Light mode. |
+| **Used as** | Any, A tablet, A laptop. |
+
+**A different layout on one monitor**: a monitor (by name, `*` allowed) and the layout to use there.
+
+**Workspace to restore when it becomes active**: the name of a saved [workspace](../use/presets-workspaces.mdx#workspaces).
+
+**Settings this profile changes**: **Add a setting** and **Its value in this profile**. Any setting in the [settings reference](../../reference/settings/index.mdx) can be changed.
+
+## In the file
+
+Profiles are kept in `profiles.json` (**Edit as JSON** on the Profiles page). See [the profiles format](../../reference/file-formats/rules-and-profiles.mdx) for every condition.

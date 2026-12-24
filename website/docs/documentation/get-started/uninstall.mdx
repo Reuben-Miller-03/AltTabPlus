@@ -1,0 +1,15 @@
+# Uninstall
+
+AltTab+ has no installer, so there's nothing in Windows' **Settings > Apps** to remove. Instead:
+
+1. Quit it from the tray menu (**Quit AltTabPlus**).
+2. In the app's folder, run:
+
+   ```powershell
+   .\AltTabPlus_UI.exe --uninstall
+   ```
+
+   It removes the **Start with Windows** entry, the browser extension's registration, your logs and crash dumps, what search has learned and the list of recently closed windows, and asks whether to remove your settings too. To answer in advance, add `--remove-settings` or `--keep-settings`.
+3. Delete the app's folder.
+
+Windows' own Alt+Tab is back as soon as AltTab+ quits; nothing of AltTab+ stays hooked into the keyboard. If you loaded the browser extension, remove it from your browser's extensions page too.

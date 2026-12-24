@@ -1,0 +1,72 @@
+# Tabs
+
+AltTab+ can list the tabs of File Explorer, Microsoft Edge and other apps as entries of their own, the way Windows' Alt+Tab does with Edge. A tab shows its title, the window it's in and a tab badge. Choosing it brings the window forward and selects the tab; <Keys combo="Ctrl+W" /> closes the tab. Type `tab:` (or press <Keys combo="Ctrl+Shift+T" />) to see only tabs.
+
+Everything here is set on the [Search & tabs](../settings/search-tabs.mdx#tabs) settings page.
+
+## How tabs are shown
+
+**Tabs in the switcher**:
+
+| Choice | What you see |
+|---|---|
+| **Follow Windows** (`auto`, the default) | What Windows' own setting says (Windows Settings > System > Multitasking > *Show tabs from apps when snapping or pressing Alt+Tab*). |
+| **Recent** | The most recently used tabs (3 unless you change **Recent tabs to show**), each after its window. |
+| **All** | Every tab. |
+| **Grouped** | One entry per window with its number of tabs. <Keys combo="Ctrl+→" /> (or resting on the window for a moment) shows its tabs in place; <Keys combo="Ctrl+←" /> or moving to another window folds them away. |
+| **By app** | Every tab, with each app's windows and tabs together. |
+| **Off** | Windows only. |
+
+A window's current tab isn't listed separately: the window stands for it.
+
+## Which apps
+
+| App | Default | Notes |
+|---|---|---|
+| File Explorer | On | |
+| Microsoft Edge | Off | Reading its tabs makes Edge turn on its accessibility support, which costs it some memory and CPU. Edge 156 or newer. |
+| Chrome, Brave, Vivaldi | Off | Same cost as Edge. Checked with Chrome 159; Brave and Vivaldi use the same tab strip but haven't been tried. |
+| Firefox | Off | Not checked yet. |
+| Windows Terminal | Off | |
+| Notepad | Off | Not checked yet. |
+| VS Code | Off | Through its [extension](#vs-code) only. |
+
+Below the switches, **How each app is doing** says whether reading works, failed (and why), or needs a newer version of the app. If an app keeps failing, AltTab+ stops reading its tabs until it restarts and says so there; its windows are still listed.
+
+Tabs are read in the background (when you leave a window, and when the switcher opens for lists older than 30 seconds), so the switcher never waits for them. Tabs that arrive after it opened are added, unless you've already moved the selection; while you search, they join the results.
+
+## Browsers with the AltTab+ extension
+
+For browsers, the extension is the better way: it tells AltTab+ each window's tabs as they change, so the list is exact and instant, and the browser doesn't have to turn on its accessibility support. It works in Edge, Chrome, Brave, Vivaldi and Firefox 121 or newer.
+
+1. Turn on **Browsers and VS Code with the AltTab+ extension** on the Tabs page. This registers AltTab+'s helper (`AltTabPlus.TabHost.exe`) for your account so browsers may start it. Turning it off, or uninstalling, removes the registration.
+2. Load the extension from the `browser-extension` folder next to `AltTabPlus_UI.exe`:
+   - **Edge, Chrome, Brave, Vivaldi**: open `edge://extensions` (or `chrome://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick the folder.
+   - **Firefox**: open `about:debugging`, **This Firefox**, **Load Temporary Add-on…** and pick `manifest.json`. Firefox forgets it when it restarts.
+
+With the extension, each tab shows its **site's icon** (**Website icons on tabs** turns that off). In Firefox only some sites' icons come through; the others show Firefox's.
+
+The extension sends tab titles and small pictures of the icons, and nothing from private windows. It sends addresses only while **Workspaces remember browser tabs** is on (off by default). It only talks to AltTab+ on this PC. A browser with the extension no longer needs its own switch above.
+
+### Workspaces that reopen tabs
+
+Turn on **Workspaces remember browser tabs** (Tabs > Apps, inside the extension's card) and a saved [workspace](presets-workspaces.mdx) also keeps the addresses of each browser window's tabs. When you restore it and the window isn't open any more, its tabs open again in a window of their own. Workspaces saved before you turned it on don't have the tabs: save them again.
+
+## VS Code
+
+An extension does the same for the tabs of VS Code, so you can search for a file and go straight to it. It should also work in editors made from VS Code (Insiders, VSCodium, Cursor, Windsurf), which haven't been tried.
+
+1. Turn on **Browsers and VS Code with the AltTab+ extension** on the Tabs page.
+2. In VS Code, open the Extensions view, choose **Install from VSIX…** in its `…` menu and pick `vscode-extension\alttabplus-tabs.vsix` next to `AltTabPlus_UI.exe`.
+
+It sends the names of the open tabs and of the open folder, never paths or contents. If AltTab+ was started after VS Code, its tabs can take up to a minute to appear.
+
+## Limits
+
+- Without the extension, a tab shows its app's icon, not the site's.
+- Tabs in collapsed tab groups may be missing.
+- Chromium browsers' "Audio playing" and "High memory usage" notes are taken off tab titles only in English.
+- Firefox may unload the extension when it's idle, so its tabs can briefly fall back to the window until the next tab change.
+- Apps that draw their own tabs without telling Windows' accessibility interfaces can't be listed; their windows still are.
+
+**What counts as one app** (inside **One entry per app** on [Switching](../settings/switching.mdx)) decides whether Edge profiles and installed web apps are apps of their own (the default, like the taskbar) or all count as Edge, for <Keys combo="Alt+`" />, **Close app** and grouping.

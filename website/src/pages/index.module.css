@@ -1,0 +1,228 @@
+/* The home page. Colours, radii and shadows come from the theme (src/css/custom.css). */
+
+.hero {
+  padding: 4.5rem 0 3rem;
+  text-align: center;
+  background: var(--atp-hero-glow);
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.title {
+  margin-bottom: 1rem;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.lead {
+  max-width: 44rem;
+  margin: 0 auto 2rem;
+  color: var(--atp-text-secondary);
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* The switcher floating over a desktop: a Windows 11 bloom behind it, like the wallpaper. */
+.desktop {
+  margin: 3.5rem auto 0;
+  padding: clamp(1.25rem, 5vw, 4rem) clamp(0.75rem, 4vw, 3rem);
+  max-width: 68rem;
+  border: 1px solid var(--atp-stroke-strong);
+  border-radius: 12px;
+  background:
+    radial-gradient(70% 90% at 30% 110%, rgba(0, 120, 212, 0.55), transparent 70%),
+    radial-gradient(60% 80% at 80% -10%, rgba(96, 205, 255, 0.45), transparent 70%),
+    linear-gradient(135deg, #cfe3f6, #e8eef6);
+  box-shadow: var(--atp-shadow-raised);
+}
+
+[data-theme='dark'] .desktop {
+  background:
+    radial-gradient(70% 90% at 30% 110%, rgba(0, 95, 184, 0.7), transparent 70%),
+    radial-gradient(60% 80% at 80% -10%, rgba(0, 120, 212, 0.45), transparent 70%),
+    linear-gradient(135deg, #0b1a2e, #10213a);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--atp-radius-card);
+  box-shadow: var(--atp-shadow-raised);
+}
+
+.section {
+  padding: 3.5rem 0;
+}
+
+.sectionTitle {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.sectionLead {
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+  color: var(--atp-text-secondary);
+  font-size: 1.05rem;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  color: var(--ifm-color-primary);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--atp-stroke-strong);
+  border-radius: var(--atp-radius-card);
+  background: var(--atp-card);
+  color: var(--ifm-font-color-base);
+  transition: background-color var(--ifm-transition-fast);
+}
+
+.feature:hover {
+  background: var(--atp-card-hover);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.feature strong {
+  font-size: 1.05rem;
+}
+
+.feature span {
+  color: var(--atp-text-secondary);
+  font-size: 0.95rem;
+}
+
+.layouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.layout {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--atp-stroke-strong);
+  border-radius: var(--atp-radius-card);
+  background: var(--atp-card);
+  color: var(--ifm-font-color-base);
+  transition: background-color var(--ifm-transition-fast);
+}
+
+.layout:hover {
+  background: var(--atp-card-hover);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+/* Each layout's picture whole, on a small desktop like the hero's (the pictures are dark). */
+.layout img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  object-fit: contain;
+  background:
+    radial-gradient(70% 90% at 30% 110%, rgba(0, 95, 184, 0.6), transparent 70%),
+    linear-gradient(135deg, #0b1a2e, #10213a);
+}
+
+.layout span {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+}
+
+.safety {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.safetyList {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safetyList li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--atp-stroke-strong);
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: var(--atp-radius-card);
+  background: var(--atp-card);
+}
+
+.safetyList span {
+  color: var(--atp-text-secondary);
+}
+
+.cta {
+  padding: 3.5rem 0 4.5rem;
+  text-align: center;
+}
+
+.cta p {
+  color: var(--atp-text-secondary);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 996px) {
+  .layouts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .safety {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 3rem;
+  }
+
+  .layouts {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 2.5rem 0;
+  }
+}

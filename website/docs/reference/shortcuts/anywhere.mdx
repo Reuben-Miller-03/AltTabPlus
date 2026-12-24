@@ -1,0 +1,28 @@
+---
+title: Shortcuts anywhere
+sidebar_label: Anywhere
+---
+
+# Anywhere
+
+These work in every app, except the ones that keep Windows' own Alt+Tab.
+
+| Keys | What it does |
+|---|---|
+| <Keys combo="Alt+Tab" /> | Open the switcher on the previous window; keep <Keys combo="Alt" /> held and press <Keys combo="Tab" /> to go further, release <Keys combo="Alt" /> to switch. A quick tap switches without showing anything. |
+| <Keys combo="Alt+Shift+Tab" /> | The same, going backwards. |
+| <Keys combo="Alt+`" /> | Only the current app's windows. <Keys combo="`" /> (backtick) means the key left of <Keys combo="1" /> on any keyboard layout (<Keys combo="^" /> on German, <Keys combo="²" /> on French). |
+| <Keys combo="Ctrl+Alt+Tab" /> | Open the switcher and keep it open after you let go (sticky). Pick with the arrows and <Keys combo="Enter" />, or click. |
+| <Keys combo="Ctrl+Alt+Space" /> | The [command palette](../../documentation/use/palette.mdx): actions for the window in front, apps to start, virtual desktops. Type to search, <Keys combo="Enter" /> to run. |
+
+## Not bound until you bind them
+
+| Command | What it does |
+|---|---|
+| `history.show` | Recently closed windows: choosing one starts its app again. |
+| `desktop.goto:N` | Go to virtual desktop N (in a keymap file, or add it on [Keyboard & mouse › All shortcuts](../../documentation/settings/keyboard-mouse.mdx#all-shortcuts)). |
+| `switcher.open:<name>` | Open a [switcher preset](../../documentation/use/presets-workspaces.mdx#switcher-presets). |
+| `workspace.save` | Save the open windows as a [workspace](../../documentation/use/presets-workspaces.mdx#workspaces). |
+| `workspace.restore:<name>` | Restore a workspace (bind it on [Profiles](../../documentation/settings/profiles.mdx#workspaces)). |
+
+You can also add a shortcut that brings up a particular app ([Keyboard & mouse › All shortcuts](../../documentation/settings/keyboard-mouse.mdx#apps)). Pressing it again cycles through that app's windows; if the app isn't running, it starts it.

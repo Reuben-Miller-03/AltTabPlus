@@ -1,0 +1,30 @@
+# The gallery
+
+Settings > Gallery reads an `index.json` that lists packages, and installs them through the same checks as a package file. The default is the `gallery` folder of the AltTab+ repository; **Gallery address** (Advanced) points the app at another one: an `https://` address, or a full path such as `C:\my-gallery\index.json` while you put one together.
+
+```json title="index.json"
+{
+  "formatVersion": 1,
+  "name": "AltTab+ gallery",
+  "packages": [{
+    "id": "com.example.dusk",
+    "name": "Dusk",
+    "version": "1.2.0",
+    "author": "Example Studio",
+    "description": "Warm evening colours with big cards",
+    "minAppVersion": "0.11.0",
+    "tags": ["dark", "cards"],
+    "file": "packages/com.example.dusk.alttabpack",
+    "preview": "previews/com.example.dusk.png",
+    "size": 48211,
+    "sha256": "…64 hex digits…"
+  }]
+}
+```
+
+- `file` and `preview` are relative to `index.json` and can't leave its folder (letters, digits, `.`, `-`, `_` and `/` only; no `..`). Previews are PNG or JPEG, up to 2 MB; packages up to 100 MB; the index up to 1 MB and 500 entries.
+- The download must have exactly the listed `size` and `sha256`, and the package inside must carry the same `id` and `version`, or it isn't installed.
+- An entry with a problem is left out (the page says how many and why); the rest still show.
+- Only `https://` addresses: no plain `http`, user names, ports or `?query` parts.
+
+To publish a look in the repository's gallery, add a folder `gallery/sources/<id>/` with the package's `package.json`, its `themes/`, `layouts/` (and `keymaps/`, `components/`) files, and optionally `gallery.json` with `{"tags": [...]}`. Check that it packs with `AltTabPlus.Tests.exe --pack <folder> <out.alttabpack>`, which also runs the install checks, and open a pull request; the package, its preview and `index.json` are built when it's merged. See `gallery/README.md`.

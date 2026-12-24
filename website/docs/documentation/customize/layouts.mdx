@@ -1,0 +1,75 @@
+# Layouts
+
+A layout decides how the switcher is arranged: where it appears, how big it is, how the cards are laid out and what each card shows. Pick one on the [Appearance](../settings/appearance.mdx) page. You can use a different layout on portrait monitors, in a [profile](profiles.mdx), on one particular monitor, or in a [preset](../use/presets-workspaces.mdx#switcher-presets).
+
+## Built-in layouts
+
+All shown with the Windows theme in dark mode.
+
+### Grid `grid`
+
+The default: a grid of cards with the window's icon, title and a live preview. Like Windows' own switcher.
+
+<Screenshot src="layouts/grid.png" alt="Grid" />
+
+### Search List `search-list`
+
+A list with the search box always shown: one line per window with its icon, title and app. Best for keyboard users with many windows.
+
+<Screenshot src="layouts/search-list.png" alt="Search List" />
+
+### Compact `compact`
+
+Large app icons only, each with its number (press it to jump there), in a single row: the smallest switcher.
+
+<Screenshot src="layouts/compact.png" alt="Compact" />
+
+### Filmstrip `filmstrip`
+
+A large preview of the selected window above a strip of the others.
+
+<Screenshot src="layouts/filmstrip.png" alt="Filmstrip" />
+
+### Carousel `carousel`
+
+The selected window large in the middle, the others smaller on both sides. They glide past as you move along, and go round from the last to the first. With few windows open some show twice, so that both sides are always full.
+
+<Screenshot src="layouts/carousel.png" alt="Carousel" />
+
+### Cover Flow `cover-flow`
+
+The same with the windows at the sides turned away, like record sleeves on a shelf.
+
+<Screenshot src="layouts/cover-flow.png" alt="Cover Flow" />
+
+### 3D Stack `stack`
+
+The selected window in front and the next ones behind it, up and to the right. <Keys combo="Up" /> or <Keys combo="Right" /> goes further back.
+
+<Screenshot src="layouts/stack.png" alt="3D Stack" />
+
+Windows can only draw a live preview flat and uncovered, so in these last two the windows at the sides or behind show the last picture of them; the selected one is live. **Select by hovering** doesn't work in these three layouts, because every selection moves the cards.
+
+### Preview Wall `preview-wall`
+
+Large live previews filling most of the screen.
+
+<Screenshot src="layouts/preview-wall.png" alt="Preview Wall" />
+
+### Canvas `canvas`
+
+Cards you arrange yourself: drag them where you want them in the switcher and they stay there. **Auto-arrange canvas** (right-click a card) tidies them up.
+
+<Screenshot src="layouts/canvas.png" alt="Canvas" />
+
+### One per Monitor `per-monitor`
+
+A switcher on every monitor at once, each with that monitor's windows. Arrow keys cross from one to the next, and dragging a card onto another monitor moves the window there.
+
+<Screenshot src="layouts/per-monitor.png" alt="One per Monitor" />
+
+## Make your own
+
+- **[Customise this look › Layout](../settings/customise.mdx#layout)** changes the arrangement, placement, card size, search box, previews and background.
+- **The [card designer](../settings/customise.mdx#card)** changes what's on each card, element by element, and the panel around the cards.
+- **By hand**: `layouts/<name>.json` in the settings folder, `basedOn` a built-in. [The layout format](../../reference/file-formats/layouts.mdx) describes every field and the version 2 card templates.

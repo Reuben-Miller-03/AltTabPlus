@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The shortcut recorder: what to do, the keys pressed so far, any problems with them (a
+    Windows shortcut, one already used…), and "Record again". The title is set from code.
+-->
+<ContentDialog
+    x:Class="AltTabPlus_UI.RecordDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    CloseButtonText="{local:Loc Id='settings2.cancel', Text='Cancel'}"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="False"
+    PreviewKeyDown="OnDialogKeyDown"
+    PrimaryButtonText="{local:Loc Id='settings2.save', Text='Save'}"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <StackPanel MinWidth="360" Spacing="8">
+        <TextBlock x:Name="Prompt" Style="{StaticResource BodyTextBlockStyle}" />
+        <TextBlock
+            x:Name="ChordText"
+            AutomationProperties.LiveSetting="Polite"
+            Style="{StaticResource SubtitleTextBlockStyle}" />
+        <StackPanel x:Name="Problems" Spacing="4" />
+        <!-- Not a dialog button and not a tab stop, so the focus (and Enter) stays on Save. -->
+        <HyperlinkButton
+            Click="OnRecordAgain"
+            Content="{local:Loc Id='settings.recordAgain', Text='Record again'}"
+            IsTabStop="False" />
+    </StackPanel>
+</ContentDialog>

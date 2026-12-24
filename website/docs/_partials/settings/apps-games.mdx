@@ -1,0 +1,15 @@
+{/* The settings of this settings page, shown by its guide page and its reference page. Every <Setting> is checked against the settings registry by the DocsReference tests. */}
+
+### Where Windows' Alt+Tab is used
+
+<Setting id="input.passThroughFullscreen" name="Windows' Alt+Tab in full-screen games" type="On/off" default="true">
+**When a game is full screen**: on is **Let Windows handle Alt+Tab**. Off, with the setting below off too, is **Show the switcher**.
+</Setting>
+
+<Setting id="switcher.gameMode" name="Straight to the last window in full-screen games" type="On/off" default="false">
+**When a game is full screen**: on is **Go straight to the last window**, without drawing the switcher over the game. It wins over the setting above.
+</Setting>
+
+<Setting id="input.excludedProcesses" name="Apps that keep Windows' Alt+Tab" type="List of text" default='["mstsc.exe"]'>
+While one of these is in front, <Keys combo="Alt+Tab" /> goes to it: remote desktops and virtual machines. In the file: program file names.
+</Setting>

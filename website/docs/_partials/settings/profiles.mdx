@@ -1,0 +1,11 @@
+{/* The settings of this settings page, shown by its guide page and its reference page. Every <Setting> is checked against the settings registry by the DocsReference tests. */}
+
+<Setting id="profiles.active" name="Profile in use" type="Text" default='""'>
+**Automatic** goes by when each profile applies (monitors, power, time, the app in front); or pick one to use all the time. Shown once you have a profile.
+</Setting>
+
+### Window positions
+
+<Setting id="windows.positions" name="Your window positions" type="List of text" default="[]">
+Places of your own to put a window. In the file, a name, then left, top, width and height in percent of the monitor: `Reading = 20 0 60 100`. Each becomes a command for the palette and for a shortcut.
+</Setting>

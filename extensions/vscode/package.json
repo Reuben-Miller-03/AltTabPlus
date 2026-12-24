@@ -1,0 +1,29 @@
+{
+  "name": "alttabplus-tabs",
+  "displayName": "AltTab+ tabs",
+  "description": "Lets AltTab+ (the Windows window switcher) list and switch to this editor's tabs. Talks only to AltTab+ on this PC.",
+  "version": "0.12.0",
+  "publisher": "alttabplus",
+  "private": true,
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "os": ["win32"],
+  "icon": "icon.png",
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "contributes": {
+    "configuration": {
+      "title": "AltTab+ tabs",
+      "properties": {
+        "alttabplus.hostPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Full path of AltTabPlus.TabHost.exe. Only needed if AltTab+ isn't found by itself."
+        }
+      }
+    }
+  }
+}

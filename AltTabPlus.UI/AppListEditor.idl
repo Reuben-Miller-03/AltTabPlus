@@ -1,0 +1,10 @@
+namespace AltTabPlus_UI
+{
+    // A setting that is a list of programs (AppListEditor.xaml): each with its icon and name, and
+    // Add app, which offers the apps that are open or any program. UI thread only.
+    [default_interface]
+    runtimeclass AppListEditor : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        AppListEditor();
+    }
+}

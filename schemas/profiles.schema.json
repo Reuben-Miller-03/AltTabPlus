@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus profiles",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "description": "File format version"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object",
+            "description": "Settings to change, laid out like settings.json"
+          },
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "monitors": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "min": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  }
+                }
+              },
+              "power": {
+                "type": "string",
+                "enum": [
+                  "battery",
+                  "ac"
+                ]
+              },
+              "time": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "pattern": "^[0-2]?[0-9]:[0-5][0-9]$",
+                    "type": "string"
+                  },
+                  "to": {
+                    "pattern": "^[0-2]?[0-9]:[0-5][0-9]$",
+                    "type": "string"
+                  }
+                }
+              },
+              "busy": {
+                "type": "boolean"
+              },
+              "app": {
+                "type": "string"
+              },
+              "monitor": {
+                "type": "string"
+              },
+              "theme": {
+                "type": "string",
+                "enum": [
+                  "dark",
+                  "light"
+                ]
+              },
+              "posture": {
+                "type": "string",
+                "enum": [
+                  "tablet",
+                  "laptop"
+                ]
+              }
+            }
+          },
+          "monitorOverrides": {
+            "type": "array",
+            "description": "A different layout on particular monitors: [{\"match\": {\"monitor\": \"*U3419W*\"}, \"settings\": {\"appearance\": {\"layout\": \"row\"}}}]"
+          },
+          "workspace": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  }
+}

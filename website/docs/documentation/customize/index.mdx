@@ -1,0 +1,24 @@
+# Make it yours
+
+Nothing about how the switcher looks is fixed. Everything can be changed in the settings window, and everything is also a plain JSON file you can edit by hand.
+
+| To change | Use | Saved as |
+|---|---|---|
+| Colours, fonts, corners, backdrop, background, motion | [Themes](themes.mdx): [Customise this look › Colours](../settings/customise.mdx#colours) | `themes/<name>.json` |
+| How cards are arranged and where the switcher appears | [Layouts](layouts.mdx): [Customise this look › Layout](../settings/customise.mdx#layout) | `layouts/<name>.json` |
+| What's on each card | [Customise this look › Card](../settings/customise.mdx#card) | the layout's card template |
+| Shortcuts | [Keyboard & mouse](../settings/keyboard-mouse.mdx#all-shortcuts) page | `keymaps/<name>.json` |
+| How particular apps are listed | [Per-app rules](rules.mdx) | `rules.json` |
+| Settings that change by situation | [Profiles](profiles.mdx) | `profiles.json` |
+| Extra switchers on their own keys | [Presets](../use/presets-workspaces.mdx#switcher-presets) | `presets.json` |
+| Sharing a whole look | [Packages](packages.mdx) | `.alttabpack` |
+
+## A few principles
+
+- **Built-ins never change.** Editing a built-in theme, layout or keymap saves your own copy ("…-custom") based on it, and switches to it.
+- **Changes apply live.** Save a file (or change a setting) and the switcher uses it the next time it opens.
+- **A bad file never breaks the switcher.** Bad values are skipped or replaced by defaults, and the settings window and [Diagnostics](../settings/diagnostics.mdx) say what's wrong.
+- **Files are data, not code.** Themes, layouts and packages are declarative: a file you're given can only change how the switcher looks.
+- **Speed is kept.** Every built-in layout and theme opens within the performance budget; the designer warns before a design of yours gets too heavy.
+
+To write files by hand, see [Themes, layouts, keymaps and more](../../reference/file-formats/index.mdx). The files link JSON Schemas, so VS Code completes and checks them.

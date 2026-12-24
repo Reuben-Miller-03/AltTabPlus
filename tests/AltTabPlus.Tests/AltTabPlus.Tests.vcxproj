@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{60c188c0-2e5f-4d11-a24c-6458cd70a3ce}</ProjectGuid>
+    <RootNamespace>AltTabPlusTests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- Engine headers come from src/ (on the include path for every engine project, e.g.
+           "AltTabPlus.Common/Log.h"); test helpers come from this folder ("TestHelpers.h",
+           "WindowModel/FakeWindowSystem.h"). -->
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="TestHelpers.h" />
+    <ClInclude Include="WindowModel\FakeWindowSystem.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Common\AssertTests.cpp" />
+    <ClCompile Include="Common\CrashHandlerTests.cpp" />
+    <ClCompile Include="Common\EventBusTests.cpp" />
+    <ClCompile Include="Common\LocalizationTests.cpp" />
+    <ClCompile Include="Common\LogTests.cpp" />
+    <ClCompile Include="Common\MessageThreadTests.cpp" />
+    <ClCompile Include="Common\QueueTests.cpp" />
+    <ClCompile Include="Common\SingleInstanceTests.cpp" />
+    <ClCompile Include="Common\StringConvertTests.cpp" />
+    <ClCompile Include="Common\TimingTests.cpp" />
+    <ClCompile Include="Common\TracingTests.cpp" />
+    <ClCompile Include="Common\VersionTests.cpp" />
+    <ClCompile Include="Common\ZipReaderTests.cpp" />
+    <ClCompile Include="Customization\BackgroundTests.cpp" />
+    <ClCompile Include="Customization\BuiltInsTests.cpp" />
+    <ClCompile Include="Customization\CardContentTests.cpp" />
+    <ClCompile Include="Customization\CardTemplateTests.cpp" />
+    <ClCompile Include="Customization\CatalogTests.cpp" />
+    <ClCompile Include="Customization\ColorTests.cpp" />
+    <ClCompile Include="Customization\DesignerInspectorTests.cpp" />
+    <ClCompile Include="Customization\DocumentEditorTests.cpp" />
+    <ClCompile Include="Customization\GalleryTests.cpp" />
+    <ClCompile Include="Customization\KeymapEditorTests.cpp" />
+    <ClCompile Include="Customization\KeymapFileTests.cpp" />
+    <ClCompile Include="Customization\LayoutTests.cpp" />
+    <ClCompile Include="Customization\LibraryTests.cpp" />
+    <ClCompile Include="Customization\LoaderFuzzTests.cpp" />
+    <ClCompile Include="Customization\PackageTests.cpp" />
+    <ClCompile Include="Customization\PresetsTests.cpp" />
+    <ClCompile Include="Customization\ProfilesTests.cpp" />
+    <ClCompile Include="Customization\SchemasTests.cpp" />
+    <ClCompile Include="Customization\TemplateDesignerTests.cpp" />
+    <ClCompile Include="Customization\ThemeTests.cpp" />
+    <ClCompile Include="Customization\WorkspacesTests.cpp" />
+    <ClCompile Include="Docs\DocsReferenceTests.cpp" />
+    <ClCompile Include="Engine\ActivatorTests.cpp" />
+    <ClCompile Include="Engine\AppConfigTests.cpp" />
+    <ClCompile Include="Engine\AppearanceTests.cpp" />
+    <ClCompile Include="Engine\AppRulesTests.cpp" />
+    <ClCompile Include="Engine\AppShortcutsTests.cpp" />
+    <ClCompile Include="Engine\AutomationTests.cpp" />
+    <ClCompile Include="Engine\BackupTests.cpp" />
+    <ClCompile Include="Engine\CanvasStoreTests.cpp" />
+    <ClCompile Include="Engine\DiagnosticsTests.cpp" />
+    <ClCompile Include="Engine\GalleryClientTests.cpp" />
+    <ClCompile Include="Engine\EngineIntegrationTests.cpp" />
+    <ClCompile Include="Engine\HintLabelsTests.cpp" />
+    <ClCompile Include="Engine\HistoryTests.cpp" />
+    <ClCompile Include="Engine\OverlayModelTests.cpp" />
+    <ClCompile Include="Engine\PaletteTests.cpp" />
+    <ClCompile Include="Engine\SafeModeTests.cpp" />
+    <ClCompile Include="Engine\SampleDataTests.cpp" />
+    <ClCompile Include="Engine\SearchMemoryTests.cpp" />
+    <ClCompile Include="Engine\StartupTests.cpp" />
+    <ClCompile Include="Engine\SwitcherTests.cpp" />
+    <ClCompile Include="Engine\SystemEventsTests.cpp" />
+    <ClCompile Include="Engine\SystemRegistryTests.cpp" />
+    <ClCompile Include="Engine\UninstallTests.cpp" />
+    <ClCompile Include="Engine\UpdatesTests.cpp" />
+    <ClCompile Include="Engine\WindowActionsTests.cpp" />
+    <ClCompile Include="Engine\WorkspaceRestoreTests.cpp" />
+    <ClCompile Include="Input\CommandsTests.cpp" />
+    <ClCompile Include="Integrations\ExtensionTests.cpp" />
+    <ClCompile Include="Integrations\IntegrationsTests.cpp" />
+    <ClCompile Include="Integrations\TabsIntegrationTests.cpp" />
+    <ClCompile Include="Input\HookFilterTests.cpp" />
+    <ClCompile Include="Input\HookWatchdogTests.cpp" />
+    <ClCompile Include="Input\InputSystemIntegrationTests.cpp" />
+    <ClCompile Include="Input\KeyboardStateTests.cpp" />
+    <ClCompile Include="Input\KeyChordTests.cpp" />
+    <ClCompile Include="Input\KeymapTests.cpp" />
+    <ClCompile Include="Input\KeyTextTests.cpp" />
+    <ClCompile Include="Input\GesturesTests.cpp" />
+    <ClCompile Include="Input\MouseTriggersTests.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Search\FoldTests.cpp" />
+    <ClCompile Include="Search\QueryTests.cpp" />
+    <ClCompile Include="Search\ScreenTextTests.cpp" />
+    <ClCompile Include="Search\FuzzyMatchTests.cpp" />
+    <ClCompile Include="Settings\ConfigFileTests.cpp" />
+    <ClCompile Include="Settings\SettingsEditorTests.cpp" />
+    <ClCompile Include="Settings\SettingsRegistryTests.cpp" />
+    <ClCompile Include="Setup\SetupTests.cpp" />
+    <ClCompile Include="..\..\AltTabPlus.Setup\Installer.cpp" />
+    <ClCompile Include="..\..\AltTabPlus.Setup\Payload.cpp" />
+    <ClCompile Include="Thumbnails\ThumbnailTests.cpp" />
+    <ClCompile Include="Thumbnails\WindowSnapshotsTests.cpp" />
+    <ClCompile Include="WindowModel\DesktopsTests.cpp" />
+    <ClCompile Include="WindowModel\EligibilityTests.cpp" />
+    <ClCompile Include="WindowModel\IconTests.cpp" />
+    <ClCompile Include="WindowModel\WindowMatcherTests.cpp" />
+    <ClCompile Include="WindowModel\WindowTrackerIntegrationTests.cpp" />
+    <ClCompile Include="WindowModel\WindowTrackerTests.cpp" />
+    <ClCompile Include="WindowModel\WinEventSourceTests.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AltTabPlus.Common\AltTabPlus.Common.vcxproj">
+      <Project>{1d408ec4-a7dc-4978-9d2e-18c037b6c13f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.Input\AltTabPlus.Input.vcxproj">
+      <Project>{4cce29e3-884e-4d3b-aa9e-6cd944f74880}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.WindowModel\AltTabPlus.WindowModel.vcxproj">
+      <Project>{a4f79c4f-9a4b-4ebf-9cd9-0ef2f21849df}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.Engine\AltTabPlus.Engine.vcxproj">
+      <Project>{90eae904-b8f4-478c-8e59-a61e585fc1f8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.Settings\AltTabPlus.Settings.vcxproj">
+      <Project>{75003b7b-ab46-48e9-b775-8427880aed93}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.Customization\AltTabPlus.Customization.vcxproj">
+      <Project>{ab1df2cf-3d0b-45e9-a702-ba07a5bb36d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.Integrations\AltTabPlus.Integrations.vcxproj">
+      <Project>{df6c92f7-a152-4caa-bed2-a3d53667e7e9}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.Search\AltTabPlus.Search.vcxproj">
+      <Project>{62d29b82-095e-4e78-ad1b-dde49fc8bd0f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\AltTabPlus.Thumbnails\AltTabPlus.Thumbnails.vcxproj">
+      <Project>{7f329736-dca9-4aaf-b4f5-12a2099a0960}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

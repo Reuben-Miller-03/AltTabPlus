@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.props" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.props')" />
+  <Import Project="..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props')" />
+  <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props')" />
+  <Import Project="..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.props" Condition="Exists('..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.props')" />
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{1a93a101-93ea-4815-aeec-efde618c1eef}</ProjectGuid>
+    <ProjectName>AltTabPlus.UI</ProjectName>
+    <RootNamespace>AltTabPlus_UI</RootNamespace>
+    <!--
+      $(TargetName) should be same as $(RootNamespace) so that the produced binaries (.exe/.pri/etc.)
+      have a name that matches the .winmd
+    -->
+    <TargetName>$(RootNamespace)</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <!-- A plain (unpackaged) exe with the Windows App SDK runtime copied next to it, so it runs
+         straight from the build folder like any other tool. MSIX packaging returns with the
+         installer. -->
+    <AppxPackage>false</AppxPackage>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.17763.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &gt;= '18.0'">v145</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &lt; '18.0'">v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard Condition="'$(VisualStudioVersion)' &gt;= '18.0'">stdcpp20</LanguageStandard>
+      <LanguageStandard Condition="'$(VisualStudioVersion)' &lt; '18.0'">stdcpp17</LanguageStandard>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup Condition="'$(WindowsPackageType)'!='None' and Exists('Package.appxmanifest')">
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="BackgroundLayer.h" />
+    <ClInclude Include="BackupPage.xaml.h">
+      <DependentUpon>BackupPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="CardEffects.h" />
+    <ClInclude Include="DesignerView.xaml.h">
+      <DependentUpon>DesignerView.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="DiagnosticsPage.xaml.h">
+      <DependentUpon>DiagnosticsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="DocumentEditorPage.xaml.h">
+      <DependentUpon>DocumentEditorPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ElementSnapshot.h" />
+    <ClInclude Include="FileDialogs.h" />
+    <ClInclude Include="FirstRunWindow.h" />
+    <ClInclude Include="GalleryItem.h" />
+    <ClInclude Include="GalleryPage.xaml.h">
+      <DependentUpon>GalleryPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ListEntry.h" />
+    <ClInclude Include="Loc.h" />
+    <ClInclude Include="NewProfileDialog.xaml.h">
+      <DependentUpon>NewProfileDialog.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="OverlayWindow.xaml.h">
+      <DependentUpon>OverlayWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="PackageDialogs.h" />
+    <ClInclude Include="ProfileDialog.xaml.h">
+      <DependentUpon>ProfileDialog.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ProfilesPage.xaml.h">
+      <DependentUpon>ProfilesPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="RecordDialog.xaml.h">
+      <DependentUpon>RecordDialog.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="RuleDialog.xaml.h">
+      <DependentUpon>RuleDialog.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="RulesPage.xaml.h">
+      <DependentUpon>RulesPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ScreenColorPicker.h" />
+    <ClInclude Include="LookPicker.xaml.h">
+      <DependentUpon>LookPicker.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="AppListEditor.xaml.h">
+      <DependentUpon>AppListEditor.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="PositionsPage.xaml.h">
+      <DependentUpon>PositionsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="PositionDialog.xaml.h">
+      <DependentUpon>PositionDialog.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="HomeHeader.xaml.h">
+      <DependentUpon>HomeHeader.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SettingCard.xaml.h">
+      <DependentUpon>SettingCard.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SettingItem.h" />
+    <ClInclude Include="SettingsFiles.h" />
+    <ClInclude Include="SettingsHost.h" />
+    <ClInclude Include="SettingsShell.xaml.h">
+      <DependentUpon>SettingsShell.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SettingsUi.h" />
+    <ClInclude Include="SettingsWindow.h" />
+    <ClInclude Include="ShortcutsPage.xaml.h">
+      <DependentUpon>ShortcutsPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SwitcherPreview.h" />
+    <ClInclude Include="TrayIcon.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="BackupPage.xaml" />
+    <Page Include="DesignerView.xaml" />
+    <Page Include="DiagnosticsPage.xaml" />
+    <Page Include="DocumentEditorPage.xaml" />
+    <Page Include="GalleryPage.xaml" />
+    <Page Include="NewProfileDialog.xaml" />
+    <Page Include="OverlayWindow.xaml" />
+    <Page Include="ProfileDialog.xaml" />
+    <Page Include="ProfilesPage.xaml" />
+    <Page Include="RecordDialog.xaml" />
+    <Page Include="RuleDialog.xaml" />
+    <Page Include="RulesPage.xaml" />
+    <Page Include="LookPicker.xaml" />
+    <Page Include="AppListEditor.xaml" />
+    <Page Include="PositionsPage.xaml" />
+    <Page Include="PositionDialog.xaml" />
+    <Page Include="HomeHeader.xaml" />
+    <Page Include="SettingCard.xaml" />
+    <Page Include="SettingsResources.xaml" />
+    <Page Include="SettingsShell.xaml" />
+    <Page Include="ShortcutsPage.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="BackgroundLayer.cpp" />
+    <ClCompile Include="BackupPage.xaml.cpp">
+      <DependentUpon>BackupPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="CardEffects.cpp" />
+    <ClCompile Include="DesignerView.xaml.cpp">
+      <DependentUpon>DesignerView.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="DiagnosticsPage.xaml.cpp">
+      <DependentUpon>DiagnosticsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="DocumentEditorPage.xaml.cpp">
+      <DependentUpon>DocumentEditorPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ElementSnapshot.cpp" />
+    <ClCompile Include="FileDialogs.cpp" />
+    <ClCompile Include="FirstRunWindow.cpp" />
+    <ClCompile Include="GalleryItem.cpp" />
+    <ClCompile Include="GalleryPage.xaml.cpp">
+      <DependentUpon>GalleryPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ListEntry.cpp" />
+    <ClCompile Include="Loc.cpp" />
+    <ClCompile Include="NewProfileDialog.xaml.cpp">
+      <DependentUpon>NewProfileDialog.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="OverlayWindow.xaml.cpp">
+      <DependentUpon>OverlayWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="PackageDialogs.cpp" />
+    <ClCompile Include="ProfileDialog.xaml.cpp">
+      <DependentUpon>ProfileDialog.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ProfilesPage.xaml.cpp">
+      <DependentUpon>ProfilesPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="RecordDialog.xaml.cpp">
+      <DependentUpon>RecordDialog.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="RuleDialog.xaml.cpp">
+      <DependentUpon>RuleDialog.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="RulesPage.xaml.cpp">
+      <DependentUpon>RulesPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ScreenColorPicker.cpp" />
+    <ClCompile Include="LookPicker.xaml.cpp">
+      <DependentUpon>LookPicker.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="AppListEditor.xaml.cpp">
+      <DependentUpon>AppListEditor.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="PositionsPage.xaml.cpp">
+      <DependentUpon>PositionsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="PositionDialog.xaml.cpp">
+      <DependentUpon>PositionDialog.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="HomeHeader.xaml.cpp">
+      <DependentUpon>HomeHeader.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SettingCard.xaml.cpp">
+      <DependentUpon>SettingCard.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SettingItem.cpp" />
+    <ClCompile Include="SettingsFiles.cpp" />
+    <ClCompile Include="SettingsShell.xaml.cpp">
+      <DependentUpon>SettingsShell.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SettingsUi.cpp" />
+    <ClCompile Include="SettingsWindow.cpp" />
+    <ClCompile Include="ShortcutsPage.xaml.cpp">
+      <DependentUpon>ShortcutsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SwitcherPreview.cpp" />
+    <ClCompile Include="TrayIcon.cpp" />
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="BackupPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>BackupPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="DesignerView.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>DesignerView.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="DiagnosticsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>DiagnosticsPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="DocumentEditorPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>DocumentEditorPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="GalleryItem.idl" />
+    <Midl Include="GalleryPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>GalleryPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ListEntry.idl" />
+    <Midl Include="Loc.idl" />
+    <Midl Include="NewProfileDialog.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>NewProfileDialog.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="OverlayWindow.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>OverlayWindow.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ProfileDialog.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ProfileDialog.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ProfilesPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ProfilesPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="RecordDialog.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>RecordDialog.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="RuleDialog.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>RuleDialog.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="RulesPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>RulesPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="LookPicker.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>LookPicker.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="AppListEditor.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>AppListEditor.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="PositionsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>PositionsPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="PositionDialog.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>PositionDialog.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="HomeHeader.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>HomeHeader.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="SettingCard.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>SettingCard.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="SettingItem.idl" />
+    <Midl Include="SettingsShell.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>SettingsShell.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ShortcutsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ShortcutsPage.xaml</DependentUpon>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\AltTabPlus.Common\AltTabPlus.Common.vcxproj">
+      <Project>{1d408ec4-a7dc-4978-9d2e-18c037b6c13f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.Input\AltTabPlus.Input.vcxproj">
+      <Project>{4cce29e3-884e-4d3b-aa9e-6cd944f74880}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.WindowModel\AltTabPlus.WindowModel.vcxproj">
+      <Project>{a4f79c4f-9a4b-4ebf-9cd9-0ef2f21849df}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.Engine\AltTabPlus.Engine.vcxproj">
+      <Project>{90eae904-b8f4-478c-8e59-a61e585fc1f8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.Settings\AltTabPlus.Settings.vcxproj">
+      <Project>{75003b7b-ab46-48e9-b775-8427880aed93}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.Customization\AltTabPlus.Customization.vcxproj">
+      <Project>{ab1df2cf-3d0b-45e9-a702-ba07a5bb36d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.Integrations\AltTabPlus.Integrations.vcxproj">
+      <Project>{df6c92f7-a152-4caa-bed2-a3d53667e7e9}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.Search\AltTabPlus.Search.vcxproj">
+      <Project>{62d29b82-095e-4e78-ad1b-dde49fc8bd0f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\AltTabPlus.Thumbnails\AltTabPlus.Thumbnails.vcxproj">
+      <Project>{7f329736-dca9-4aaf-b4f5-12a2099a0960}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="..\resources\Logo.png">
+      <DestinationFolders>$(OutDir)Assets</DestinationFolders>
+    </CopyFileToFolders>
+    <Image Include="Assets\LockScreenLogo.scale-200.png" />
+    <Image Include="Assets\SplashScreen.scale-200.png" />
+    <Image Include="Assets\Square150x150Logo.scale-200.png" />
+    <Image Include="Assets\Square44x44Logo.scale-200.png" />
+    <Image Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Image Include="Assets\StoreLogo.png" />
+    <Image Include="Assets\Wide310x150Logo.scale-200.png" />
+  </ItemGroup>
+  <!--
+    Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
+    Tools extension to be activated for this project even if the Windows App SDK Nuget
+    package has not yet been restored.
+  -->
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+  <!--
+    Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
+    Explorer "Package and Publish" context menu entry to be enabled for this project even if
+    the Windows App SDK Nuget package has not yet been restored.
+  -->
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.targets" Condition="Exists('..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.targets" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.AI.MachineLearning.2.1.74\build\native\Microsoft.Windows.AI.MachineLearning.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.DWrite.2.1.0\build\Microsoft.WindowsAppSDK.DWrite.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.3\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Foundation.2.3.5\build\native\Microsoft.WindowsAppSDK.Foundation.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.AI.2.3.4\build\native\Microsoft.WindowsAppSDK.AI.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.ML.2.1.74\build\native\Microsoft.WindowsAppSDK.ML.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Runtime.2.3.1\build\native\Microsoft.WindowsAppSDK.Runtime.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Widgets.2.0.5\build\native\Microsoft.WindowsAppSDK.Widgets.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.WinUI.2.3.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.2.3.1\build\native\Microsoft.WindowsAppSDK.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.CppWinRT.3.0.260715.1\build\native\Microsoft.Windows.CppWinRT.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.10.0.28000.2526\build\Microsoft.Windows.SDK.BuildTools.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets'))" />
+  </Target>
+  <!-- The translations, read beside the exe (Common/Localization.h). -->
+  <Target Name="CopyStrings" AfterTargets="Build">
+    <ItemGroup>
+      <TranslationFile Include="$(MSBuildThisFileDirectory)..\strings\*.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TranslationFile)" DestinationFolder="$(OutDir)strings" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

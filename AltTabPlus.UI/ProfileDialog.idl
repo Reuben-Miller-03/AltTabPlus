@@ -1,0 +1,12 @@
+namespace AltTabPlus_UI
+{
+    // The form for one profile (ProfileDialog.xaml): when it switches on,
+    // a layout for one monitor, a workspace, and the settings it changes. Saving checks the
+    // profile the way the app reads profiles.json and keeps the dialog open on an error.
+    // UI thread only.
+    [default_interface]
+    runtimeclass ProfileDialog : Microsoft.UI.Xaml.Controls.ContentDialog
+    {
+        ProfileDialog();
+    }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Your window positions: a small monitor per position, and Add position. -->
+<UserControl
+    x:Class="AltTabPlus_UI.PositionsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    IsTabStop="False">
+
+    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+        <local:SettingCard x:Name="AddCard">
+            <local:SettingCard.Action>
+                <Button Click="OnAdd" Content="{local:Loc Id='positions.add', Text='Add position'}" />
+            </local:SettingCard.Action>
+        </local:SettingCard>
+        <StackPanel x:Name="Positions" Spacing="{StaticResource SettingsCardSpacing}" />
+    </StackPanel>
+</UserControl>

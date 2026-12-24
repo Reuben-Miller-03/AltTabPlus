@@ -1,0 +1,12 @@
+namespace AltTabPlus_UI
+{
+    // The profiles editor under the Profiles settings (ProfilesPage.xaml): profiles.json as a
+    // list, which profile applies now and why, and the forms in ProfileDialog and
+    // NewProfileDialog. The settings window attaches its SettingsHost before showing it.
+    // UI thread only.
+    [default_interface]
+    runtimeclass ProfilesPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        ProfilesPage();
+    }
+}

@@ -1,0 +1,44 @@
+namespace AltTabPlus_UI
+{
+    // One row of the settings window, like a Windows Settings card: a header, an optional
+    // description and note on the left, the control (Action) on the right, or under the text
+    // when the window is narrower than 640 px. An optional "Reset" link raises ResetClick.
+    // Controls in Action without an accessible name get the card's header as theirs. An optional
+    // Glyph shows an icon before the text. With Items (SettingItems) the card becomes an
+    // expander, like Windows Settings' cards with sub-options: its header row stays as above and
+    // opening it shows those settings, drawn with the window's setting templates (the
+    // "SettingTemplates" resource of an element around it). IsNested draws a card inside an open
+    // one: no fill or outline of its own, indented under the header text. UI thread.
+    [default_interface]
+    runtimeclass SettingCard : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        SettingCard();
+
+        String Header;
+        String Description;
+        String Note;
+        // A small label after the header ("Preview").
+        String Badge;
+        Object Action;
+        Boolean IsResetVisible;
+        String Glyph;
+        Object Items;
+        Boolean IsExpanded;
+        Boolean IsNested;
+
+        // Tints the card for a moment (a search jumped to it).
+        void Flash();
+        event Windows.Foundation.TypedEventHandler<SettingCard, Object> ResetClick;
+
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty NoteProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BadgeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ActionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsResetVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty GlyphProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsExpandedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsNestedProperty{ get; };
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "ember",
+  "displayName": "Ember",
+  "basedOn": "dark",
+  "mode": "dark",
+  "colors": {
+    "overlayBackground": "#1C1714",
+    "overlayBorder": "#3A2E27",
+    "cardBackground": "#28201B",
+    "cardHover": "#33291F",
+    "cardSelected": "#3D2F22",
+    "cardBorder": "#3A2E27",
+    "selectedOutline": "#F0A030",
+    "textPrimary": "#F5EBE0",
+    "textSecondary": "#C9B6A3",
+    "matchHighlight": "#FFC861",
+    "searchBackground": "#28201B",
+    "searchText": "#F5EBE0",
+    "searchPlaceholder": "#A8968A",
+    "badgeBackground": "#F0A030",
+    "badgeText": "auto",
+    "hintBackground": "#F0A030",
+    "hintText": "auto"
+  },
+  "backdrop": { "type": "acrylic", "tint": "#1C1714", "tintOpacity": 0.85 },
+  "shape": { "overlayRadius": 14, "cardRadius": 10, "thumbnailRadius": 6 },
+  "perAppAccent": false
+}

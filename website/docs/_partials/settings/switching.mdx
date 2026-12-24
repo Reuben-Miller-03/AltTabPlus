@@ -1,0 +1,56 @@
+{/* The settings of this settings page, shown by its guide page and its reference page. Every <Setting> is checked against the settings registry by the DocsReference tests. */}
+
+### Opening
+
+<Setting id="switcher.showDelayMs" name="Hold time before the switcher appears" type="Whole number" default="100" range="0 to 300">
+A quick <Keys combo="Alt+Tab" /> shorter than this goes straight to the last window without showing the switcher at all. In the file, in milliseconds: None is `0`, Short is `50`, Normal is `100`, Long is `200`. **Custom** takes any number in the range.
+</Setting>
+
+<Setting id="switcher.sort" name="Order of the list" type="Choice" default="recent">
+How windows are ordered before you type. <Keys combo="Ctrl+Shift+S" /> changes it while the switcher is open.
+
+<Choice value="recent">Most recently used</Choice>
+<Choice value="app">By app</Choice>
+<Choice value="monitor">By monitor</Choice>
+<Choice value="desktop">By desktop</Choice>
+<Choice value="title">By title</Choice>
+</Setting>
+
+<Setting id="switcher.oneEntryPerApp" name="One entry per app" type="On/off" default="false">
+List apps instead of windows. Rest on an app, or press <Keys combo="Ctrl+Right" />, to see its windows. Searching finds every window either way.
+</Setting>
+
+<Setting id="windows.appIdentity" name="What counts as one app" type="Choice" default="appId" inside="One entry per app">
+Used by **One entry per app**, switching within an app, **Close app** and grouping, so it matters with one entry per app off too. The taskbar keeps browser profiles and installed web apps apart.
+
+<Choice value="appId">As the taskbar groups them</Choice>
+<Choice value="executable">By program file</Choice>
+</Setting>
+
+<Setting id="switcher.predict" name="Guess the next window" type="On/off" default="false">
+Start on the app you usually go to next instead of the last one, once a habit is clear. Learned from your switches and kept on this PC.
+</Setting>
+
+<Setting id="switcher.desktopEntry" name="Show the desktop entry" type="On/off" default="false">
+A last entry that shows the desktop, or brings the windows back.
+</Setting>
+
+### Which windows are listed
+
+<Setting id="windows.includeOtherDesktops" name="Show windows from other desktops" type="On/off" default="false">
+Off lists only the windows on the desktop you're on.
+</Setting>
+
+<Setting id="windows.currentMonitorOnly" name="Only show windows on this monitor" type="On/off" default="false">
+List only the windows on the monitor the switcher opens on. <Keys combo="Ctrl+Shift+M" /> switches this while it's open.
+</Setting>
+
+### More options
+
+<Setting id="windows.includeUntitled" name="Show windows without a title" type="On/off" default="false" more>
+Usually helper windows you never switch to.
+</Setting>
+
+<Setting id="switcher.stickyIdleTimeoutSeconds" name="Close a switcher that's been left open" type="Whole number" default="120" range="10 to 3600" more>
+A switcher opened with <Keys combo="Ctrl+Alt+Tab" /> closes after this long without input. In the file, in seconds: 30 seconds is `30`, 1 minute is `60`, 2 minutes is `120`, 5 minutes is `300`, 15 minutes is `900`. **Custom** takes any number in the range.
+</Setting>

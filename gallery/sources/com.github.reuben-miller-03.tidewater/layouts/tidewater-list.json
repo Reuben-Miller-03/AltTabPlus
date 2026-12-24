@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "tidewater-list",
+  "basedOn": "search-list",
+  "card": {
+    "height": 40,
+    "template": {
+      "accessibleName": "{title}, {appName}",
+      "root": {
+        "type": "stack", "padding": [10, 0], "spacing": 10,
+        "children": [
+          { "type": "icon", "size": 20 },
+          { "type": "text", "text": "{title}", "width": "fill" },
+          { "type": "text", "text": "{appName}", "role": "appName", "width": 140 },
+          { "type": "text", "text": "{lastActivatedAgo}", "role": "appName", "width": 56,
+            "visible": { "field": "lastActivatedAgo", "notEmpty": true } },
+          { "type": "hint", "size": 20 }
+        ]
+      }
+    }
+  }
+}

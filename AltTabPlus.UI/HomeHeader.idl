@@ -1,0 +1,10 @@
+namespace AltTabPlus_UI
+{
+    // The top of the settings window's Home page (HomeHeader.xaml): the app, whether it's on, its
+    // version, and Try the switcher. UI thread only.
+    [default_interface]
+    runtimeclass HomeHeader : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        HomeHeader();
+    }
+}

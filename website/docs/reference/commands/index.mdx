@@ -1,0 +1,110 @@
+---
+title: Command reference
+sidebar_label: All commands
+---
+
+# Command reference
+
+Every action AltTab+ can do is a command with a stable id. Bind any of them to a shortcut in Settings > Input or in a keymap file (`{ "keys": "Ctrl+Alt+N", "command": "window.close" }`), run them from the command palette, or from a script with `AltTabPlus.Cli run <id>`.
+
+- **Global** commands work at any time; the keyboard hook takes their shortcut.
+- **While open** commands work only while the switcher is showing.
+- Commands registered per target are not listed: `app.focus:<exe or app id>` (bring up an app), `profile.set:<name>` (`profile.set:auto` for automatic), `switcher.open:<preset>`, workspace commands and `plugin.run:<plugin>.<action>`.
+
+Shortcuts are those of the **Windows** keymap (the default). The other built-in keymaps start from it and change a few: [Vim](vim.mdx) (h/j/k/l move; those letters no longer search), [Emacs-ish](emacs.mdx), [macOS-like](macos.mdx) (the Win key as Cmd).
+
+## Anywhere
+
+These work at any time, in any app (except the ones that keep Windows' Alt+Tab).
+
+<Commands>
+<Command id="switcher.open" name="Open switcher" scope="global" keys="Alt+Tab">Show the switcher and select the previous window.</Command>
+<Command id="switcher.openReverse" name="Open switcher (reverse)" scope="global" keys="Alt+Shift+Tab">Show the switcher and select the last window.</Command>
+<Command id="switcher.openCurrentApp" name="Switch within app" scope="global" keys="Alt+Backtick">Show only the current app's windows.</Command>
+<Command id="switcher.openSticky" name="Open switcher (sticky)" scope="global" keys="Ctrl+Alt+Tab">Show the switcher and keep it open after the keys are released.</Command>
+<Command id="profile.next" name="Next profile" scope="global">Use the next profile (automatic choice, then each profile in turn).</Command>
+<Command id="palette.open" name="Command palette" scope="global" keys="Ctrl+Alt+Space">Search for something to do: act on the current window, open an app or go to another desktop.</Command>
+<Command id="history.show" name="Recently closed windows" scope="global">Show the windows closed recently; choosing one starts its app again.</Command>
+<Command id="switcher.fastSearch" name="Fast search" scope="global">Open the switcher ready for typing. With the fast search key held, letting go switches.</Command>
+<Command id="desktop.show" name="Show desktop" scope="global">Minimise everything to show the desktop, or bring the windows back.</Command>
+<Command id="input.togglePause" name="Pause or resume" scope="global">Hand Alt+Tab back to Windows, or take it over again.</Command>
+<Command id="workspace.save" name="Save windows as a workspace" scope="global">Save where the open windows are, to put them back later (Settings > Profiles).</Command>
+</Commands>
+
+## While the switcher is open
+
+<Commands>
+<Command id="switcher.next" name="Next window" scope="open" keys="Tab, Backtick">Move the selection forward.</Command>
+<Command id="switcher.previous" name="Previous window" scope="open" keys="Shift+Tab, Shift+Backtick">Move the selection backward.</Command>
+<Command id="switcher.activate" name="Switch to selection" scope="open" keys="Enter">Switch to the selected window and close the switcher.</Command>
+<Command id="switcher.cancel" name="Cancel" scope="open" keys="Escape">Close the switcher and stay on the current window.</Command>
+<Command id="nav.left" name="Move left" scope="open" keys="Left">Move the selection left.</Command>
+<Command id="nav.right" name="Move right" scope="open" keys="Right">Move the selection right.</Command>
+<Command id="nav.up" name="Move up" scope="open" keys="Up">Move the selection up.</Command>
+<Command id="nav.down" name="Move down" scope="open" keys="Down">Move the selection down.</Command>
+<Command id="nav.first" name="First window" scope="open" keys="Home">Select the first window.</Command>
+<Command id="nav.last" name="Last window" scope="open" keys="End">Select the last window.</Command>
+<Command id="nav.pageUp" name="Page up" scope="open" keys="PageUp">Move the selection up a page.</Command>
+<Command id="nav.pageDown" name="Page down" scope="open" keys="PageDown">Move the selection down a page.</Command>
+<Command id="switcher.select1" name="Select window 1" scope="open" keys="1">Select window number 1.</Command>
+<Command id="switcher.select2" name="Select window 2" scope="open" keys="2">Select window number 2.</Command>
+<Command id="switcher.select3" name="Select window 3" scope="open" keys="3">Select window number 3.</Command>
+<Command id="switcher.select4" name="Select window 4" scope="open" keys="4">Select window number 4.</Command>
+<Command id="switcher.select5" name="Select window 5" scope="open" keys="5">Select window number 5.</Command>
+<Command id="switcher.select6" name="Select window 6" scope="open" keys="6">Select window number 6.</Command>
+<Command id="switcher.select7" name="Select window 7" scope="open" keys="7">Select window number 7.</Command>
+<Command id="switcher.select8" name="Select window 8" scope="open" keys="8">Select window number 8.</Command>
+<Command id="switcher.select9" name="Select window 9" scope="open" keys="9">Select window number 9.</Command>
+<Command id="window.close" name="Close window" scope="open" keys="Delete, Ctrl+W">Close the selected window.</Command>
+<Command id="app.closeAll" name="Close app" scope="open" keys="Ctrl+Q">Close every window of the selected app.</Command>
+<Command id="window.minimize" name="Minimise window" scope="open" keys="Ctrl+M">Minimise the selected window.</Command>
+<Command id="window.toggleMaximize" name="Maximise or restore" scope="open" keys="Ctrl+X">Maximise or restore the selected window.</Command>
+<Command id="process.terminate" name="End process" scope="open" keys="Ctrl+Shift+Delete">End the selected window's process (asks first).</Command>
+<Command id="window.moveToMonitor.previous" name="Move to previous monitor" scope="open" keys="Shift+Left">Move the selected window to the previous monitor.</Command>
+<Command id="window.moveToMonitor.next" name="Move to next monitor" scope="open" keys="Shift+Right">Move the selected window to the next monitor.</Command>
+<Command id="window.togglePin" name="Pin or unpin" scope="open" keys="Ctrl+P">Pin the selected window to the front of the list.</Command>
+<Command id="window.snap.left" name="Left half" scope="open" keys="Ctrl+Shift+Left">Put the selected window on the left half of its monitor.</Command>
+<Command id="window.snap.right" name="Right half" scope="open" keys="Ctrl+Shift+Right">Put the selected window on the right half of its monitor.</Command>
+<Command id="window.snap.top" name="Top half" scope="open" keys="Ctrl+Shift+Up">Put the selected window on the top half of its monitor.</Command>
+<Command id="window.snap.bottom" name="Bottom half" scope="open" keys="Ctrl+Shift+Down">Put the selected window on the bottom half of its monitor.</Command>
+<Command id="window.snap.topLeft" name="Top-left quarter" scope="open">Put the selected window in the top-left quarter.</Command>
+<Command id="window.snap.topRight" name="Top-right quarter" scope="open">Put the selected window in the top-right quarter.</Command>
+<Command id="window.snap.bottomLeft" name="Bottom-left quarter" scope="open">Put the selected window in the bottom-left quarter.</Command>
+<Command id="window.snap.bottomRight" name="Bottom-right quarter" scope="open">Put the selected window in the bottom-right quarter.</Command>
+<Command id="window.snap.leftThird" name="Left third" scope="open" keys="Ctrl+1">Put the selected window on the left third of its monitor.</Command>
+<Command id="window.snap.centreThird" name="Centre third" scope="open" keys="Ctrl+2">Put the selected window on the middle third of its monitor.</Command>
+<Command id="window.snap.rightThird" name="Right third" scope="open" keys="Ctrl+3">Put the selected window on the right third of its monitor.</Command>
+<Command id="window.snap.leftTwoThirds" name="Left two thirds" scope="open" keys="Ctrl+4">Put the selected window on the left two thirds of its monitor.</Command>
+<Command id="window.snap.rightTwoThirds" name="Right two thirds" scope="open" keys="Ctrl+5">Put the selected window on the right two thirds of its monitor.</Command>
+<Command id="window.mark" name="Select or deselect" scope="open" keys="Ctrl+Space">Add the window to the ones you're selecting, or take it out. Close, minimise, move and the other window actions then apply to all of them.</Command>
+<Command id="window.markAll" name="Select all" scope="open" keys="Ctrl+A">Select every window in the list, or none.</Command>
+<Command id="window.tile" name="Arrange side by side" scope="open" keys="Ctrl+E">Arrange the windows you selected side by side on one monitor.</Command>
+<Command id="set.toggle" name="Make or undo a window set" scope="open" keys="Ctrl+G">Keep the windows you selected together: switching to one brings the others forward too. On a window that's in a set, undo it.</Command>
+<Command id="window.center" name="Centre" scope="open" keys="Ctrl+Shift+C">Centre the selected window on its monitor.</Command>
+<Command id="window.restorePlacement" name="Restore position" scope="open" keys="Ctrl+Shift+Z">Put the selected window back where it was before it was snapped, centred or moved.</Command>
+<Command id="window.toggleMute" name="Mute or unmute" scope="open" keys="Ctrl+U">Mute the selected window's app, or let it be heard again.</Command>
+<Command id="window.peek" name="Peek at the window" scope="open" keys="Ctrl+Shift+Space">Show the selected window full size, where it is on the desktop, or stop.</Command>
+<Command id="window.toggleTopmost" name="Always on top" scope="open" keys="Ctrl+T">Keep the selected window above others, or stop.</Command>
+<Command id="window.copyTitle" name="Copy title" scope="open" keys="Ctrl+C">Copy the selected window's title.</Command>
+<Command id="window.minimizeOthers" name="Minimise others" scope="open">Minimise every other window in the list.</Command>
+<Command id="app.newWindow" name="New window" scope="open" keys="Ctrl+N">Start another copy of the selected window's app.</Command>
+<Command id="app.openLocation" name="Open file location" scope="open" keys="Ctrl+O">Show the selected window's program in File Explorer.</Command>
+<Command id="app.closeOthers" name="Close other windows of the app" scope="open">Close the selected app's other windows, keeping this one.</Command>
+<Command id="help.cheatSheet" name="Show shortcuts" scope="open" keys="Shift+Slash">Show every shortcut available in the switcher.</Command>
+<Command id="search.deleteChar" name="Delete character" scope="open" keys="Backspace">Delete the last character of the search.</Command>
+<Command id="search.deleteWord" name="Delete word" scope="open" keys="Ctrl+Backspace">Delete the last word of the search.</Command>
+<Command id="hints.toggle" name="Show or hide hint keys" scope="open" keys="Semicolon">Show a letter label on each window; typing a label switches to it.</Command>
+<Command id="switcher.select" name="Select window" scope="open">Select the window under the pointer.</Command>
+<Command id="canvas.autoArrange" name="Auto-arrange canvas" scope="open">Forget the canvas positions you arranged and lay windows out automatically.</Command>
+<Command id="filter.currentMonitor" name="This monitor only" scope="open" keys="Ctrl+Shift+M">Show only the windows on the switcher's monitor, or every window again.</Command>
+<Command id="filter.app.current" name="Only this app" scope="open" keys="Ctrl+Shift+A">Show only the selected window's app (the app: filter).</Command>
+<Command id="filter.desktop.current" name="Only this desktop" scope="open" keys="Ctrl+Shift+D">Show only the windows on the current virtual desktop (the # filter).</Command>
+<Command id="filter.tabs" name="Only tabs" scope="open" keys="Ctrl+Shift+T">Show only tabs, or everything again (the tab: filter).</Command>
+<Command id="filter.closed" name="Recently closed" scope="open" keys="Ctrl+Shift+H">Show the windows closed recently; choosing one starts its app again (the closed: filter).</Command>
+<Command id="filter.clear" name="Remove filters" scope="open" keys="Ctrl+Shift+Backspace">Remove every filter from the search, keeping the text.</Command>
+<Command id="sort.cycle" name="Change sort order" scope="open" keys="Ctrl+Shift+S">Sort by recent use, app, monitor, desktop or title, in turn.</Command>
+<Command id="group.expand" name="Show windows or tabs" scope="open" keys="Ctrl+Right">Show the selected app's windows (one entry per app) or the window's tabs (grouped by window) in place.</Command>
+<Command id="group.collapse" name="Hide windows or tabs" scope="open" keys="Ctrl+Left">Fold the app's windows or the window's tabs away again.</Command>
+<Command id="search.clear" name="Clear search" scope="open">Clear the search and show every window again.</Command>
+<Command id="search.focus" name="Type in the search box" scope="open" keys="Ctrl+F">Keep the switcher open and type into a real text box (for IME input such as Chinese or Japanese).</Command>
+</Commands>

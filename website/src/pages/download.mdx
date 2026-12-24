@@ -1,0 +1,66 @@
+---
+title: Download
+description: Download AltTab+ for Windows 11, as an installer or a portable zip, or build it yourself.
+---
+
+# Download
+
+AltTab+ is a free app for Windows 11. Install it, or run it from a folder.
+
+:::note
+
+No version has been released yet. The current development version is 0.12.0; the [changelog](/changelog) lists what's in it. Until the first release you can [build it yourself](#build-it-yourself).
+
+:::
+
+## Get it
+
+<Cards>
+<Card href="https://github.com/Reuben-Miller-03/AltTabPlus/releases/latest" title="Installer">`AltTabPlus-<version>-setup-x64.exe` (or `-arm64`): works over administrator windows and updates itself.</Card>
+<Card href="https://github.com/Reuben-Miller-03/AltTabPlus/releases/latest" title="Portable zip">`AltTabPlus-<version>-portable-x64.zip` (or `-arm64`): unzip and run, nothing is installed.</Card>
+<Card href="/changelog" title="What's new">The changelog, version by version.</Card>
+</Cards>
+
+[Install](/documentation/get-started/install) compares the two and goes through both step by step.
+
+| | |
+|---|---|
+| Runs on | Windows 11 (Windows 10 21H2 or later should work), on x64 or Arm |
+| Download | About 25 MB, everything it needs included |
+| Disk space | About 70 MB |
+| Inside | The app, the command-line tool (`AltTabPlus.Cli.exe`), the browser extension and its helper |
+| All versions | [Releases on GitHub](https://github.com/Reuben-Miller-03/AltTabPlus/releases) |
+
+### Check the download
+
+To be sure a file is the one published, compare its SHA-256 with the one listed with the release:
+
+```powershell
+Get-FileHash .\AltTabPlus-0.12.0-portable-x64.zip -Algorithm SHA256
+```
+
+## winget (planned)
+
+Once a release is out, AltTab+ will be submitted to the Windows Package Manager. It isn't there yet. When it is:
+
+```powershell
+winget install Reuben-Miller-03.AltTabPlus
+```
+
+## Build it yourself
+
+You need Visual Studio 2026 with the **Desktop development with C++** and **WinUI application development** workloads.
+
+```powershell
+git clone https://github.com/Reuben-Miller-03/AltTabPlus.git
+cd AltTabPlus
+msbuild AltTabPlus.slnx -t:restore -p:RestorePackagesConfig=true -p:Platform=x64
+msbuild AltTabPlus.slnx -p:Configuration=Release -p:Platform=x64 -m
+```
+
+Run it from a Developer PowerShell. The app is then `bin\x64\Release\AltTabPlus.UI\AltTabPlus_UI.exe`. Or open `AltTabPlus.slnx` and start **AltTabPlus.UI**. The repository's [CONTRIBUTING.md](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/CONTRIBUTING.md) has the details.
+
+## Next
+
+- [Install](/documentation/get-started/install) and [the first start](/documentation/get-started/first-run)
+- [Uninstall](/documentation/get-started/uninstall): AltTab+ leaves nothing behind

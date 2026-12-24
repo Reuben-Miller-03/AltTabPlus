@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus switcher presets",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "description": "File format version"
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "pattern": "^[A-Za-z0-9_.-]{1,40}$",
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "windowsAndTabs",
+              "windows",
+              "tabs",
+              "apps",
+              "palette"
+            ]
+          },
+          "filter": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "currentMonitor": {
+                "type": "boolean"
+              },
+              "currentDesktop": {
+                "type": "boolean"
+              },
+              "currentApp": {
+                "type": "boolean"
+              },
+              "ruleGroup": {
+                "type": "string"
+              }
+            }
+          },
+          "sort": {
+            "enum": [
+              "recent",
+              "app",
+              "monitor",
+              "desktop",
+              "title"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    }
+  }
+}

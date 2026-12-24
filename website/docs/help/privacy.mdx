@@ -1,0 +1,57 @@
+---
+title: Privacy
+---
+
+# Privacy
+
+AltTab+ sends nothing about how you use it: there's no telemetry, no analytics and no account. It needs to know your windows' titles to show them, and everything it keeps stays on your PC. This page lists what it keeps, where, and what goes online.
+
+## What goes online
+
+Only two things, both plain HTTPS requests that send nothing about you beyond what any web request does (your IP address and that the request came from AltTab+):
+
+| What | When | Turn it off |
+|---|---|---|
+| **Updates**: asks GitHub for the latest release. The installed version also downloads it from there; the portable one only mentions it in the tray menu. | At most once a week, or when you choose **Check now**. | [Settings > System](../documentation/settings/system.mdx#language-and-updates) > [**Check for updates**](../reference/settings/system.mdx#general-checkForUpdates), or only the download with [**Install updates automatically**](../reference/settings/system.mdx#general-autoUpdate). |
+| **Gallery**: downloads the gallery's list of themes and layouts, their previews, and a package when you install one. | Only while the Gallery page of the settings window is open. | Don't open the Gallery page, or change **Gallery address** (Settings > System > Advanced > More options). |
+
+Nothing else, including the browser extension, the automation API and tab reading, ever leaves your PC.
+
+## What is kept on your PC
+
+In `%LOCALAPPDATA%\AltTabPlus` (or the `data` folder next to the exe for the portable build). Settings can be moved to a synced folder ([Settings > System](../documentation/settings/system.mdx#backup-and-restore)); the rest always stays local.
+
+| File or folder | What's in it | How to clear it |
+|---|---|---|
+| `settings.json`, `themes`, `layouts`, `keymaps`, `rules.json`, `profiles.json`, `presets.json`, `workspaces.json`, `canvas.json` | Your settings and customisation. Rules, presets and workspaces can name apps and window titles you chose. | Edit or delete them; **Reset** in settings. |
+| `search-history.json` | What you typed in the search and which app and title pattern you picked, up to 500 queries; how often you use each app if frequency ranking is on; which app you go to after which, if **Guess the next window** is on. | Settings > Search > **What's remembered**, or turn off **Learn from what you pick**. |
+| `history.json` | Recently closed windows (app and title), only if **Remember closed windows after a restart** is on (Settings > Search). Off by default; otherwise the list is in memory only. | Settings > Search > **What's remembered**. |
+| `logs\` | What the app did: startup, errors, timings, app names and file paths. | Delete the folder. Settings > System > Advanced > **Log detail** sets how much is logged. |
+| `crashes\` | A crash dump after a crash. Dumps are a copy of the app's memory and **can contain window titles** and, with **Text on screen** on, words from your windows. | Delete the folder. Look inside before sharing one. |
+| `last-update-check.txt` | When the update check last ran. | Delete it. |
+
+**Pictures of windows** (previews of minimised windows) are kept in memory only, never written to disk, and are gone when the app quits. Settings > Appearance turns them off.
+
+**Text on screen**, off unless you turn it on (Settings > Search > **What's searched**), reads the words in those pictures with Windows' own text recognition, on your PC. The words are kept in memory only, for windows that are open, and are never saved, logged or sent. They can include private things you had on screen, so leave it off if others can use your account.
+
+## The diagnostics report
+
+[Settings > Diagnostics](../documentation/settings/diagnostics.mdx) can build a report for a bug report. It's written to a file you choose and sent nowhere. By default it **hides window titles**; you decide whether to include them.
+
+## The browser and VS Code extensions
+
+The optional [browser extension](../documentation/use/tabs.mdx) sends each tab's **title** and a small picture of its **site's icon** to AltTab+ on the same PC, through the browser's native messaging. It sends nothing from private windows. AltTab+ keeps both in memory only.
+
+It sends tabs' **addresses** only while **Workspaces remember browser tabs** is on, which it isn't unless you turn it on. Then the addresses of open tabs are held in memory, and saving a workspace writes them to `workspaces.json` in your settings folder, where they stay until you remove the workspace. They're also in backups you make of your settings.
+
+The VS Code extension sends the names of the open tabs and of the open folder, never paths or contents.
+
+None of this goes over the network.
+
+## The automation API
+
+Off by default. When it's on, programs running as you on this PC can list your windows (titles included) through a local named pipe that other users and remote computers can't open. See [Scripting](../reference/scripting/index.mdx).
+
+## Uninstalling
+
+Uninstalling and choosing to remove your settings (or `AltTabPlus_UI.exe --uninstall --remove-settings` for the portable version) removes everything above, the startup entry and the browser extension's registration. With `--keep-settings`, only your settings and customisation (the first row) stay.

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Settings > Gallery: themes and layouts other people made, from the gallery's index.json.
+    The list and previews come from GalleryPage.xaml.cpp; installing goes through the package
+    prompt (PackageDialogs.h), which shows everything in the package before it's installed.
+-->
+<UserControl
+    x:Class="AltTabPlus_UI.GalleryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="GalleryItemTemplate" x:DataType="local:GalleryItem">
+            <Grid Style="{StaticResource GalleryCardStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Style="{StaticResource GalleryPreviewStyle}">
+                    <FontIcon
+                        AutomationProperties.AccessibilityView="Raw"
+                        Style="{StaticResource GalleryPlaceholderIconStyle}"
+                        Visibility="{x:Bind PreviewPlaceholder, Mode=OneWay}" />
+                    <Image
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AccessibilityView="Raw"
+                        Source="{x:Bind Preview, Mode=OneWay}"
+                        Stretch="Uniform" />
+                </Grid>
+                <TextBlock
+                    Grid.Row="1"
+                    Style="{StaticResource SettingsSectionHeaderStyle}"
+                    Margin="0"
+                    Text="{x:Bind Name}"
+                    TextTrimming="CharacterEllipsis" />
+                <TextBlock
+                    Grid.Row="2"
+                    Style="{StaticResource SettingsCardDescriptionStyle}"
+                    Text="{x:Bind Byline}"
+                    TextTrimming="CharacterEllipsis" />
+                <TextBlock
+                    Grid.Row="3"
+                    MaxLines="3"
+                    Style="{StaticResource SettingsSecondaryTextStyle}"
+                    Text="{x:Bind Description}"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="Wrap" />
+                <Grid Grid.Row="4" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource SettingsCardDescriptionStyle}"
+                        Text="{x:Bind Status, Mode=OneWay}"
+                        TextWrapping="Wrap" />
+                    <Button
+                        Grid.Column="1"
+                        AutomationProperties.Name="{x:Bind ActionName, Mode=OneWay}"
+                        Click="OnAction"
+                        Content="{x:Bind Action, Mode=OneWay}"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Tag="{x:Bind Id}"
+                        Visibility="{x:Bind HasAction, Mode=OneWay}" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+        <local:SettingCard x:Name="SourceCard" Header="{local:Loc Id='gallery.header', Text='Themes and layouts others made'}">
+            <local:SettingCard.Action>
+                <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                    <ProgressRing
+                        x:Name="Busy"
+                        Width="20"
+                        Height="20"
+                        AutomationProperties.Name="{local:Loc Id='gallery.loading', Text='Loading the gallery'}"
+                        IsActive="False" />
+                    <Button
+                        x:Name="RefreshButton"
+                        Click="OnRefresh"
+                        Content="{local:Loc Id='gallery.refresh', Text='Refresh'}" />
+                </StackPanel>
+            </local:SettingCard.Action>
+        </local:SettingCard>
+        <TextBox
+            x:Name="SearchBox"
+            Margin="0,8,0,8"
+            AutomationProperties.Name="{local:Loc Id='gallery.search', Text='Search the gallery'}"
+            PlaceholderText="{local:Loc Id='gallery.searchPlaceholder', Text='Search by name, author or style'}"
+            TextChanged="OnSearchChanged" />
+        <InfoBar x:Name="Problem" IsClosable="False" />
+        <TextBlock
+            x:Name="Message"
+            Style="{StaticResource SettingsSecondaryTextStyle}"
+            TextWrapping="Wrap"
+            Visibility="Collapsed" />
+        <ItemsRepeater x:Name="Items" ItemTemplate="{StaticResource GalleryItemTemplate}">
+            <ItemsRepeater.Layout>
+                <UniformGridLayout
+                    ItemsStretch="Fill"
+                    MinColumnSpacing="12"
+                    MinItemWidth="260"
+                    MinRowSpacing="12" />
+            </ItemsRepeater.Layout>
+        </ItemsRepeater>
+    </StackPanel>
+</UserControl>

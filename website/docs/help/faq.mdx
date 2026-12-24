@@ -1,0 +1,81 @@
+---
+title: FAQ
+---
+
+# FAQ
+
+## Getting Alt+Tab back and staying out of the way
+
+### How do I get Windows' Alt+Tab back?
+
+Right-click the tray icon > **Pause**. Quitting, crashing or uninstalling also gives it back: the keyboard hook is removed on every exit path. See [Troubleshooting](index.mdx#get-windows-alttab-back).
+
+### Can I switch to windows that run as administrator?
+
+Yes. The [installed version](../documentation/get-started/install.mdx) runs as administrator itself, so it works over them like over any other window. The portable version doesn't have the rights until you choose **Restart as administrator** in its tray menu; without them, Windows' own Alt+Tab opens while an administrator window is in front.
+
+Apps, links and folders you open from AltTab+ start with your normal rights either way.
+
+### What about full-screen games?
+
+By default, while an exclusive full-screen game is in front, <Keys combo="Alt+Tab" /> goes to Windows (**When a game is full screen** on the [Apps & games](../documentation/settings/apps-games.mdx) page changes that). For a game that should always keep Windows' Alt+Tab, add a [rule](../documentation/customize/rules.mdx) with **Let Windows handle Alt+Tab while it's in front**, or add its process name to **Apps that keep Windows' Alt+Tab** on the same page.
+
+### Remote Desktop and virtual machines?
+
+`mstsc.exe` (Remote Desktop) is in **Apps that keep Windows' Alt+Tab** by default, so <Keys combo="Alt+Tab" /> inside a remote session reaches the remote PC. Add your virtual machine app (VMware, VirtualBox, Hyper-V's `vmconnect.exe`) to that list to do the same. AltTab+ also recovers when you connect to or disconnect from a Remote Desktop session, lock the PC or switch users.
+
+### Win+Tab, Win+L and other Windows keys?
+
+Untouched unless you bind them. Some keys (<Keys combo="Win+L" />, <Keys combo="Ctrl+Alt+Delete" />) are reserved by Windows and can't be used; the shortcut editor says so.
+
+## Privacy and resources
+
+### Does it send anything about me or how I use it?
+
+No. There's no telemetry, not even anonymous. Two things download: the weekly update check (one request to GitHub for the latest release; turn it off with **Check for updates** on the [System](../documentation/settings/system.mdx#language-and-updates) page), and the theme and layout [gallery](../documentation/settings/more-looks.mdx#the-gallery), only while you have its page open. Neither sends anything about you or your windows. [Privacy](privacy.mdx) lists everything AltTab+ keeps.
+
+### Does it use the CPU in the background?
+
+No polling: with the switcher closed it waits for Windows to tell it something changed. The little that remains on some PCs is the graphics driver's own threads. After five minutes unused it also gives most of its memory back to Windows.
+
+### Where are my settings?
+
+`%LOCALAPPDATA%\AltTabPlus`, or wherever you moved them on the [System](../documentation/settings/system.mdx#backup-and-restore) page; portable copies keep them in `data` next to the exe. **Open settings folder** in the tray menu opens it.
+
+## Windows and tabs
+
+### A window I want isn't in the switcher.
+
+[Diagnostics](../documentation/settings/diagnostics.mdx) > **Check every window** says why for each window on screen, and offers an **Always show it** rule when that's the fix.
+
+### Windows' Alt+Tab shows my Edge tabs. Where are they?
+
+Turn on Microsoft Edge on the [Search & tabs](../documentation/settings/search-tabs.mdx#tabs) page, or use the [browser extension](../documentation/use/tabs.mdx#browsers-with-the-alttab-extension). Edge is off at first because AltTab+ reads its tabs through Windows' accessibility interfaces (Windows' own channel for Edge's tabs is only open to the shell), and that makes Edge turn on its accessibility support, which costs it some memory and CPU. File Explorer's tabs are on by default.
+
+### Which apps' tabs can it show?
+
+File Explorer, Microsoft Edge, Chrome and Windows Terminal are checked, and VS Code through its extension. Brave, Vivaldi, Firefox and Notepad can be turned on but haven't been tested yet. Apps that draw their own tabs without telling Windows' accessibility interfaces about them can't be listed; their windows still are.
+
+### Why do tabs show the browser's icon instead of the site's?
+
+Windows' accessibility interfaces don't give out a tab's icon. The [AltTab+ extension](../documentation/use/tabs.mdx) does: with it, tabs show their site's icon.
+
+### Is reading tabs slow?
+
+It happens on its own thread with a time limit (150 ms per window) and never delays the switcher. An app that keeps timing out is left alone for 5 minutes.
+
+## Keyboards
+
+### Which key is Alt+` on my keyboard?
+
+The key left of <Keys combo="1" />, whatever is printed on it (`` ` `` on US and UK, `^` on German, `²` on French). Punctuation keys in shortcuts are named by where they are on the keyboard, and the settings and cheat sheet show them as your keyboard labels them.
+
+### Caps Lock+Tab?
+
+Bind it in the shortcut editor on the [Keyboard & mouse](../documentation/settings/keyboard-mouse.mdx#all-shortcuts) page. Caps Lock still toggles when you tap it on its own.
+
+## When it goes wrong
+
+### It keeps starting in safe mode.
+
+It crashed three times within ten minutes. Use **Restart normally** in the tray menu; if it keeps crashing, the crash dumps in the `crashes` folder help find out why. See [Safe mode](index.mdx#safe-mode).

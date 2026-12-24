@@ -1,0 +1,670 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus settings",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "description": "File format version"
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "switcher": {
+      "type": "object",
+      "properties": {
+        "showDelayMs": {
+          "type": "integer",
+          "minimum": 0.0,
+          "maximum": 300.0,
+          "default": 100,
+          "title": "Hold time before the switcher appears",
+          "description": "A quicker Alt+Tab goes straight to the last window"
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "recent",
+            "app",
+            "monitor",
+            "desktop",
+            "title"
+          ],
+          "default": "recent",
+          "title": "Order of the list",
+          "description": "How windows are ordered before you type"
+        },
+        "oneEntryPerApp": {
+          "type": "boolean",
+          "default": false,
+          "title": "One entry per app",
+          "description": "List apps instead of windows, each opening into its windows"
+        },
+        "predict": {
+          "type": "boolean",
+          "default": false,
+          "title": "Guess the next window",
+          "description": "Start on the app you usually go to next, learned on this PC"
+        },
+        "desktopEntry": {
+          "type": "boolean",
+          "default": false,
+          "title": "Show the desktop entry",
+          "description": "A last entry that shows the desktop, or brings the windows back"
+        },
+        "stickyIdleTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 10.0,
+          "maximum": 3600.0,
+          "default": 120,
+          "title": "Close a switcher that's been left open",
+          "description": "After this long without input, when opened with Ctrl+Alt+Tab"
+        },
+        "gameMode": {
+          "type": "boolean",
+          "default": false,
+          "title": "Straight to the last window in full-screen games",
+          "description": "Without showing the switcher. Wins over leaving Alt+Tab to Windows"
+        }
+      }
+    },
+    "windows": {
+      "type": "object",
+      "properties": {
+        "appIdentity": {
+          "type": "string",
+          "enum": [
+            "appId",
+            "executable"
+          ],
+          "default": "appId",
+          "title": "What counts as one app",
+          "description": "The taskbar keeps browser profiles and web apps apart"
+        },
+        "includeOtherDesktops": {
+          "type": "boolean",
+          "default": false,
+          "title": "Show windows from other desktops",
+          "description": "Off lists only the desktop you're on"
+        },
+        "currentMonitorOnly": {
+          "type": "boolean",
+          "default": false,
+          "title": "Only show windows on this monitor",
+          "description": "The monitor the switcher opens on"
+        },
+        "includeUntitled": {
+          "type": "boolean",
+          "default": false,
+          "title": "Show windows without a title",
+          "description": "Usually helper windows you never switch to"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "title": "Your window positions",
+          "description": "Places of your own to put a window, from a shortcut"
+        }
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "default": "windows-default",
+          "title": "Theme",
+          "description": "The switcher's colours, fonts and corners"
+        },
+        "colorMode": {
+          "type": "string",
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ],
+          "default": "system",
+          "title": "Light or dark"
+        },
+        "layout": {
+          "type": "string",
+          "default": "grid",
+          "title": "Layout",
+          "description": "How the switcher is arranged"
+        },
+        "portraitLayout": {
+          "type": "string",
+          "default": "",
+          "title": "Layout on tall monitors",
+          "description": "For monitors that are taller than they're wide"
+        },
+        "textScale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 2.0,
+          "default": 1.0,
+          "title": "Text size",
+          "description": "On top of Windows' own text size"
+        },
+        "previewScale": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2.0,
+          "default": 1.0,
+          "title": "Card size",
+          "description": "The cards and the window previews in them"
+        },
+        "lastFramePreviews": {
+          "type": "boolean",
+          "default": true,
+          "title": "Previews of minimised windows",
+          "description": "How they last looked, kept in memory and never saved"
+        },
+        "peek": {
+          "type": "boolean",
+          "default": false,
+          "title": "Peek at the selected window",
+          "description": "Show it full size behind the switcher before you switch"
+        },
+        "peekDelayMs": {
+          "type": "integer",
+          "minimum": 0.0,
+          "maximum": 3000.0,
+          "default": 400,
+          "title": "Wait before peeking"
+        },
+        "soundBadges": {
+          "type": "boolean",
+          "default": true,
+          "title": "Show which apps play sound",
+          "description": "A speaker on their cards"
+        },
+        "reducedMotion": {
+          "type": "string",
+          "enum": [
+            "system",
+            "on",
+            "off"
+          ],
+          "default": "system",
+          "title": "Animations"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "keymap": {
+          "type": "string",
+          "default": "windows",
+          "title": "Shortcut set",
+          "description": "The set of shortcuts to start from"
+        },
+        "winTab": {
+          "type": "boolean",
+          "default": false,
+          "title": "Win+Tab opens the switcher too",
+          "description": "Instead of Windows' Task View"
+        },
+        "passThroughFullscreen": {
+          "type": "boolean",
+          "default": true,
+          "title": "Windows' Alt+Tab in full-screen games",
+          "description": "Leave Alt+Tab to Windows while a game is full screen"
+        },
+        "excludedProcesses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "mstsc.exe"
+          ],
+          "title": "Apps that keep Windows' Alt+Tab",
+          "description": "Alt+Tab goes to them, for remote desktops and virtual machines"
+        }
+      }
+    },
+    "hints": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "onKey",
+            "always"
+          ],
+          "default": "onKey",
+          "title": "Hint keys",
+          "description": "Letters on each window: type one to switch to it"
+        },
+        "alphabet": {
+          "type": "string",
+          "default": "asdfghjkl",
+          "title": "Letters to use",
+          "description": "Easiest to reach first"
+        }
+      }
+    },
+    "mouse": {
+      "type": "object",
+      "properties": {
+        "hotCorner": {
+          "type": "string",
+          "enum": [
+            "none",
+            "topLeft",
+            "topRight",
+            "bottomLeft",
+            "bottomRight"
+          ],
+          "default": "none",
+          "title": "Hot corner",
+          "description": "Push the pointer into it to open the switcher"
+        },
+        "screenEdge": {
+          "type": "string",
+          "enum": [
+            "none",
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "default": "none",
+          "title": "Screen edge",
+          "description": "Push the pointer against it to open the switcher"
+        },
+        "triggerButton": {
+          "type": "string",
+          "enum": [
+            "none",
+            "back",
+            "forward"
+          ],
+          "default": "none",
+          "title": "Side button",
+          "description": "Opens the switcher instead of going back or forward"
+        },
+        "hoverSelect": {
+          "type": "boolean",
+          "default": false,
+          "title": "Select by hovering",
+          "description": "Rest the pointer on a window to select it"
+        },
+        "hoverDelayMs": {
+          "type": "integer",
+          "minimum": 0.0,
+          "maximum": 2000.0,
+          "default": 250,
+          "title": "Wait before selecting"
+        }
+      }
+    },
+    "gestures": {
+      "type": "object",
+      "properties": {
+        "touchpad": {
+          "type": "string",
+          "enum": [
+            "off",
+            "threeFingers",
+            "fourFingers"
+          ],
+          "default": "off",
+          "title": "Touchpad swipe",
+          "description": "Swipe sideways to open, keep going to choose, let go to switch"
+        },
+        "touchScreen": {
+          "type": "string",
+          "enum": [
+            "off",
+            "threeFingers",
+            "fourFingers"
+          ],
+          "default": "off",
+          "title": "Touch screen swipe",
+          "description": "The same swipes on a touch screen"
+        },
+        "controller": {
+          "type": "boolean",
+          "default": false,
+          "title": "Game controller",
+          "description": "View and Menu together open it, the stick chooses, A switches"
+        }
+      }
+    },
+    "search": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "fuzzy",
+            "wordPrefix",
+            "substring"
+          ],
+          "default": "fuzzy",
+          "title": "How typing matches",
+          "description": "With gaps, \"vsc\" finds Visual Studio Code"
+        },
+        "foldAccents": {
+          "type": "boolean",
+          "default": true,
+          "title": "Ignore accents",
+          "description": "\"e\" finds \"é\""
+        },
+        "typos": {
+          "type": "boolean",
+          "default": true,
+          "title": "Typing mistakes",
+          "description": "\"chorme\" finds Chrome, when nothing else matches"
+        },
+        "pinyin": {
+          "type": "boolean",
+          "default": true,
+          "title": "Chinese by pinyin",
+          "description": "\"weixin\" or \"wx\" finds 微信"
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "processName": {
+              "type": "boolean",
+              "default": true,
+              "title": "Program names",
+              "description": "The file name, such as \"msedge\""
+            },
+            "monitor": {
+              "type": "boolean",
+              "default": true,
+              "title": "Monitor names",
+              "description": "Type @2 for monitor 2"
+            },
+            "desktop": {
+              "type": "boolean",
+              "default": true,
+              "title": "Desktop names",
+              "description": "Type #name for one desktop"
+            },
+            "exePath": {
+              "type": "boolean",
+              "default": false,
+              "title": "Program locations",
+              "description": "The folder a program runs from"
+            },
+            "ruleGroup": {
+              "type": "boolean",
+              "default": true,
+              "title": "Rule groups",
+              "description": "The group a per-app rule puts a window in"
+            },
+            "windowTitle": {
+              "type": "boolean",
+              "default": false,
+              "title": "A tab's window title",
+              "description": "Finding a window then lists all its tabs"
+            },
+            "screenText": {
+              "type": "boolean",
+              "default": false,
+              "title": "Text on screen",
+              "description": "Words you last saw in a window. Read on this PC, never saved or sent"
+            }
+          }
+        },
+        "fastKey": {
+          "type": "string",
+          "enum": [
+            "off",
+            "capsLock",
+            "rightCtrl",
+            "rightAlt"
+          ],
+          "default": "off",
+          "title": "Fast search key",
+          "description": "Hold it, type a letter or two, let go to switch"
+        },
+        "unifiedResults": {
+          "type": "boolean",
+          "default": false,
+          "title": "Apps and desktops in results",
+          "description": "Also find apps to start, desktops and closed windows"
+        },
+        "learn": {
+          "type": "boolean",
+          "default": true,
+          "title": "Learn from what you pick",
+          "description": "What you chose for the same letters comes first next time"
+        },
+        "ranking": {
+          "type": "object",
+          "properties": {
+            "frequency": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.0,
+              "title": "Favour apps you use often",
+              "description": "Counts your switches over the last few weeks"
+            },
+            "recency": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.3,
+              "title": "Favour recent windows",
+              "description": "When results match equally well"
+            }
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "inSwitcher": {
+          "type": "boolean",
+          "default": false,
+          "title": "Recently closed windows",
+          "description": "Show them after the open windows"
+        },
+        "persist": {
+          "type": "boolean",
+          "default": false,
+          "title": "Remember them after a restart",
+          "description": "Keeps their titles in a file on this PC"
+        }
+      }
+    },
+    "tabs": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "off",
+            "recent",
+            "all",
+            "grouped",
+            "byApp"
+          ],
+          "default": "auto",
+          "title": "Tabs in the switcher",
+          "description": "List the tabs of the apps below as entries of their own"
+        },
+        "recentCount": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 20.0,
+          "default": 3,
+          "title": "Recent tabs to show",
+          "description": "With Recent tabs"
+        },
+        "springLoadMs": {
+          "type": "integer",
+          "minimum": 0.0,
+          "maximum": 3000.0,
+          "default": 600,
+          "title": "Open a window's tabs after resting on it",
+          "description": "With Grouped under each window"
+        },
+        "extension": {
+          "type": "boolean",
+          "default": false,
+          "title": "Browsers and VS Code, with the extension",
+          "description": "Exact and instant, for Edge, Chrome, Brave, Vivaldi, Firefox and VS Code"
+        },
+        "siteIcons": {
+          "type": "boolean",
+          "default": true,
+          "title": "Website icons",
+          "description": "Each site's icon on its tabs"
+        },
+        "saveAddresses": {
+          "type": "boolean",
+          "default": false,
+          "title": "Workspaces remember browser tabs",
+          "description": "Saves their web addresses on this PC, to open them again"
+        },
+        "edge": {
+          "type": "boolean",
+          "default": false,
+          "title": "Microsoft Edge",
+          "description": "Without the extension. Edge then uses more memory"
+        },
+        "chrome": {
+          "type": "boolean",
+          "default": false,
+          "title": "Chrome, Brave and Vivaldi",
+          "description": "Without the extension. They then use more memory"
+        },
+        "firefox": {
+          "type": "boolean",
+          "default": false,
+          "title": "Firefox",
+          "description": "Without the extension"
+        },
+        "explorer": {
+          "type": "boolean",
+          "default": true,
+          "title": "File Explorer"
+        },
+        "terminal": {
+          "type": "boolean",
+          "default": false,
+          "title": "Windows Terminal"
+        },
+        "notepad": {
+          "type": "boolean",
+          "default": false,
+          "title": "Notepad"
+        }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "string",
+          "default": "",
+          "title": "Profile in use",
+          "description": "Automatic goes by when each profile applies"
+        }
+      }
+    },
+    "general": {
+      "type": "object",
+      "properties": {
+        "adminNotice": {
+          "type": "boolean",
+          "default": true,
+          "title": "Say when an administrator window blocks Alt+Tab",
+          "description": "Only while AltTab+ runs without administrator rights"
+        },
+        "language": {
+          "type": "string",
+          "default": "system",
+          "title": "Language",
+          "description": "For AltTab+'s own windows and menus"
+        },
+        "checkForUpdates": {
+          "type": "boolean",
+          "default": true,
+          "title": "Check for updates",
+          "description": "Asks GitHub once a week. Nothing else is sent"
+        },
+        "autoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "title": "Install updates automatically",
+          "description": "While you're away. The portable version only tells you"
+        },
+        "firstRunDone": {
+          "type": "boolean",
+          "default": false,
+          "title": "Skip the welcome steps",
+          "description": "Off shows them again the next time AltTab+ starts"
+        }
+      }
+    },
+    "automation": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "title": "Scripts and plugins",
+          "description": "Let your own programs switch windows and add actions"
+        }
+      }
+    },
+    "advanced": {
+      "type": "object",
+      "properties": {
+        "showPerformance": {
+          "type": "boolean",
+          "default": false,
+          "title": "Show performance numbers",
+          "description": "How long the switcher took to appear, in its corner"
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "trace",
+            "debug",
+            "info",
+            "warn",
+            "error",
+            "critical",
+            "off"
+          ],
+          "default": "info",
+          "title": "Log detail",
+          "description": "How much goes into the log file"
+        }
+      }
+    },
+    "gallery": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "default": "https://raw.githubusercontent.com/Reuben-Miller-03/AltTabPlus/master/gallery/index.json",
+          "title": "Gallery address",
+          "description": "Read only when you open the gallery"
+        }
+      }
+    }
+  }
+}

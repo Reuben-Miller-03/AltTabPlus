@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The settings folder and backups (System), and single-file import/export and packs (More themes
+    and layouts): ShowOnly picks which. Every action reports its result in the settings window's info bar (SettingsHost).
+-->
+<UserControl
+    x:Class="AltTabPlus_UI.BackupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="PackageTemplate" x:DataType="local:ListEntry">
+            <local:SettingCard Glyph="&#xE7B8;" Description="{x:Bind Detail}" Header="{x:Bind Title}">
+                <local:SettingCard.Action>
+                    <Button
+                        AutomationProperties.Name="{x:Bind ActionName}"
+                        Click="OnUninstall"
+                        Content="{x:Bind Action}"
+                        Tag="{x:Bind Id}" />
+                </local:SettingCard.Action>
+            </local:SettingCard>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+        <StackPanel x:Name="BackupPart" Spacing="{StaticResource SettingsCardSpacing}">
+        <local:SettingCard Glyph="&#xE8B7;" x:Name="FolderCard" Header="{local:Loc Id='settings.settingsFolder', Text='Settings folder'}" Note="{local:Loc Id='settings3.putItInOnedriveOr', Text='Put it in OneDrive or another synced folder to use the same settings on several PCs.'}">
+            <local:SettingCard.Action>
+                <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                    <Button Click="OnChangeFolder" Content="{local:Loc Id='settings3.change', Text='Change…'}" />
+                    <Button x:Name="DefaultFolderButton" Click="OnDefaultFolder" Content="{local:Loc Id='settings3.useDefault', Text='Use default'}" />
+                </StackPanel>
+            </local:SettingCard.Action>
+        </local:SettingCard>
+        <local:SettingCard Glyph="&#xE74E;" Description="{local:Loc Id='backup.backUpDescription', Text=&quot;Your settings, rules, shortcuts, themes and layouts in one file&quot;}" Header="{local:Loc Id='backup.backUpHeader', Text='Back up your settings'}">
+            <local:SettingCard.Action>
+                <Button Click="OnBackUp" Content="{local:Loc Id='settings3.backUp', Text='Back up…'}" />
+            </local:SettingCard.Action>
+        </local:SettingCard>
+        <local:SettingCard Glyph="&#xE777;" Description="{local:Loc Id='backup.restoreDescription', Text=&quot;Replaces your settings with a backup's. What you have now is backed up first.&quot;}" Header="{local:Loc Id='settings.restoreFromABackup', Text='Restore from a backup'}">
+            <local:SettingCard.Action>
+                <Button Click="OnRestore" Content="{local:Loc Id='settings3.restore', Text='Restore…'}" />
+            </local:SettingCard.Action>
+        </local:SettingCard>
+
+        </StackPanel>
+        <StackPanel x:Name="SharePart" Spacing="{StaticResource SettingsCardSpacing}">
+        <TextBlock Style="{StaticResource SettingsSectionHeaderStyle}" Text="{local:Loc Id='share.title', Text='Share and import'}" />
+        <local:SettingCard Glyph="&#xE896;" Description="{local:Loc Id='settings3.addAThemeLayoutOr', Text=&quot;A theme, layout or shortcut set someone sent you. It never replaces one of yours.&quot;}" Header="{local:Loc Id='settings.import', Text='Import'}">
+            <local:SettingCard.Action>
+                <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                    <Button Click="OnImport" Content="{local:Loc Id='backup.importTheme', Text='Theme…'}" Tag="theme" />
+                    <Button Click="OnImport" Content="{local:Loc Id='backup.importLayout', Text='Layout…'}" Tag="layout" />
+                    <Button Click="OnImport" Content="{local:Loc Id='backup.importKeymap', Text='Shortcuts…'}" Tag="keymap" />
+                </StackPanel>
+            </local:SettingCard.Action>
+        </local:SettingCard>
+        <local:SettingCard Glyph="&#xE72D;" Description="{local:Loc Id='settings3.saveOneAsAFile', Text=&quot;One of yours as a file to send&quot;}" Header="{local:Loc Id='settings.export', Text='Export'}">
+            <local:SettingCard.Action>
+                <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                    <ComboBox
+                        x:Name="ExportKind"
+                        AutomationProperties.Name="{local:Loc Id='backup.exportKind', Text='What to export'}"
+                        SelectionChanged="OnExportKindChanged">
+                        <ComboBoxItem Content="{local:Loc Id='backup.kind.theme', Text='Theme'}" />
+                        <ComboBoxItem Content="{local:Loc Id='backup.kind.layout', Text='Layout'}" />
+                        <ComboBoxItem Content="{local:Loc Id='backup.kind.keymap', Text='Shortcuts'}" />
+                    </ComboBox>
+                    <ComboBox
+                        x:Name="ExportName"
+                        MinWidth="180"
+                        AutomationProperties.Name="{local:Loc Id='backup.exportName', Text='Which one'}" />
+                    <Button Click="OnExport" Content="{local:Loc Id='settings3.export', Text='Export…'}" />
+                </StackPanel>
+            </local:SettingCard.Action>
+        </local:SettingCard>
+        <local:SettingCard Glyph="&#xE719;" Description="{local:Loc Id='settings.sharePackagesHelp', Text='Several themes, layouts and shortcut sets with their pictures, in one file'}" Header="{local:Loc Id='settings.sharePackages', Text='Packs'}">
+            <local:SettingCard.Action>
+                <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                    <Button Click="OnInstallPackage" Content="{local:Loc Id='settings.installPackage', Text='Install…'}" />
+                    <Button
+                        Click="OnSaveAsPackage"
+                        Content="{local:Loc Id='settings.saveAsPackage', Text='Make a pack…'}"
+                        ToolTipService.ToolTip="{local:Loc Id='settings.saveAsPackageTip', Text='Put themes, layouts and keymaps with their pictures in one file to share'}" />
+                </StackPanel>
+            </local:SettingCard.Action>
+        </local:SettingCard>
+        <ItemsControl x:Name="PackageList" IsTabStop="False" ItemTemplate="{StaticResource PackageTemplate}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

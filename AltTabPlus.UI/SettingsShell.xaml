@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The settings window: navigation, search, the page area and
+    the small "Saved, Undo" message. Pages from the settings registry are SettingItems shown
+    through the card templates below (section headings too; advanced settings under More options).
+    The hand-built parts of a page (editors, Diagnostics, the gallery) go into PageExtras, and
+    the layout designer into DesignerHost. SettingsWindow.cpp is the controller: it fills the
+    navigation from the registry and handles the events.
+-->
+<Window
+    x:Class="AltTabPlus_UI.SettingsShell"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root">
+        <Grid.Resources>
+            <!-- One card template per kind of setting (SettingItem.Kind). -->
+            <DataTemplate x:Key="ToggleSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <!-- On or Off is before the switch, so switches line up on the right. -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource SettingsStateTextStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                AutomationProperties.AccessibilityView="Content"
+                                Text="{x:Bind Status, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource SettingsStateTextStyle}" Text="{x:Bind StateText, Mode=OneWay}" />
+                            <ToggleSwitch
+                                MinWidth="0"
+                                IsOn="{x:Bind IsOn, Mode=TwoWay}"
+                                OffContent="{x:Null}"
+                                OnContent="{x:Null}" />
+                        </StackPanel>
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <DataTemplate x:Key="NumberSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <NumberBox
+                            MinWidth="140"
+                            Maximum="{x:Bind Maximum}"
+                            Minimum="{x:Bind Minimum}"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind Number, Mode=TwoWay}" />
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <DataTemplate x:Key="ChoiceSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <ComboBox
+                            MinWidth="240"
+                            ItemsSource="{x:Bind Choices}"
+                            SelectedIndex="{x:Bind SelectedIndex, Mode=TwoWay}" />
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <DataTemplate x:Key="TextSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <!-- TwoWay TextBox bindings save on LostFocus, not on every key. -->
+                        <TextBox MinWidth="240" MaxWidth="320" Text="{x:Bind Text, Mode=TwoWay}" />
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <DataTemplate x:Key="ListSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <TextBox
+                            MinWidth="240"
+                            MinHeight="64"
+                            AcceptsReturn="True"
+                            PlaceholderText="{local:Loc Id='settings2.onePerLine', Text='One per line'}"
+                            Text="{x:Bind Text, Mode=TwoWay}" />
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <!-- A size: a slider that says what it is set to. -->
+            <DataTemplate x:Key="PercentSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource SettingsStateTextStyle}" Text="{x:Bind NumberText, Mode=OneWay}" />
+                            <Slider
+                                Width="200"
+                                IsThumbToolTipEnabled="False"
+                                Maximum="{x:Bind Maximum}"
+                                Minimum="{x:Bind Minimum}"
+                                LargeChange="10"
+                                SmallChange="5"
+                                StepFrequency="1"
+                                Value="{x:Bind Number, Mode=TwoWay}" />
+                        </StackPanel>
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <!-- An amount of time by name, or Custom in seconds. -->
+            <DataTemplate x:Key="DurationSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                            <NumberBox
+                                Width="112"
+                                AutomationProperties.Name="{local:Loc Id='settings.seconds', Text='Seconds'}"
+                                LargeChange="1"
+                                SmallChange="0.05"
+                                SpinButtonPlacementMode="Compact"
+                                ToolTipService.ToolTip="{local:Loc Id='settings.seconds', Text='Seconds'}"
+                                Visibility="{x:Bind IsCustom, Mode=OneWay}"
+                                Value="{x:Bind Seconds, Mode=TwoWay}" />
+                            <ComboBox
+                                MinWidth="160"
+                                ItemsSource="{x:Bind Choices}"
+                                SelectedIndex="{x:Bind SelectedIndex, Mode=TwoWay}" />
+                        </StackPanel>
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <!-- A card of tick boxes, and how many are on. -->
+            <DataTemplate x:Key="GroupSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <TextBlock Style="{StaticResource SettingsSecondaryTextStyle}" Text="{x:Bind Status, Mode=OneWay}" />
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <!-- Something to do rather than set ("Check now"). -->
+            <DataTemplate x:Key="ActionSettingTemplate" x:DataType="local:SettingItem">
+                <local:SettingCard
+                    Badge="{x:Bind Badge}"
+                    Description="{x:Bind Description, Mode=OneWay}"
+                    Glyph="{x:Bind Glyph}"
+                    Header="{x:Bind Header}"
+                    IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                    IsNested="{x:Bind IsChild}"
+                    IsResetVisible="{x:Bind IsModified, Mode=OneWay}"
+                    Items="{x:Bind Children}"
+                    Note="{x:Bind Note, Mode=OneWay}"
+                    ResetClick="{x:Bind Reset}">
+                    <local:SettingCard.Action>
+                        <Button
+                            Click="{x:Bind Open}"
+                            Content="{x:Bind ButtonText}"
+                            IsEnabled="{x:Bind CanPress, Mode=OneWay}" />
+                    </local:SettingCard.Action>
+                </local:SettingCard>
+            </DataTemplate>
+            <DataTemplate x:Key="TickSettingTemplate" x:DataType="local:SettingItem">
+                <Border Style="{StaticResource SettingsTickRowStyle}">
+                    <CheckBox
+                        AutomationProperties.HelpText="{x:Bind Description}"
+                        AutomationProperties.Name="{x:Bind Header}"
+                        IsChecked="{x:Bind IsTicked, Mode=TwoWay}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingsCardHeaderStyle}" Text="{x:Bind Header}" />
+                            <TextBlock Style="{StaticResource SettingsCardDescriptionStyle}" Text="{x:Bind Description}" />
+                        </StackPanel>
+                    </CheckBox>
+                </Border>
+            </DataTemplate>
+            <!-- A heading between groups of settings on a page ("Matching", "What's searched"). -->
+            <DataTemplate x:Key="SectionSettingTemplate" x:DataType="local:SettingItem">
+                <TextBlock
+                    Margin="{x:Bind HeadingMargin}"
+                    AutomationProperties.HeadingLevel="Level2"
+                    Style="{StaticResource SettingsSectionHeaderStyle}"
+                    Text="{x:Bind Header}" />
+            </DataTemplate>
+            <!-- A card that opens a page inside this one ("Keyboard" on Input), like Windows
+                 Settings' navigation cards: icon, name, what's there, and a chevron. -->
+            <DataTemplate x:Key="PageSettingTemplate" x:DataType="local:SettingItem">
+                <Button
+                    AutomationProperties.HelpText="{x:Bind Description}"
+                    AutomationProperties.Name="{x:Bind Header}"
+                    Click="{x:Bind Open}"
+                    Style="{StaticResource SettingsLinkCardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon AutomationProperties.AccessibilityView="Raw" Glyph="{x:Bind Glyph}" Style="{StaticResource SettingsCardIconStyle}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Style="{StaticResource SettingsCardHeaderStyle}" Text="{x:Bind Header}" />
+                            <TextBlock Style="{StaticResource SettingsCardDescriptionStyle}" Text="{x:Bind Description}" />
+                        </StackPanel>
+                        <FontIcon
+                            Grid.Column="2"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Glyph="{x:Bind Trailing}"
+                            Style="{StaticResource SettingsChevronStyle}" />
+                    </Grid>
+                </Button>
+            </DataTemplate>
+            <local:SettingTemplateSelector
+                x:Key="SettingTemplates"
+                Action="{StaticResource ActionSettingTemplate}"
+                Choice="{StaticResource ChoiceSettingTemplate}"
+                Duration="{StaticResource DurationSettingTemplate}"
+                Group="{StaticResource GroupSettingTemplate}"
+                List="{StaticResource ListSettingTemplate}"
+                Number="{StaticResource NumberSettingTemplate}"
+                Page="{StaticResource PageSettingTemplate}"
+                Percent="{StaticResource PercentSettingTemplate}"
+                Section="{StaticResource SectionSettingTemplate}"
+                Text="{StaticResource TextSettingTemplate}"
+                Tick="{StaticResource TickSettingTemplate}"
+                Toggle="{StaticResource ToggleSettingTemplate}" />
+
+            <!-- A new page slides up and fades in (Fluent's "page refresh"); SettingsWindow
+                 skips it when Windows' animation effects are off. -->
+            <Storyboard x:Key="PageEnterStoryboard">
+                <DoubleAnimation
+                    Storyboard.TargetName="PageShift"
+                    Storyboard.TargetProperty="Y"
+                    From="20"
+                    To="0"
+                    Duration="0:0:0.2">
+                    <DoubleAnimation.EasingFunction>
+                        <ExponentialEase EasingMode="EaseOut" Exponent="7" />
+                    </DoubleAnimation.EasingFunction>
+                </DoubleAnimation>
+                <DoubleAnimation
+                    Storyboard.TargetName="PageArea"
+                    Storyboard.TargetProperty="Opacity"
+                    From="0"
+                    To="1"
+                    Duration="0:0:0.1" />
+            </Storyboard>
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Back, the menu button (when the menu is folded), the app and the search box, on the
+             same surface as the menu and the page. -->
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="{local:Loc Id='settings2.alttabplusSettings', Text='AltTab+ Settings'}"
+            IsBackButtonVisible="False"
+            IsPaneToggleButtonVisible="False">
+            <TitleBar.Resources>
+                <HorizontalAlignment x:Key="TitleBarContentHorizontalAlignment">Stretch</HorizontalAlignment>
+                <x:Double x:Key="TitleBarMinDragRegionWidth">24</x:Double>
+            </TitleBar.Resources>
+            <AutoSuggestBox
+                x:Name="Search"
+                MaxWidth="480"
+                VerticalAlignment="Center"
+                AutomationProperties.Name="{local:Loc Id='settings2.findASetting', Text='Find a setting'}"
+                PlaceholderText="{local:Loc Id='settings2.findASetting', Text='Find a setting'}"
+                QueryIcon="Find" />
+        </TitleBar>
+
+        <!-- Full pane from 1000 px, icons only from 640 px, behind the menu button below that
+             (like Windows Settings). -->
+        <NavigationView
+            x:Name="Nav"
+            Grid.Row="1"
+            CompactModeThresholdWidth="640"
+            ExpandedModeThresholdWidth="1000"
+            IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
+            IsSettingsVisible="False"
+            IsTitleBarAutoPaddingEnabled="False"
+            OpenPaneLength="280"
+            PaneDisplayMode="Auto">
+            <NavigationView.Resources>
+                <!-- No panel behind the page: only cards have a background. -->
+                <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+                <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+            </NavigationView.Resources>
+            <NavigationView.KeyboardAccelerators>
+                <!-- Ctrl+F: to the search box from anywhere in the window. -->
+                <KeyboardAccelerator x:Name="FindAccelerator" Key="F" Modifiers="Control" />
+                <!-- Ctrl+Z: the last change (a text box being edited undoes its own typing first). -->
+                <KeyboardAccelerator x:Name="UndoAccelerator" Key="Z" Modifiers="Control" />
+            </NavigationView.KeyboardAccelerators>
+
+            <Grid x:Name="PageArea">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="PageShift" />
+                </Grid.RenderTransform>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <!-- The page column, centred beside the menu: the middle takes all the width up to
+                     its maximum, the sides share what's left. -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="PageColumn" Width="10000*" MaxWidth="{StaticResource SettingsColumnMaxWidth}" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- The page's place ("Appearance > Customise this look"), Windows Settings style: the title, and
+                     the pages above it to go back to. -->
+                <BreadcrumbBar
+                    x:Name="PageTitle"
+                    Grid.Column="1"
+                    Margin="{StaticResource SettingsTitleMargin}"
+                    AutomationProperties.HeadingLevel="Level1"
+                    AutomationProperties.Name="{local:Loc Id='settings.whereYouAre', Text='Where you are'}">
+                    <BreadcrumbBar.Resources>
+                        <StaticResource x:Key="BreadcrumbBarItemThemeFontSize" ResourceKey="TitleTextBlockFontSize" />
+                        <StaticResource x:Key="BreadcrumbBarItemFontWeight" ResourceKey="SettingsBreadcrumbFontWeight" />
+                        <StaticResource x:Key="BreadcrumbBarChevronFontSize" ResourceKey="SettingsBreadcrumbChevronSize" />
+                        <StaticResource x:Key="BreadcrumbBarChevronPadding" ResourceKey="SettingsBreadcrumbChevronPadding" />
+                        <!-- The pages above the current one are grey, as in Windows Settings. -->
+                        <StaticResource x:Key="BreadcrumbBarNormalForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                        <StaticResource x:Key="BreadcrumbBarForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
+                    </BreadcrumbBar.Resources>
+                </BreadcrumbBar>
+
+                <InfoBar
+                    x:Name="ErrorBar"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="{StaticResource SettingsBarMargin}"
+                    IsOpen="False"
+                    Severity="Error" />
+
+                <!-- The part of a page that stays while the rest scrolls (Customise this look). -->
+                <Border x:Name="PinnedHost" Grid.Row="2" Grid.Column="1" Margin="{StaticResource SettingsBarMargin}" />
+
+                <!-- As wide as the window, so the scroll bar is at its edge; the same columns inside. -->
+                <ScrollViewer x:Name="Scroller" Grid.Row="3" Grid.ColumnSpan="3">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10000*" MaxWidth="{StaticResource SettingsColumnMaxWidth}" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                    <StackPanel x:Name="Rows" Grid.Column="1" Padding="{StaticResource SettingsRowsPadding}" Spacing="{StaticResource SettingsCardSpacing}">
+                        <ItemsControl x:Name="SettingsList" IsTabStop="False" ItemTemplateSelector="{StaticResource SettingTemplates}">
+                            <!-- Cards below an expander glide to their new place as it opens or closes. -->
+                            <ItemsControl.ItemContainerTransitions>
+                                <TransitionCollection>
+                                    <RepositionThemeTransition IsStaggeringEnabled="False" />
+                                </TransitionCollection>
+                            </ItemsControl.ItemContainerTransitions>
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+
+                        <!-- The page's hand-built part, filled by SettingsWindow.cpp. -->
+                        <StackPanel x:Name="PageExtras" Spacing="{StaticResource SettingsCardSpacing}" />
+
+                        <!-- The page's advanced settings, out of the way until wanted. -->
+                        <Expander
+                            x:Name="MoreOptions"
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            Visibility="Collapsed">
+                            <Expander.Header>
+                                <StackPanel Padding="0,8" Spacing="2">
+                                    <TextBlock Text="{local:Loc Id='settings.moreOptions', Text='More options'}" />
+                                    <TextBlock x:Name="MoreOptionsSummary" Style="{StaticResource SettingsCardDescriptionStyle}" />
+                                </StackPanel>
+                            </Expander.Header>
+                            <ItemsControl x:Name="AdvancedList" IsTabStop="False" ItemTemplateSelector="{StaticResource SettingTemplates}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="{StaticResource SettingsCardSpacing}" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                        </Expander>
+
+                        <StackPanel Margin="0,12,0,0" Style="{StaticResource SettingsActionPanelStyle}">
+                            <HyperlinkButton x:Name="ResetPageLink" Content="{local:Loc Id='settings.resetThisPage', Text='Reset this page'}" />
+                            <HyperlinkButton
+                                x:Name="RevertLink"
+                                Content="{local:Loc Id='settings.undoAllChanges', Text='Undo all changes'}"
+                                ToolTipService.ToolTip="{local:Loc Id='settings.goBackToTheSettings', Text='Go back to the settings as they were when this window opened'}"
+                                Visibility="Collapsed" />
+                        </StackPanel>
+                    </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+
+                <!-- The card designer (Customise this look): it scrolls and sizes itself, so it isn't in Scroller. -->
+                <Border
+                    x:Name="DesignerHost"
+                    Grid.Row="3"
+                    Grid.ColumnSpan="3"
+                    Margin="12,0,12,8"
+                    Visibility="Collapsed" />
+
+                <!-- After a change: gone by itself after a few seconds. Ctrl+Z works either way. -->
+                <StackPanel
+                    x:Name="SavedToast"
+                    Grid.Row="3"
+                    Grid.ColumnSpan="3"
+                    Style="{StaticResource SettingsToastStyle}"
+                    Visibility="Collapsed">
+                    <TextBlock VerticalAlignment="Center" Text="{local:Loc Id='settings.saved', Text='Saved'}" />
+                    <Button x:Name="UndoButton" Content="{local:Loc Id='settings.undo', Text='Undo'}" />
+                </StackPanel>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>

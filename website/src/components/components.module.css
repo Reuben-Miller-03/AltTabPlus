@@ -1,0 +1,115 @@
+/* Styles for the MDX components. Colours come from Infima's and the theme's --atp-* variables
+   only (src/css/custom.css), so the theme and dark mode apply. */
+
+.keys {
+  white-space: nowrap;
+}
+
+/* Keys as Windows draws keycaps: a card with a heavier bottom edge. */
+.keys kbd {
+  border: 1px solid var(--atp-stroke-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--atp-card-solid);
+  box-shadow: none;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.85em;
+}
+
+.plus {
+  margin: 0 0.15em;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.screenshot {
+  margin: 1.5rem 0;
+}
+
+.screenshot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--atp-stroke-strong);
+  border-radius: var(--atp-radius-card);
+  box-shadow: var(--atp-shadow);
+}
+
+.screenshot figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--atp-text-secondary);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.gallery .screenshot {
+  margin: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.card {
+  display: block;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--atp-stroke-strong);
+  border-radius: var(--atp-radius-card);
+  background: var(--atp-card);
+  color: var(--ifm-font-color-base);
+  transition: background-color var(--ifm-transition-fast);
+}
+
+.card:hover {
+  background: var(--atp-card-hover);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.card strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ifm-color-primary);
+}
+
+.setting {
+  margin: 1.5rem 0 2rem;
+}
+
+.badge {
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--ifm-global-radius);
+  background: var(--atp-subtle-fill);
+  font-size: 0.75rem;
+  font-weight: var(--ifm-font-weight-normal);
+  vertical-align: middle;
+}
+
+.facts th {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.choices {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.commands td:nth-child(2),
+.commands td:nth-child(4) {
+  white-space: nowrap;
+}
+
+/* On a phone the table scrolls sideways rather than squeezing the description into a sliver. */
+.commands td:last-child {
+  min-width: 14rem;
+}

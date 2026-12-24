@@ -1,0 +1,20 @@
+namespace AltTabPlus_UI
+{
+    // One package in the gallery (GalleryPage.xaml): what it is, whether it's installed, and its
+    // preview, which arrives after the list (PropertyChanged). Made in C++, never from XAML.
+    // UI thread only.
+    runtimeclass GalleryItem : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        String Id{ get; };
+        String Name{ get; };
+        String Byline{ get; };      // "By Someone · version 1.2.0"
+        String Description{ get; };
+        String Tags{ get; };        // "dark · list"
+        String Status{ get; };      // "Installed", "Version 1.1.0 is installed", …
+        String Action{ get; };      // "Install", "Update"; empty hides the button
+        String ActionName{ get; };  // "Install Dusk"
+        Boolean HasAction{ get; };
+        Microsoft.UI.Xaml.Media.ImageSource Preview{ get; };
+        Microsoft.UI.Xaml.Visibility PreviewPlaceholder{ get; }; // shown until (or unless) a preview arrives
+    }
+}

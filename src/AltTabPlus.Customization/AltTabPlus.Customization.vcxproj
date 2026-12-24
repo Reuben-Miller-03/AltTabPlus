@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{ab1df2cf-3d0b-45e9-a702-ba07a5bb36d2}</ProjectGuid>
+    <RootNamespace>AltTabPlusCustomization</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Background.h" />
+    <ClInclude Include="BuiltIns.h" />
+    <ClInclude Include="CardContent.h" />
+    <ClInclude Include="CardTemplate.h" />
+    <ClInclude Include="Catalog.h" />
+    <ClInclude Include="Color.h" />
+    <ClInclude Include="DesignerInspector.h" />
+    <ClInclude Include="DocumentEditor.h" />
+    <ClInclude Include="Effects.h" />
+    <ClInclude Include="Gallery.h" />
+    <ClInclude Include="JsonReader.h" />
+    <ClInclude Include="KeymapEditor.h" />
+    <ClInclude Include="KeymapFile.h" />
+    <ClInclude Include="Layout.h" />
+    <ClInclude Include="Library.h" />
+    <ClInclude Include="Package.h" />
+    <ClInclude Include="Presets.h" />
+    <ClInclude Include="Profiles.h" />
+    <ClInclude Include="Rules.h" />
+    <ClInclude Include="Schemas.h" />
+    <ClInclude Include="TemplateDesigner.h" />
+    <ClInclude Include="Theme.h" />
+    <ClInclude Include="Workspaces.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Background.cpp" />
+    <ClCompile Include="BuiltIns.cpp" />
+    <ClCompile Include="CardContent.cpp" />
+    <ClCompile Include="CardTemplate.cpp" />
+    <ClCompile Include="Catalog.cpp" />
+    <ClCompile Include="Color.cpp" />
+    <ClCompile Include="DesignerInspector.cpp" />
+    <ClCompile Include="DocumentEditor.cpp" />
+    <ClCompile Include="Effects.cpp" />
+    <ClCompile Include="Gallery.cpp" />
+    <ClCompile Include="JsonReader.cpp" />
+    <ClCompile Include="KeymapEditor.cpp" />
+    <ClCompile Include="KeymapFile.cpp" />
+    <ClCompile Include="Layout.cpp" />
+    <ClCompile Include="Library.cpp" />
+    <ClCompile Include="Package.cpp" />
+    <ClCompile Include="Presets.cpp" />
+    <ClCompile Include="Profiles.cpp" />
+    <ClCompile Include="Rules.cpp" />
+    <ClCompile Include="Schemas.cpp" />
+    <ClCompile Include="TemplateDesigner.cpp" />
+    <ClCompile Include="Theme.cpp" />
+    <ClCompile Include="Workspaces.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AltTabPlus.Common\AltTabPlus.Common.vcxproj">
+      <Project>{1d408ec4-a7dc-4978-9d2e-18c037b6c13f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.Input\AltTabPlus.Input.vcxproj">
+      <Project>{4cce29e3-884e-4d3b-aa9e-6cd944f74880}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.Settings\AltTabPlus.Settings.vcxproj">
+      <Project>{75003b7b-ab46-48e9-b775-8427880aed93}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

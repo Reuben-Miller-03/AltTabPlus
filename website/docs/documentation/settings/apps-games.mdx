@@ -1,0 +1,20 @@
+import Settings from '../../_partials/settings/apps-games.mdx';
+
+# Apps & games
+
+Games, the apps that keep Windows' own Alt+Tab, and rules for single apps.
+
+<Screenshot src="settings/light/05-Apps---games.png" dark="settings/dark/05-Apps---games.png" alt="The Apps & games page" />
+
+## Where Windows' Alt+Tab is used
+
+- **When a game is full screen**: **Let Windows handle Alt+Tab** (the default), **Go straight to the last window** without drawing the switcher over the game, or **Show the switcher**. In `settings.json` this one choice is two settings, `input.passThroughFullscreen` and `switcher.gameMode`.
+- **Apps that keep Windows' Alt+Tab**: while one of them is in front, Alt+Tab goes to it. Remote Desktop is there from the start. **Add app** offers the apps you have open, or any program; add `vmconnect.exe`, `vmware.exe` or `VirtualBoxVM.exe` for virtual machines.
+
+## Rules for apps
+
+**Add a rule…** hides an app, keeps it first, renames it, or changes how its windows appear; your rules are listed with **Edit** and **Remove**. See [Per-app rules](../customize/rules.mdx).
+
+## Every setting on this page
+
+<Settings />

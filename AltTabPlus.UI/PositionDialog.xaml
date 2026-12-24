@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A window position: a name and a small monitor to draw it on. -->
+<ContentDialog
+    x:Class="AltTabPlus_UI.PositionDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    CloseButtonText="{local:Loc Id='settings2.cancel', Text='Cancel'}"
+    DefaultButton="Primary"
+    PrimaryButtonText="{local:Loc Id='settings2.save', Text='Save'}"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <StackPanel Spacing="12">
+        <TextBox
+            x:Name="NameBox"
+            Header="{local:Loc Id='positions.name', Text='Name'}"
+            PlaceholderText="{local:Loc Id='positions.example', Text='For example, Reading'}"
+            TextChanged="OnNameChanged" />
+        <TextBlock Style="{StaticResource SettingsSecondaryTextStyle}" Text="{local:Loc Id='positions.draw', Text='Drag across the monitor to draw where the window goes.'}" />
+        <Border HorizontalAlignment="Center" Style="{StaticResource SettingsMonitorStyle}">
+            <Canvas
+                x:Name="Monitor"
+                Width="400"
+                Height="225"
+                Background="Transparent"
+                PointerCanceled="OnUp"
+                PointerMoved="OnMove"
+                PointerPressed="OnDown"
+                PointerReleased="OnUp">
+                <Border x:Name="Window" Style="{StaticResource SettingsMonitorWindowStyle}" />
+            </Canvas>
+        </Border>
+        <!-- The same, for the keyboard and for exact sizes: percent of the monitor. -->
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <NumberBox
+                x:Name="LeftBox"
+                Header="{local:Loc Id='positions.left', Text='Left (%)'}"
+                LargeChange="25"
+                Maximum="100"
+                Minimum="0"
+                SmallChange="5"
+                SpinButtonPlacementMode="Compact"
+                ValueChanged="OnNumber" />
+            <NumberBox
+                x:Name="TopBox"
+                Header="{local:Loc Id='positions.top', Text='Top (%)'}"
+                LargeChange="25"
+                Maximum="100"
+                Minimum="0"
+                SmallChange="5"
+                SpinButtonPlacementMode="Compact"
+                ValueChanged="OnNumber" />
+            <NumberBox
+                x:Name="WidthBox"
+                Header="{local:Loc Id='positions.width', Text='Width (%)'}"
+                LargeChange="25"
+                Maximum="100"
+                Minimum="0"
+                SmallChange="5"
+                SpinButtonPlacementMode="Compact"
+                ValueChanged="OnNumber" />
+            <NumberBox
+                x:Name="HeightBox"
+                Header="{local:Loc Id='positions.height', Text='Height (%)'}"
+                LargeChange="25"
+                Maximum="100"
+                Minimum="0"
+                SmallChange="5"
+                SpinButtonPlacementMode="Compact"
+                ValueChanged="OnNumber" />
+        </StackPanel>
+        <TextBlock x:Name="Problem" AutomationProperties.LiveSetting="Polite" Style="{StaticResource SettingsSecondaryTextStyle}" />
+    </StackPanel>
+</ContentDialog>

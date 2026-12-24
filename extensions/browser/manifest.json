@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "AltTab+ tabs",
+  "version": "0.12.0",
+  "description": "Lets AltTab+ (the Windows window switcher) list and switch to this browser's tabs. Talks only to AltTab+ on this PC.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvtTPLm9kPkjIwkgYxeRzheIXOCG8gWikM7oFVIqe9pCowWniHzDE12+AZ35YHtG0S3vsAuyfggo3aiX1ejI0kN3PFVqzFFeAED33mqUQjE/oB6zkyCTE4BH0RnWoVTcdWA3M6GqxoqXy4JpvUiKXLgjwnHEsTcKYw89bKoHyUOPNXjjZV1hlRbAUp7acfj2Ew8sqIW/FHo15VB++Wv//1sSF5W/DnHucJ0I8mLpSd0AcNK8tbn1u/uQWKlsMMXcOJoxQdLHGNP3oiddgCy6RxCSlDiDhVOlY/iegpgtpAxY5DbuggUTVxoH0GJg6d1m1fDuYS5jIY5DJ6lTXG5msLQIDAQAB",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "permissions": ["nativeMessaging", "tabs", "favicon"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tabs@alttabplus.app",
+      "strict_min_version": "121.0"
+    }
+  }
+}

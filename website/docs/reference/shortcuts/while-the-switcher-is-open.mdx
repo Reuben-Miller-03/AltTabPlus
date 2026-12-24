@@ -1,0 +1,69 @@
+---
+title: Shortcuts while the switcher is open
+sidebar_label: While the switcher is open
+---
+
+# While the switcher is open
+
+Plain letters and numbers type into the search, so window actions use <Keys combo="Ctrl" />.
+
+## Moving and choosing
+
+| Keys | What it does |
+|---|---|
+| <Keys combo="Tab" />, <Keys combo="`" /> | Next window |
+| <Keys combo="Shift+Tab" />, <Keys combo="Shift+`" /> | Previous window |
+| <Keys combo="←" /> <Keys combo="→" /> <Keys combo="↑" /> <Keys combo="↓" /> | Move in the layout |
+| <Keys combo="Home" />, <Keys combo="End" /> | First, last window |
+| <Keys combo="PgUp" />, <Keys combo="PgDn" /> | A page at a time |
+| <Keys combo="1" /> … <Keys combo="9" /> | Pick that window |
+| <Keys combo=";" /> | Show hint keys; then type a window's letters to switch to it |
+| <Keys combo="Enter" /> | Switch to the selected window |
+| <Keys combo="Esc" /> | Close the switcher without switching |
+| <Keys combo="?" /> | Show every shortcut |
+
+## Search and filters
+
+| Keys | What it does |
+|---|---|
+| Typing | Search window titles, tab titles and app names. Filters: `@2` monitor 2, `#2` or `#name` desktop, `app:code` one app, `tab:` tabs only, `closed:` recently closed windows |
+| <Keys combo=">" /> | (first thing typed) The command palette for the selected window |
+| <Keys combo="Backspace" />, <Keys combo="Ctrl+Backspace" /> | Delete a character, a word, from the search |
+| <Keys combo="Ctrl+F" /> | Type into a real text box (for input methods) |
+| <Keys combo="Ctrl+Shift+M" /> | Only this monitor's windows (or all again) |
+| <Keys combo="Ctrl+Shift+A" /> | Only the selected window's app (or all again) |
+| <Keys combo="Ctrl+Shift+D" /> | Only the current virtual desktop |
+| <Keys combo="Ctrl+Shift+T" /> | Only tabs |
+| <Keys combo="Ctrl+Shift+H" /> | Recently closed windows |
+| <Keys combo="Ctrl+Shift+Backspace" /> | Remove every filter, keep the typed text |
+| <Keys combo="Ctrl+Shift+S" /> | Sort by recent use, app, monitor, desktop or title (in turn) |
+| <Keys combo="Ctrl+→" />, <Keys combo="Ctrl+←" /> | Show or hide the selected app's windows (one entry per app) or the window's tabs (tabs grouped by window) |
+
+## Acting on the selected window
+
+| Keys | What it does |
+|---|---|
+| <Keys combo="Ctrl+W" />, <Keys combo="Delete" /> | Close the window (on a tab: close the tab) |
+| <Keys combo="Ctrl+Q" /> | Close every window of the app |
+| <Keys combo="Ctrl+M" /> | Minimise |
+| <Keys combo="Ctrl+X" /> | Maximise or restore |
+| <Keys combo="Ctrl+Shift+←" /> <Keys combo="→" /> <Keys combo="↑" /> <Keys combo="↓" /> | Put it on the left, right, top or bottom half of its monitor |
+| <Keys combo="Ctrl+1" /> <Keys combo="2" /> <Keys combo="3" /> | Put it on the left, middle or right third |
+| <Keys combo="Ctrl+4" /> <Keys combo="5" /> | Put it on the left or right two thirds |
+| <Keys combo="Ctrl+Space" /> | Pick it, to act on several windows together |
+| <Keys combo="Ctrl+A" /> | Pick every window in the list, or none |
+| <Keys combo="Ctrl+E" /> | Arrange the picked windows side by side |
+| <Keys combo="Ctrl+G" /> | Make a set of the picked windows, or undo the selected window's set |
+| <Keys combo="Ctrl+Shift+C" /> | Centre it |
+| <Keys combo="Ctrl+Shift+Z" /> | Put it back where it was before it was snapped or centred |
+| <Keys combo="Shift+←" />, <Keys combo="Shift+→" /> | Move it to the previous or next monitor |
+| <Keys combo="Ctrl+T" /> | Always on top (or not) |
+| <Keys combo="Ctrl+U" /> | Mute its app (or unmute) |
+| <Keys combo="Ctrl+Shift+Space" /> | Peek at it full size (or stop) |
+| <Keys combo="Ctrl+P" /> | Pin to the front of the list (or unpin) |
+| <Keys combo="Ctrl+C" /> | Copy its title |
+| <Keys combo="Ctrl+N" /> | Start another copy of the app |
+| <Keys combo="Ctrl+O" /> | Show the app's program file in File Explorer |
+| <Keys combo="Ctrl+Shift+Delete" /> | End the app's process (asks first) |
+
+Not bound until you bind them: quarters (`window.snap.topLeft` …), move to monitor N (`window.moveToMonitor:N`), close the app's other windows (`app.closeOthers`), minimise every other window (`window.minimizeOthers`). See the [command reference](../commands/index.mdx).

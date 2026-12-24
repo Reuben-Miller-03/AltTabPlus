@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus keymap",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "description": "File format version"
+    },
+    "name": {
+      "type": "string",
+      "description": "Unique name (the file name)"
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Name shown in the app"
+    },
+    "basedOn": {
+      "type": "string",
+      "description": "Name of the built-in or user file this one changes"
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "keys",
+          "command"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "keys": {
+            "type": "string",
+            "description": "Keys joined with +, e.g. \"Alt+Tab\", \"LeftAlt+Shift+Tab\", \"CapsLock+Tab\""
+          },
+          "command": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "switcher.open",
+                  "switcher.openReverse",
+                  "switcher.openCurrentApp",
+                  "switcher.openSticky",
+                  "profile.next",
+                  "palette.open",
+                  "history.show",
+                  "switcher.fastSearch",
+                  "desktop.show",
+                  "input.togglePause",
+                  "workspace.save",
+                  "switcher.next",
+                  "switcher.previous",
+                  "switcher.activate",
+                  "switcher.cancel",
+                  "nav.left",
+                  "nav.right",
+                  "nav.up",
+                  "nav.down",
+                  "nav.first",
+                  "nav.last",
+                  "nav.pageUp",
+                  "nav.pageDown",
+                  "switcher.select1",
+                  "switcher.select2",
+                  "switcher.select3",
+                  "switcher.select4",
+                  "switcher.select5",
+                  "switcher.select6",
+                  "switcher.select7",
+                  "switcher.select8",
+                  "switcher.select9",
+                  "window.close",
+                  "app.closeAll",
+                  "window.minimize",
+                  "window.toggleMaximize",
+                  "process.terminate",
+                  "window.moveToMonitor.previous",
+                  "window.moveToMonitor.next",
+                  "window.togglePin",
+                  "window.snap.left",
+                  "window.snap.right",
+                  "window.snap.top",
+                  "window.snap.bottom",
+                  "window.snap.topLeft",
+                  "window.snap.topRight",
+                  "window.snap.bottomLeft",
+                  "window.snap.bottomRight",
+                  "window.snap.leftThird",
+                  "window.snap.centreThird",
+                  "window.snap.rightThird",
+                  "window.snap.leftTwoThirds",
+                  "window.snap.rightTwoThirds",
+                  "window.mark",
+                  "window.markAll",
+                  "window.tile",
+                  "set.toggle",
+                  "window.center",
+                  "window.restorePlacement",
+                  "window.toggleMute",
+                  "window.peek",
+                  "window.toggleTopmost",
+                  "window.copyTitle",
+                  "window.minimizeOthers",
+                  "app.newWindow",
+                  "app.openLocation",
+                  "app.closeOthers",
+                  "help.cheatSheet",
+                  "search.deleteChar",
+                  "search.deleteWord",
+                  "hints.toggle",
+                  "switcher.select",
+                  "canvas.autoArrange",
+                  "filter.currentMonitor",
+                  "filter.app.current",
+                  "filter.desktop.current",
+                  "filter.tabs",
+                  "filter.closed",
+                  "filter.clear",
+                  "sort.cycle",
+                  "group.expand",
+                  "group.collapse",
+                  "search.clear",
+                  "search.focus"
+                ]
+              },
+              {
+                "pattern": "^app\\.focus:.+",
+                "description": "Switch to an app: app.focus:<exe path or AppUserModelID>"
+              },
+              {
+                "pattern": "^profile\\.set:.+",
+                "description": "Use a profile: profile.set:<name> (or profile.set:auto)"
+              },
+              {
+                "pattern": "^window\\.moveToMonitor:[1-9][0-9]?$",
+                "description": "Move the selected window to a monitor: window.moveToMonitor:<number>"
+              },
+              {
+                "pattern": "^switcher\\.open:[A-Za-z0-9_.-]{1,40}$",
+                "description": "Open a switcher preset from presets.json: switcher.open:<name>"
+              },
+              {
+                "pattern": "^workspace\\.restore:[A-Za-z0-9_.-]{1,40}$",
+                "description": "Restore a workspace from workspaces.json: workspace.restore:<name>"
+              },
+              {
+                "pattern": "^desktop\\.goto:[1-9][0-9]?$",
+                "description": "Go to a virtual desktop: desktop.goto:<number>"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "remove": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Keys joined with +, e.g. \"Alt+Tab\", \"LeftAlt+Shift+Tab\", \"CapsLock+Tab\""
+      }
+    }
+  }
+}

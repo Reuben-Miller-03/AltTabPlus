@@ -1,0 +1,61 @@
+{/* The settings of this settings page, shown by its guide page and its reference page. Every <Setting> is checked against the settings registry by the DocsReference tests. */}
+
+### Theme
+
+<Setting id="appearance.theme" name="Theme" type="Text" default='"windows-default"'>
+The switcher's colours, fonts and corners. In the file: the theme's name, such as `nord`.
+</Setting>
+
+<Setting id="appearance.colorMode" name="Light or dark" type="Choice" default="system">
+Which version of the theme shows. The settings window itself always follows Windows.
+
+<Choice value="system">Use Windows setting</Choice>
+<Choice value="light">Light</Choice>
+<Choice value="dark">Dark</Choice>
+</Setting>
+
+### Layout
+
+<Setting id="appearance.layout" name="Layout" type="Text" default='"grid"'>
+How the switcher is arranged: a grid of previews, a list, a single row… In the file: the layout's name, such as `search-list`.
+</Setting>
+
+<Setting id="appearance.portraitLayout" name="Layout on tall monitors" type="Text" default='""'>
+A different layout on a monitor that's taller than it is wide. Empty uses the same one everywhere.
+</Setting>
+
+### Size
+
+<Setting id="appearance.textScale" name="Text size" type="Number" default="1.0" range="0.8 to 2">
+On top of Windows' own text size. In the file 1 is 100% and 1.5 is 150%.
+</Setting>
+
+<Setting id="appearance.previewScale" name="Card size" type="Number" default="1.0" range="0.5 to 2">
+Makes the cards, and the window previews in them, smaller or bigger. In the file 1 is 100%.
+</Setting>
+
+### Previews and motion
+
+<Setting id="appearance.lastFramePreviews" name="Previews of minimised windows" type="On/off" default="true">
+Show how a minimised window last looked instead of just its icon. The pictures stay in memory and are never saved.
+</Setting>
+
+<Setting id="appearance.peek" name="Peek at the selected window" type="On/off" default="false">
+Show it full size behind the switcher, where it is on the desktop, before you switch. <Keys combo="Ctrl+Shift+Space" /> does the same for one window.
+</Setting>
+
+<Setting id="appearance.peekDelayMs" name="Wait before peeking" type="Whole number" default="400" range="0 to 3000" inside="Peek at the selected window">
+How long to rest on the first window before it shows. In the file, in milliseconds: None is `0`, Short is `200`, Normal is `400`, Long is `1000`. **Custom** takes any number in the range.
+</Setting>
+
+<Setting id="appearance.soundBadges" name="Show which apps play sound" type="On/off" default="true">
+A speaker on their cards. <Keys combo="Ctrl+U" /> mutes the selected app.
+</Setting>
+
+<Setting id="appearance.reducedMotion" name="Animations" type="Choice" default="system">
+Whether the switcher moves. **Fewer** leaves out sliding and growing.
+
+<Choice value="system">Use Windows setting</Choice>
+<Choice value="on">Fewer</Choice>
+<Choice value="off">All</Choice>
+</Setting>

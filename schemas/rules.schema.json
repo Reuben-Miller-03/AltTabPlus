@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus per-app rules",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "description": "File format version"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "match": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "process": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "aumid": {
+                "type": "string"
+              },
+              "class": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "hide": {
+            "type": "boolean"
+          },
+          "alwaysShow": {
+            "type": "boolean"
+          },
+          "passAltTab": {
+            "type": "boolean"
+          },
+          "pin": {
+            "type": "boolean"
+          },
+          "group": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "accent": {
+            "pattern": "^#([0-9a-fA-F]{6})$",
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "match"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The name for a new profile; it starts with the current settings. -->
+<ContentDialog
+    x:Class="AltTabPlus_UI.NewProfileDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    Title="{local:Loc Id='settings.newProfile', Text='New profile'}"
+    CloseButtonText="{local:Loc Id='settings2.cancel3', Text='Cancel'}"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="False"
+    PrimaryButtonText="{local:Loc Id='settings2.create', Text='Create'}"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <StackPanel Spacing="8">
+        <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{local:Loc Id='settings.itStartsWithYourCurrent', Text='It starts with the settings you have now. Then choose when to use it.'}" />
+        <TextBox
+            x:Name="NameBox"
+            Header="{local:Loc Id='settings.name', Text='Name'}"
+            PlaceholderText="{local:Loc Id='settings2.eGPresentation', Text='e.g. Presentation'}"
+            TextChanged="OnNameChanged" />
+    </StackPanel>
+</ContentDialog>

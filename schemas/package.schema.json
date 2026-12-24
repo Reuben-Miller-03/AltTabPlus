@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus package manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "formatVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Package format version (1)"
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique id, reverse-domain style: \"com.example.dusk\"",
+      "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name shown to people"
+    },
+    "version": {
+      "type": "string",
+      "description": "Package version (SemVer, e.g. \"1.2.0\")"
+    },
+    "author": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "minAppVersion": {
+      "type": "string",
+      "description": "The oldest AltTab+ version that can install it"
+    },
+    "contents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The themes in themes/ (names without .json)"
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The layouts in layouts/ (names without .json)"
+        },
+        "keymaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The keymaps in keymaps/ (names without .json)"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The components in components/ (names without .json)"
+        },
+        "presets": {
+          "description": "Not installed yet (planned)"
+        },
+        "profiles": {
+          "description": "Not installed yet (planned)"
+        },
+        "rules": {
+          "description": "Not installed yet (planned)"
+        }
+      }
+    },
+    "pairs": {
+      "type": "array",
+      "description": "A theme and a layout shown together as one look",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "theme",
+          "layout"
+        ]
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "id",
+    "name",
+    "version"
+  ]
+}

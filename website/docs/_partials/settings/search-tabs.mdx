@@ -1,0 +1,149 @@
+{/* The settings of this settings page, shown by its guide page and its reference page. Every <Setting> is checked against the settings registry by the DocsReference tests. */}
+
+### Search
+
+<Setting id="search.mode" name="How typing matches" type="Choice" default="fuzzy">
+With gaps, "vsc" finds Visual Studio Code. An exact match always comes first.
+
+<Choice value="fuzzy">Letters in order, with gaps</Choice>
+<Choice value="wordPrefix">Start of each word</Choice>
+<Choice value="substring">Exact text anywhere</Choice>
+</Setting>
+
+**Forgiving matches** (a card of tick boxes)
+
+<Setting id="search.foldAccents" name="Ignore accents" type="On/off" default="true" inside="Forgiving matches">
+"e" finds "é", and full-width letters match ordinary ones.
+</Setting>
+
+<Setting id="search.typos" name="Typing mistakes" type="On/off" default="true" inside="Forgiving matches">
+When nothing matches, look for something close: "chorme" finds Chrome.
+</Setting>
+
+<Setting id="search.pinyin" name="Chinese by pinyin" type="On/off" default="true" inside="Forgiving matches">
+"weixin" or "wx" finds 微信
+</Setting>
+
+**What's searched** (a card of tick boxes)
+
+<Setting id="search.fields.processName" name="Program names" type="On/off" default="true" inside="What's searched">
+Also match the program's file name, such as "msedge".
+</Setting>
+
+<Setting id="search.fields.monitor" name="Monitor names" type="On/off" default="true" inside="What's searched">
+Also match the monitor a window is on. Type `@2` for monitor 2.
+</Setting>
+
+<Setting id="search.fields.desktop" name="Desktop names" type="On/off" default="true" inside="What's searched">
+Also match the virtual desktop a window is on. Type `#name` for one desktop.
+</Setting>
+
+<Setting id="search.fields.exePath" name="Program locations" type="On/off" default="false" inside="What's searched">
+Also match the folder the program runs from.
+</Setting>
+
+<Setting id="search.fields.ruleGroup" name="Rule groups" type="On/off" default="true" inside="What's searched">
+Also match the group a per-app rule puts a window in.
+</Setting>
+
+<Setting id="search.fields.windowTitle" name="A tab's window title" type="On/off" default="false" inside="What's searched">
+Tabs also match the title of their window; searching for a window then lists all its tabs.
+</Setting>
+
+<Setting id="search.fields.screenText" name="Text on screen" type="On/off" default="false" inside="What's searched">
+Also find windows by the words you could see in them when you last left them. Windows reads the text on this PC; it stays in memory and is never saved or sent.
+</Setting>
+
+<Setting id="search.fastKey" name="Fast search key" type="Choice" default="off">
+Hold it, type a letter or two, let go: you're in that window. The key keeps its normal job when pressed alone.
+
+<Choice value="off">Off</Choice>
+<Choice value="capsLock">Caps Lock</Choice>
+<Choice value="rightCtrl">Right Ctrl</Choice>
+<Choice value="rightAlt">Right Alt</Choice>
+</Setting>
+
+<Setting id="search.unifiedResults" name="Apps and desktops in results" type="On/off" default="false">
+Searching also finds apps to start, virtual desktops and closed windows, after the open windows. Type `>` for commands either way.
+</Setting>
+
+<Setting id="history.inSwitcher" name="Recently closed windows" type="On/off" default="false">
+Show them after the open windows. Type `closed:` (or <Keys combo="Ctrl+Shift+H" />) to see only them.
+</Setting>
+
+<Setting id="history.persist" name="Remember them after a restart" type="On/off" default="false" inside="Recently closed windows">
+Keeps the list (titles included) in a file on this PC.
+</Setting>
+
+### Tabs
+
+<Setting id="tabs.mode" name="Tabs in the switcher" type="Choice" default="auto">
+Lists the tabs of the apps turned on below as entries of their own. **Use Windows setting** follows Windows Settings > System > Multitasking. With **Grouped under each window**, <Keys combo="Ctrl+Right" /> opens a window's tabs.
+
+<Choice value="auto">Use Windows setting</Choice>
+<Choice value="off">Off</Choice>
+<Choice value="recent">Recent tabs</Choice>
+<Choice value="all">All tabs</Choice>
+<Choice value="grouped">Grouped under each window</Choice>
+<Choice value="byApp">All tabs, by app</Choice>
+</Setting>
+
+<Setting id="tabs.recentCount" name="Recent tabs to show" type="Whole number" default="3" range="1 to 20" inside="Tabs in the switcher">
+With **Recent tabs**, or when Windows' setting asks for recent tabs.
+</Setting>
+
+<Setting id="tabs.springLoadMs" name="Open a window's tabs after resting on it" type="Whole number" default="600" range="0 to 3000" inside="Tabs in the switcher">
+With **Grouped under each window**. **Never** leaves it to <Keys combo="Ctrl+Right" />. In the file, in milliseconds: Never is `0`, Short is `300`, Normal is `600`, Long is `1200`. **Custom** takes any number in the range.
+</Setting>
+
+### Apps with tabs
+
+<Setting id="tabs.extension" name="Browsers and VS Code, with the extension" type="On/off" default="false">
+Edge, Chrome, Brave, Vivaldi, Firefox and VS Code report their tabs through AltTab+'s extension: exact, instant and cheap.
+</Setting>
+
+<Setting id="tabs.siteIcons" name="Website icons" type="On/off" default="true" inside="Browsers and VS Code, with the extension">
+The extension sends each site's icon as a small picture.
+</Setting>
+
+<Setting id="tabs.saveAddresses" name="Workspaces remember browser tabs" type="On/off" default="false" inside="Browsers and VS Code, with the extension">
+Saving a workspace also saves the web addresses of its browser tabs, so restoring it opens them again. They're kept in `workspaces.json` on this PC. While this is off, the extension never sends addresses.
+</Setting>
+
+<Setting id="tabs.edge" name="Microsoft Edge" type="On/off" default="false">
+Without the extension. Turns on Edge's accessibility support, which costs it some memory and CPU.
+</Setting>
+
+<Setting id="tabs.chrome" name="Chrome, Brave and Vivaldi" type="On/off" default="false">
+Without the extension, at the same cost as Edge.
+</Setting>
+
+<Setting id="tabs.firefox" name="Firefox" type="On/off" default="false">
+Without the extension. Marked **Preview**: it hasn't been checked with every version yet.
+</Setting>
+
+<Setting id="tabs.explorer" name="File Explorer" type="On/off" default="true">
+The tabs of File Explorer windows.
+</Setting>
+
+<Setting id="tabs.terminal" name="Windows Terminal" type="On/off" default="false">
+The tabs of Windows Terminal windows.
+</Setting>
+
+<Setting id="tabs.notepad" name="Notepad" type="On/off" default="false">
+Marked **Preview**: it hasn't been checked with every version yet.
+</Setting>
+
+### More options
+
+<Setting id="search.learn" name="Learn from what you pick" type="On/off" default="true" more>
+The window you chose for something you typed comes first next time. Kept on this PC.
+</Setting>
+
+<Setting id="search.ranking.frequency" name="Favour apps you use often" type="Number" default="0.0" range="0 to 1" more>
+Counts your switches over the last few weeks. In the file 0 is off and 1 is the most.
+</Setting>
+
+<Setting id="search.ranking.recency" name="Favour recent windows" type="Number" default="0.3" range="0 to 1" more>
+How much more recently used windows count when results match equally well. In the file 0 is not at all and 1 is the most.
+</Setting>

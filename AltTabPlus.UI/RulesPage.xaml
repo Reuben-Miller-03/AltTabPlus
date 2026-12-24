@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Apps & games, at the end: per-app rules: the rules in rules.json, in
+    order (for each action the first rule that sets it wins). Edited with RuleDialog.
+-->
+<UserControl
+    x:Class="AltTabPlus_UI.RulesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="RuleTemplate" x:DataType="local:RuleEntry">
+            <local:SettingCard Glyph="&#xE8FD;" Description="{x:Bind Detail}" Header="{x:Bind Title}">
+                <local:SettingCard.Action>
+                    <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                        <TextBlock Style="{StaticResource SettingsStateTextStyle}" Margin="0" Text="{x:Bind StateText}" />
+                        <ToggleSwitch
+                            MinWidth="0"
+                            AutomationProperties.Name="{x:Bind ToggleName}"
+                            IsOn="{x:Bind IsOn}"
+                            OffContent="{x:Null}"
+                            OnContent="{x:Null}"
+                            Toggled="OnToggled" />
+                        <Button
+                            AutomationProperties.Name="{x:Bind EditName}"
+                            Click="OnEdit"
+                            ToolTipService.ToolTip="{local:Loc Id='settings3.edit', Text='Edit'}">
+                            <FontIcon Glyph="&#xE70F;" />
+                        </Button>
+                        <Button
+                            AutomationProperties.Name="{x:Bind UpName}"
+                            Click="OnMoveUp"
+                            IsEnabled="{x:Bind CanMoveUp}"
+                            ToolTipService.ToolTip="{local:Loc Id='settings3.moveUpEarlierRulesWin', Text='Move up (earlier rules win)'}">
+                            <FontIcon Glyph="&#xE70E;" />
+                        </Button>
+                        <Button
+                            AutomationProperties.Name="{x:Bind DownName}"
+                            Click="OnMoveDown"
+                            IsEnabled="{x:Bind CanMoveDown}"
+                            ToolTipService.ToolTip="{local:Loc Id='settings3.moveDown', Text='Move down'}">
+                            <FontIcon Glyph="&#xE70D;" />
+                        </Button>
+                        <Button
+                            AutomationProperties.Name="{x:Bind DeleteName}"
+                            Click="OnDelete"
+                            ToolTipService.ToolTip="{local:Loc Id='settings3.delete', Text='Delete'}">
+                            <FontIcon Glyph="&#xE74D;" />
+                        </Button>
+                    </StackPanel>
+                </local:SettingCard.Action>
+            </local:SettingCard>
+        </DataTemplate>
+        <ItemsPanelTemplate x:Key="CardStack">
+            <StackPanel Spacing="{StaticResource SettingsCardSpacing}" />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+        <TextBlock Style="{StaticResource SettingsSecondaryTextStyle}" Text="{local:Loc Id='settings.changeHowParticularAppsOr', Text='Hide an app, keep it first, name it, or change how its windows appear. The first rule that fits wins.'}" />
+        <ItemsControl
+            x:Name="RuleList"
+            IsTabStop="False"
+            ItemTemplate="{StaticResource RuleTemplate}"
+            ItemsPanel="{StaticResource CardStack}" />
+        <Button
+            Margin="0,4,0,0"
+            Click="OnAdd"
+            Content="{local:Loc Id='settings.addARule', Text='Add a rule…'}" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Settings > Profiles, under the registry settings: each profile in profiles.json with when it
+    applies, which one applies now and why, and buttons to make one or edit the file.
+-->
+<UserControl
+    x:Class="AltTabPlus_UI.ProfilesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="ProfileTemplate" x:DataType="local:ListEntry">
+            <local:SettingCard Glyph="&#xE77B;" Description="{x:Bind Detail}" Header="{x:Bind Title}">
+                <local:SettingCard.Action>
+                    <StackPanel Style="{StaticResource SettingsActionPanelStyle}">
+                        <Button
+                            AutomationProperties.Name="{x:Bind ActionName}"
+                            Click="OnEdit"
+                            Content="{x:Bind Action}" />
+                        <Button
+                            AutomationProperties.Name="{x:Bind SecondActionName}"
+                            Click="OnDelete"
+                            Content="{x:Bind SecondAction}" />
+                    </StackPanel>
+                </local:SettingCard.Action>
+            </local:SettingCard>
+        </DataTemplate>
+        <ItemsPanelTemplate x:Key="CardStack">
+            <StackPanel Spacing="{StaticResource SettingsCardSpacing}" />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+        <TextBlock Style="{StaticResource SettingsSecondaryTextStyle}" Text="{local:Loc Id='settings.aProfileChangesSomeSettings', Text=&quot;A profile changes some settings while it's in use: when you choose it, or by itself on battery, at certain times or with certain monitors.&quot;}" />
+        <ItemsControl
+            x:Name="ProfileList"
+            IsTabStop="False"
+            ItemTemplate="{StaticResource ProfileTemplate}"
+            ItemsPanel="{StaticResource CardStack}" />
+        <local:SettingCard Glyph="&#xE77B;" x:Name="TestCard" Header="{local:Loc Id='profiles.testNow', Text='Which profile is used now'}" />
+        <StackPanel Margin="0,4,0,0" Style="{StaticResource SettingsActionPanelStyle}">
+            <Button Click="OnNew" Content="{local:Loc Id='settings.newProfileFromCurrentSettings', Text='New profile…'}" />
+            <Button
+                x:Name="EditJsonButton"
+                Click="OnEditJson"
+                Content="{local:Loc Id='settings.editProfilesJson', Text='Edit as JSON'}"
+                ToolTipService.ToolTip="{local:Loc Id='settings.conditionsAndSettingsForEach', Text='Conditions and settings for each profile, with completion in editors that read JSON Schemas'}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,65 @@
+# Switching windows
+
+<Screenshot src="layouts/grid.png" alt="The switcher open over five windows, the second one selected" />
+
+## The basics
+
+| Keys | What happens |
+|---|---|
+| <Keys combo="Alt+Tab" /> | Opens the switcher on the window you used before this one. Keep <Keys combo="Alt" /> held and press <Keys combo="Tab" /> to move along; let go of <Keys combo="Alt" /> to switch. |
+| A quick tap of <Keys combo="Alt+Tab" /> | Switches to the previous window without showing anything. "Quick" is shorter than [**Hold time before the switcher appears**](../../reference/settings/switching.mdx#switcher-showDelayMs) (100 ms) on the [Switching](../settings/switching.mdx) page. |
+| <Keys combo="Alt+Shift+Tab" /> | The same, going backwards (starts on the last window). |
+| <Keys combo="Alt+`" /> | Only the windows of the app in front. <Keys combo="`" /> is the key left of <Keys combo="1" /> on any keyboard (<Keys combo="^" /> on German, <Keys combo="²" /> on French). |
+| <Keys combo="Ctrl+Alt+Tab" /> | **Sticky mode**: the switcher stays open after you let go. Pick with the arrows, a click or by typing, then <Keys combo="Enter" />; <Keys combo="Esc" /> cancels. It closes by itself after two minutes without input. |
+| <Keys combo="Esc" /> | Cancels and goes back to the window you were in. |
+
+## While it's open
+
+| Keys | What happens |
+|---|---|
+| <Keys combo="Tab" /> / <Keys combo="Shift+Tab" /> | Next / previous window. |
+| Arrow keys | Move around the grid (or up and down a list). |
+| <Keys combo="Home" /> / <Keys combo="End" />, <Keys combo="PgUp" /> / <Keys combo="PgDn" /> | First / last window, a page up / down. |
+| <Keys combo="1" />–<Keys combo="9" /> | Jump to that window. |
+| <Keys combo=";" /> | **Hint keys**: each window shows one or two letters; type them to switch. |
+| Letters | [Search](search.mdx). |
+| <Keys combo=">" /> as the first letter | The [command palette](palette.mdx) for the selected window. |
+| <Keys combo="Enter" /> | Switch to the selected window. |
+| <Keys combo="?" /> | A cheat sheet of every key in your keymap. |
+| <Keys combo="Ctrl" /> + a letter | [Act on the selected window](window-actions.mdx): close, minimise, snap, pin… |
+
+Plain letters always search, which is why window actions use <Keys combo="Ctrl" />. Every key can be changed on the [Keyboard & mouse](../settings/keyboard-mouse.mdx#all-shortcuts) page; the [command reference](../../reference/commands/index.mdx) lists them all.
+
+## What's in the list
+
+The list follows Windows' rules for Alt+Tab: visible app windows, with a dialog standing for the window that owns it, and Store apps under their own name and icon. Then your settings and [per-app rules](../customize/rules.mdx) apply. By default:
+
+- Most recently used first ([**Order of the list**](../../reference/settings/switching.mdx#switcher-sort) on the Switching page; <Keys combo="Ctrl+Shift+S" /> changes it while open).
+- Only the current virtual desktop, on every monitor ([Switching](../settings/switching.mdx) page).
+- File Explorer's tabs are listed as entries of their own ([Tabs](tabs.mdx)).
+
+You can also change what it lists, on the [Switching](../settings/switching.mdx) page:
+
+- **One entry per app** lists apps instead of windows. Rest on an app, or press <Keys combo="Ctrl+→" />, to see its windows; searching still finds every window.
+- **Guess the next window** starts on the app you usually go to next instead of the last one. It only guesses once a habit is clear (at least three times, and more often than not), and never changes the order of the list.
+- **Show desktop entry** adds an entry at the end that shows the desktop, or brings the windows back.
+
+Prefer <Keys combo="Win+Tab" />? **Win+Tab opens the switcher too** is on [Keyboard & mouse](../settings/keyboard-mouse.mdx#keyboard).
+
+Windows that need your attention show **badges**: playing sound or muted, pinned, kept on top, running as administrator, not responding, minimised, or on another virtual desktop.
+
+**Minimised windows** show how they last looked: AltTab+ keeps a small picture of a window when you switch away from it or minimise it, and of every open window when it starts. Windows doesn't draw minimised windows, so one that was already minimised when AltTab+ started shows its icon until you next use it. The pictures stay in memory only (about half a megabyte each, for the 24 most recently used windows). Apps that ask not to be captured, such as some password managers, show their icon. Turn it off with **Previews of minimised windows** on the [Appearance](../settings/appearance.mdx) page.
+
+### Peek
+
+<Keys combo="Ctrl+Shift+Space" /> shows the selected window full size behind the switcher, exactly where it is on the desktop. Move the selection and the peek follows; click it to switch to it. **Peek at the selected window** on the [Appearance](../settings/appearance.mdx) page does it by itself after a short rest. Minimised windows have no peek: Windows doesn't draw them.
+
+### Sound
+
+A speaker on a card means its app is playing sound; a crossed-out one means you've muted it. <Keys combo="Ctrl+U" /> mutes the app, the same as in Windows' volume mixer. Windows only knows which app plays, not which window, so every window of a browser shows the speaker.
+
+:::tip
+
+A window you expected is missing? [Diagnostics](../settings/diagnostics.mdx) > **Check every window** says why, for every window on screen.
+
+:::

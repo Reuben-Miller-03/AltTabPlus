@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form for one profile. The title, the monitor-name hints, the settings the profile already
+    changes (ChangesPanel) and the "Add a setting" choices are filled from code.
+-->
+<ContentDialog
+    x:Class="AltTabPlus_UI.ProfileDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    CloseButtonText="{local:Loc Id='settings2.cancel3', Text='Cancel'}"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnSave"
+    PrimaryButtonText="{local:Loc Id='profiles.save', Text='Save'}"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <ScrollViewer MaxHeight="560">
+        <StackPanel MinWidth="420" Spacing="8">
+            <TextBox x:Name="NameBox" Header="{local:Loc Id='settings.name', Text='Name'}" />
+
+            <TextBlock Style="{StaticResource SettingsDialogSectionStyle}" Text="{local:Loc Id='profiles.whenHeading', Text='Switch on by itself when all of these hold (leave everything empty for a profile you choose by hand)'}" />
+            <NumberBox
+                x:Name="MinMonitorsBox"
+                Header="{local:Loc Id='profiles.minMonitors', Text='At least this many monitors'}"
+                Minimum="1"
+                SpinButtonPlacementMode="Compact" />
+            <NumberBox
+                x:Name="MaxMonitorsBox"
+                Header="{local:Loc Id='profiles.maxMonitors', Text='At most this many monitors'}"
+                Minimum="1"
+                SpinButtonPlacementMode="Compact" />
+            <ComboBox x:Name="PowerBox" MinWidth="200" Header="{local:Loc Id='profiles.power', Text='Power'}">
+                <ComboBoxItem Content="{local:Loc Id='profiles.any', Text='Any'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.battery', Text='On battery'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.plugged', Text='Plugged in'}" />
+            </ComboBox>
+            <TextBox x:Name="FromBox" Header="{local:Loc Id='profiles.from', Text='From (24-hour time)'}" PlaceholderText="09:00" />
+            <TextBox x:Name="ToBox" Header="{local:Loc Id='profiles.to', Text='Until'}" PlaceholderText="17:30" />
+            <ComboBox x:Name="BusyBox" MinWidth="200" Header="{local:Loc Id='profiles.busy', Text='Presenting, full screen or do not disturb'}">
+                <ComboBoxItem Content="{local:Loc Id='profiles.any2', Text='Any'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.yes', Text='Yes'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.no', Text='No'}" />
+            </ComboBox>
+            <TextBox x:Name="AppBox" Header="{local:Loc Id='profiles.app', Text='App in front (process name, * allowed)'}" PlaceholderText="game*.exe" />
+            <TextBox x:Name="MonitorBox" Header="{local:Loc Id='profiles.monitor', Text='This monitor connected (name, * allowed)'}" />
+            <ComboBox x:Name="ThemeBox" MinWidth="200" Header="{local:Loc Id='profiles.theme', Text='Windows in'}">
+                <ComboBoxItem Content="{local:Loc Id='profiles.any3', Text='Any mode'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.dark', Text='Dark mode'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.light', Text='Light mode'}" />
+            </ComboBox>
+            <ComboBox x:Name="PostureBox" MinWidth="200" Header="{local:Loc Id='profiles.posture', Text='Used as'}">
+                <ComboBoxItem Content="{local:Loc Id='profiles.any4', Text='Any'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.tablet', Text='A tablet'}" />
+                <ComboBoxItem Content="{local:Loc Id='profiles.laptop', Text='A laptop'}" />
+            </ComboBox>
+
+            <TextBlock Style="{StaticResource SettingsDialogSectionStyle}" Text="{local:Loc Id='profiles.monitorHeading', Text='A different layout on one monitor'}" />
+            <TextBox x:Name="OverrideMonitorBox" Header="{local:Loc Id='profiles.overrideMonitor', Text='Monitor (name, * allowed)'}" />
+            <TextBox x:Name="OverrideLayoutBox" Header="{local:Loc Id='profiles.overrideLayout', Text='Layout there'}" PlaceholderText="search-list" />
+            <TextBox x:Name="WorkspaceBox" Header="{local:Loc Id='profiles.workspace', Text='Workspace to restore when it becomes active (name)'}" PlaceholderText="workspace-1" />
+
+            <TextBlock Style="{StaticResource SettingsDialogSectionStyle}" Text="{local:Loc Id='profiles.settingsHeading', Text='Settings this profile changes'}" />
+            <StackPanel x:Name="ChangesPanel" Spacing="4" />
+            <ComboBox x:Name="AddKeyBox" MinWidth="300" Header="{local:Loc Id='profiles.addSetting', Text='Add a setting'}" />
+            <TextBox x:Name="AddValueBox" Header="{local:Loc Id='profiles.addValue', Text='Its value in this profile'}" PlaceholderText="true, 3, dark, …" />
+
+            <TextBlock
+                x:Name="ErrorText"
+                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                Style="{StaticResource BodyTextBlockStyle}"
+                Visibility="Collapsed" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

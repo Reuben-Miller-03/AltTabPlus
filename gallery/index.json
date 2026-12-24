@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "name": "AltTab+ gallery",
+  "packages": [
+    {
+      "id": "com.github.reuben-miller-03.ember",
+      "name": "Ember",
+      "version": "1.0.0",
+      "author": "AltTab+",
+      "description": "Warm charcoal and amber, with tall cards that put the preview first and the app's name on a strip along the bottom.",
+      "minAppVersion": "0.11.0",
+      "tags": [
+        "dark",
+        "warm",
+        "cards"
+      ],
+      "file": "packages/com.github.reuben-miller-03.ember.alttabpack",
+      "preview": "previews/com.github.reuben-miller-03.ember.png",
+      "size": 1477,
+      "sha256": "4176bd6aff16ce13c684eb6633c18c802d928cec4626616fbc3f88c552cb9c20"
+    },
+    {
+      "id": "com.github.reuben-miller-03.tidewater",
+      "name": "Tidewater",
+      "version": "1.0.0",
+      "author": "AltTab+",
+      "description": "A calm sea-blue light theme with a compact searchable list: one line per window, its app and how long ago you used it.",
+      "minAppVersion": "0.11.0",
+      "tags": [
+        "light",
+        "list",
+        "search"
+      ],
+      "file": "packages/com.github.reuben-miller-03.tidewater.alttabpack",
+      "preview": "previews/com.github.reuben-miller-03.tidewater.png",
+      "size": 1264,
+      "sha256": "37dcd55d654fdb0fd836091b76bf18c507ed048516707415f2c44e496d360f0a"
+    }
+  ]
+}

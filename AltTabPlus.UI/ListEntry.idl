@@ -1,0 +1,19 @@
+namespace AltTabPlus_UI
+{
+    // One row of a list in a settings section (a package, a rule, a window in Diagnostics…):
+    // a title, a detail line and up to two buttons. Id tells the section's click handler which
+    // row it was. Immutable: sections rebuild their lists after a change. UI thread only.
+    runtimeclass ListEntry
+    {
+        String Id{ get; };
+        String Title{ get; };
+        String Detail{ get; };
+        // Button text; empty hides the button. The accessible names say which row they act on.
+        String Action{ get; };
+        String ActionName{ get; };
+        String SecondAction{ get; };
+        String SecondActionName{ get; };
+        Boolean HasAction{ get; };
+        Boolean HasSecondAction{ get; };
+    }
+}

@@ -1,0 +1,6 @@
+# Dependencies and build output
+node_modules/
+build/
+.docusaurus/
+.cache-loader/
+npm-debug.log*

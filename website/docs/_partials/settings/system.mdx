@@ -1,0 +1,51 @@
+{/* The settings of this settings page, shown by its guide page and its reference page. Every <Setting> is checked against the settings registry by the DocsReference tests. */}
+
+### Startup and permissions
+
+<Setting id="general.adminNotice" name="Say when an administrator window blocks Alt+Tab" type="On/off" default="true">
+Only matters while AltTab+ runs without administrator rights: Windows' own Alt+Tab then takes over in front of an administrator's window.
+</Setting>
+
+### Language and updates
+
+<Setting id="general.language" name="Language" type="Text" default='"system"' restart>
+The language of AltTab+'s own windows and menus. In the file: `system`, `en-US`, `de`, `fr`, `es` or `zh-Hans`.
+</Setting>
+
+<Setting id="general.checkForUpdates" name="Check for updates" type="On/off" default="true">
+Once a week, ask GitHub whether a newer version is out and say so in the tray menu. Nothing else is sent.
+</Setting>
+
+<Setting id="general.autoUpdate" name="Install updates automatically" type="On/off" default="true" inside="Check for updates">
+The installed version downloads a new version, checks that it's genuine and installs it while you're away from the PC. The portable version only tells you.
+</Setting>
+
+### System › Advanced
+
+<Setting id="automation.enabled" name="Scripts and plugins" type="On/off" default="false">
+Let your own scripts and plugins list and switch windows, run commands and add actions, through a local pipe only programs running as you can open. Try `AltTabPlus.Cli.exe`.
+</Setting>
+
+<Setting id="advanced.showPerformance" name="Show performance numbers" type="On/off" default="false">
+Show how long the switcher took to appear, in a corner of it.
+</Setting>
+
+<Setting id="logging.level" name="Log detail" type="Choice" default="info">
+How much detail goes into the log file.
+
+<Choice value="trace">Everything</Choice>
+<Choice value="debug">For debugging</Choice>
+<Choice value="info">Normal</Choice>
+<Choice value="warn">Warnings</Choice>
+<Choice value="error">Errors</Choice>
+<Choice value="critical">Only failures</Choice>
+<Choice value="off">Off</Choice>
+</Setting>
+
+<Setting id="gallery.source" name="Gallery address" type="Text" default='"https://raw.githubusercontent.com/Reuben-Miller-03/AltTabPlus/master/gallery/index.json"'>
+Where the gallery's `index.json` is: an https:// address, or a folder you're curating. Read only when you open the gallery.
+</Setting>
+
+<Setting id="general.firstRunDone" name="Skip the welcome steps" type="On/off" default="false">
+Turn off to see the welcome steps again the next time AltTab+ starts.
+</Setting>

@@ -1,0 +1,57 @@
+<Project>
+  <!--
+    Shared settings for every project in the repo. Imported automatically by MSBuild
+    before each project's own properties. Compiler options that must win over a
+    project's own ItemDefinitionGroup live in Directory.Build.targets instead.
+  -->
+
+  <PropertyGroup>
+    <AltTabPlusRoot>$(MSBuildThisFileDirectory)</AltTabPlusRoot>
+    <!-- The version (SemVer, "major.minor.patch") comes from the VERSION file; see Common/Version.h. -->
+    <AltTabPlusVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION').Trim())</AltTabPlusVersion>
+    <AltTabPlusVersionMajor>$(AltTabPlusVersion.Split('.')[0])</AltTabPlusVersionMajor>
+    <AltTabPlusVersionMinor>$(AltTabPlusVersion.Split('.')[1])</AltTabPlusVersionMinor>
+    <AltTabPlusVersionPatch>$(AltTabPlusVersion.Split('.')[2].Split('-')[0])</AltTabPlusVersionPatch>
+    <!-- The WinUI app keeps the template's generated-code settings; see Directory.Build.targets. -->
+    <AltTabPlusIsUI Condition="'$(MSBuildProjectName)' == 'AltTabPlus.UI'">true</AltTabPlusIsUI>
+    <AltTabPlusIsUI Condition="'$(AltTabPlusIsUI)' == ''">false</AltTabPlusIsUI>
+  </PropertyGroup>
+
+  <!--
+    64-bit compiler and linker. The default can be the 32-bit ones, and optimising the whole app at
+    link time (Release, AltTabPlus.UI) no longer fits in their memory ("out of heap space", C1002).
+  -->
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+
+  <!-- One output folder for the whole repo, whether built from the solution or a single project. -->
+  <PropertyGroup>
+    <OutDir>$(AltTabPlusRoot)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(AltTabPlusRoot)obj\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+  <!-- The app gets its own subfolder: the Windows App SDK runtime is copied next to it. -->
+  <PropertyGroup Condition="'$(AltTabPlusIsUI)' == 'true'">
+    <OutDir>$(AltTabPlusRoot)bin\$(Platform)\$(Configuration)\AltTabPlus.UI\</OutDir>
+  </PropertyGroup>
+
+  <!--
+    vcpkg in manifest mode (vcpkg.json at the repo root). Uses VCPKG_ROOT if set,
+    otherwise the copy bundled with Visual Studio.
+    Libraries are linked statically against the dynamic CRT (x64-windows-static-md),
+    so the shipped exe needs no extra DLLs. The WinUI app uses it too, because it links the
+    engine libraries (and through them spdlog/fmt).
+  -->
+  <PropertyGroup>
+    <VcpkgRoot Condition="'$(VcpkgRoot)' == '' and '$(VCPKG_ROOT)' != ''">$(VCPKG_ROOT)</VcpkgRoot>
+    <VcpkgRoot Condition="'$(VcpkgRoot)' == '' and '$(VsInstallRoot)' != ''">$(VsInstallRoot)\VC\vcpkg</VcpkgRoot>
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <VcpkgUseStatic>true</VcpkgUseStatic>
+    <VcpkgUseMD>true</VcpkgUseMD>
+    <VcpkgInstalledDir>$(AltTabPlusRoot)vcpkg_installed\</VcpkgInstalledDir>
+    <!-- A folder of its own: installing for one platform removes the other's libraries. -->
+    <VcpkgInstalledDir Condition="'$(Platform)' == 'ARM64'">$(AltTabPlusRoot)vcpkg_installed\arm64\</VcpkgInstalledDir>
+  </PropertyGroup>
+  <Import Project="$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.props"
+          Condition="'$(VcpkgRoot)' != '' and Exists('$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.props')" />
+</Project>

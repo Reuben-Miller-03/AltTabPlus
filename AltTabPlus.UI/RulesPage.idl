@@ -1,0 +1,29 @@
+namespace AltTabPlus_UI
+{
+    // One rule in the list on Settings > Window filters & rules. Immutable: the page rebuilds the
+    // list after a change. The *Name properties are the buttons' accessible names ("Edit: Teams").
+    runtimeclass RuleEntry
+    {
+        Int32 Index{ get; };
+        String Title{ get; };
+        String Detail{ get; };
+        Boolean IsOn{ get; };
+        Boolean CanMoveUp{ get; };
+        Boolean CanMoveDown{ get; };
+        String ToggleName{ get; };
+        String StateText{ get; }; // "On" or "Off"
+        String EditName{ get; };
+        String UpName{ get; };
+        String DownName{ get; };
+        String DeleteName{ get; };
+    }
+
+    // The per-app rules editor under the rule settings (RulesPage.xaml): rules.json as a list,
+    // edited through RuleDialog. The settings window attaches its SettingsHost before showing it.
+    // UI thread only.
+    [default_interface]
+    runtimeclass RulesPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        RulesPage();
+    }
+}

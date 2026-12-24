@@ -1,0 +1,38 @@
+# Rules and profiles
+
+`rules.json` and `profiles.json` are edited from Settings, and follow the same conventions (schemas `rules.schema.json` and `profiles.schema.json`).
+
+```json title="rules.json"
+{
+  "version": 1,
+  "rules": [
+    { "name": "Games keep Alt+Tab", "match": { "process": "*game*.exe" }, "passAltTab": true },
+    { "name": "Terminals together", "match": { "process": "WindowsTerminal.exe" }, "group": "Terminals", "pin": true },
+    { "match": { "title": "^Picture-in-picture$" }, "hide": true }
+  ]
+}
+```
+
+`match` takes `process`, `path`, `aumid`, `class` (wildcards `*` and `?`) and `title` (a regular expression); all given must match. Actions: `hide`, `alwaysShow`, `passAltTab`, `pin`, `group`, `displayName`, `icon`, `accent`, `position`. For each action the first rule that sets it wins.
+
+```json
+{
+  "version": 1,
+  "profiles": [
+    { "name": "Laptop", "when": { "monitors": { "max": 1 }, "power": "battery" },
+      "settings": { "appearance": { "layout": "search-list" } } },
+    { "name": "Evening", "when": { "time": { "from": "19:00", "to": "07:00" } },
+      "settings": { "appearance": { "theme": "oled-black" } } }
+  ]
+}
+```
+
+`settings` is laid out like `settings.json`. `when` can check `monitors` (`min`, `max`), `power` (`battery`, `ac`), `time` (`from`, `to`, may cross midnight), `busy` (presenting or do-not-disturb), `app` (the process in front), `monitor` (a connected monitor's name or device id, wildcards allowed: `"*U3419W*"`), `theme` (`dark`, `light`: Windows' app mode) and `posture` (`tablet`, `laptop`, on 2-in-1 PCs); all given must hold. With the profile set to Automatic, the first profile whose conditions hold is used.
+
+`monitorOverrides` gives particular monitors their own layout while the profile is active, used when the switcher opens on that monitor (before the portrait layout):
+
+```json
+"monitorOverrides": [ { "match": { "monitor": "*U3419W*" }, "settings": { "appearance": { "layout": "row" } } } ]
+```
+
+Only `appearance.layout` can differ per monitor for now; other settings there are reported and ignored. The profile form in Settings lists your monitors' names.

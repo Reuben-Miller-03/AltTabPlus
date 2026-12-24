@@ -1,0 +1,10 @@
+namespace AltTabPlus_UI
+{
+    // Settings > Diagnostics (DiagnosticsPage.xaml). Keeps the last window check and the report
+    // options while the settings window is open. UI thread only.
+    [default_interface]
+    runtimeclass DiagnosticsPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        DiagnosticsPage();
+    }
+}

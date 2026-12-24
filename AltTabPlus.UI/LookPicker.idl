@@ -1,0 +1,11 @@
+namespace AltTabPlus_UI
+{
+    // The themes or the layouts as picture tiles (LookPicker.xaml): the switcher drawn with each,
+    // and its name. Choosing one uses it at once. The settings window attaches its SettingsHost
+    // before showing it. UI thread only.
+    [default_interface]
+    runtimeclass LookPicker : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        LookPicker();
+    }
+}

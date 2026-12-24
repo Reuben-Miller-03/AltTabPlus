@@ -1,0 +1,181 @@
+---
+title: Writing the docs
+unlisted: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Writing the docs
+
+This page is for people writing the documentation, not for users: it isn't in any contents or the search. It shows every component pages can use, with the MDX that makes it. Pages are written by hand; nothing generates or copies them.
+
+## MDX rules
+
+- No HTML comments. Write `{/* a comment */}`.
+- `{` and `<` in prose must be in backticks (`` `<file.png>` ``) or escaped (`\{`, `&lt;`). Inside code blocks they're fine.
+- Link to other pages by their file: `[Install](documentation/index.mdx)`. The build fails on a broken link or anchor.
+- Use the components below rather than HTML; no `class=` or `style=` in pages.
+- A page that changes with the app (a setting, a command, a shortcut) changes in the same commit as the code.
+
+## Keys
+
+```mdx
+Press <Keys combo="Alt+Tab" />, or <Keys combo="Ctrl+Alt+Tab" /> to keep it open. Zoom in with <Keys combo="Ctrl++" />. A sequence is one `<Keys>` per chord: <Keys combo="Ctrl+K" /> <Keys combo="Ctrl+S" />. Names can have spaces: <Keys combo="Caps Lock" />.
+```
+
+Press <Keys combo="Alt+Tab" />, or <Keys combo="Ctrl+Alt+Tab" /> to keep it open. Zoom in with <Keys combo="Ctrl++" />. A sequence is one `<Keys>` per chord: <Keys combo="Ctrl+K" /> <Keys combo="Ctrl+S" />. Names can have spaces: <Keys combo="Caps Lock" />.
+
+## Screenshot
+
+`src` is a path under `website/static/img`. `dark` is the picture for dark mode, when there is one. The children are the caption.
+
+```mdx
+<Screenshot src="settings/light/01-Switching.png" dark="settings/dark/01-Switching.png" alt="The Switching page">
+The Switching page. Switch the site between light and dark to see both pictures.
+</Screenshot>
+```
+
+<Screenshot src="settings/light/01-Switching.png" dark="settings/dark/01-Switching.png" alt="The Switching page">
+The Switching page. Switch the site between light and dark to see both pictures.
+</Screenshot>
+
+## Gallery
+
+```mdx
+<Gallery>
+<Screenshot src="themes/windows-default-light.png" alt="Windows default, light">**Windows (follows system)** `windows-default`, light</Screenshot>
+<Screenshot src="themes/dark-dark.png" alt="Dark">**Dark** `dark`</Screenshot>
+<Screenshot src="themes/nord-dark.png" alt="Nord">**Nord** `nord`</Screenshot>
+</Gallery>
+```
+
+<Gallery>
+<Screenshot src="themes/windows-default-light.png" alt="Windows default, light">**Windows (follows system)** `windows-default`, light</Screenshot>
+<Screenshot src="themes/dark-dark.png" alt="Dark">**Dark** `dark`</Screenshot>
+<Screenshot src="themes/nord-dark.png" alt="Nord">**Nord** `nord`</Screenshot>
+</Gallery>
+
+## Cards
+
+`href` is a route on the site or a full URL.
+
+```mdx
+<Cards>
+<Card href="/documentation" title="Documentation">Install, switch windows, search, settings.</Card>
+<Card href="/reference" title="Reference">Every setting, command and file format.</Card>
+<Card href="/help" title="Help">Troubleshooting and the FAQ.</Card>
+</Cards>
+```
+
+<Cards>
+<Card href="/documentation" title="Documentation">Install, switch windows, search, settings.</Card>
+<Card href="/reference" title="Reference">Every setting, command and file format.</Card>
+<Card href="/help" title="Help">Troubleshooting and the FAQ.</Card>
+</Cards>
+
+## Setting
+
+One setting from `settings.json`. The props are compared with the settings registry by the `DocsReference` tests, so write them as plain strings. `more` marks a setting under **More options**. The description is the children; a Choice setting lists a `<Choice>` per value.
+
+```mdx
+<Setting id="switcher.showDelayMs" name="Hold time before the switcher appears" type="Whole number" default="100" range="0 to 300">
+A quick <Keys combo="Alt+Tab" /> shorter than this switches without showing the switcher at all.
+</Setting>
+
+<Setting id="switcher.sort" name="Order of the list" type="Choice" default="recent">
+How windows are ordered before you type. <Keys combo="Ctrl+Shift+S" /> changes it while the switcher is open.
+
+<Choice value="recent">Most recently used</Choice>
+<Choice value="app">By app</Choice>
+<Choice value="title">By title</Choice>
+</Setting>
+
+<Setting id="switcher.stickyTimeoutS" name="Sticky timeout (s)" type="Whole number" default="30" more>
+How long a sticky switcher waits before closing on its own.
+</Setting>
+```
+
+<Setting id="switcher.showDelayMs" name="Hold time before the switcher appears" type="Whole number" default="100" range="0 to 300">
+A quick <Keys combo="Alt+Tab" /> shorter than this switches without showing the switcher at all.
+</Setting>
+
+<Setting id="switcher.sort" name="Order of the list" type="Choice" default="recent">
+How windows are ordered before you type. <Keys combo="Ctrl+Shift+S" /> changes it while the switcher is open.
+
+<Choice value="recent">Most recently used</Choice>
+<Choice value="app">By app</Choice>
+<Choice value="title">By title</Choice>
+</Setting>
+
+<Setting id="switcher.stickyTimeoutS" name="Sticky timeout (s)" type="Whole number" default="30" more>
+How long a sticky switcher waits before closing on its own.
+</Setting>
+
+Link to a setting by its anchor: [Order of the list](#switcher-sort).
+
+## Commands
+
+The command reference and the keymap pages. The props are compared with the command registry and the built-in keymaps. `scope` is `global` or `open`; `keys` lists the default chords, comma-separated.
+
+```mdx
+<Commands>
+<Command id="switcher.open" name="Open switcher" scope="global" keys="Alt+Tab">Show the switcher and select the previous window.</Command>
+<Command id="switcher.next" name="Next window" scope="open" keys="Tab, Backtick">Move the selection forward.</Command>
+<Command id="profile.next" name="Next profile" scope="global">Use the next profile.</Command>
+</Commands>
+
+<Bindings>
+<Binding keys="J" command="nav.down">Move down</Binding>
+<Binding keys="Shift+G" command="nav.last">Last window</Binding>
+</Bindings>
+```
+
+<Commands>
+<Command id="switcher.open" name="Open switcher" scope="global" keys="Alt+Tab">Show the switcher and select the previous window.</Command>
+<Command id="switcher.next" name="Next window" scope="open" keys="Tab, Backtick">Move the selection forward.</Command>
+<Command id="profile.next" name="Next profile" scope="global">Use the next profile.</Command>
+</Commands>
+
+<Bindings>
+<Binding keys="J" command="nav.down">Move down</Binding>
+<Binding keys="Shift+G" command="nav.last">Last window</Binding>
+</Bindings>
+
+Link to a command by its anchor: [Next window](#switcher-next).
+
+## Docusaurus's own
+
+Admonitions, tabs and code blocks with titles. `Tabs` and `TabItem` need the two imports at the top of the page.
+
+:::tip
+Hold <Keys combo="Alt" /> and press <Keys combo="Tab" /> repeatedly to move along the list.
+:::
+
+:::note
+A note.
+:::
+
+:::warning
+A warning.
+:::
+
+<Tabs groupId="where">
+<TabItem value="window" label="Settings window">
+Open **Settings > Switching** and change **Hold time before the switcher appears**.
+</TabItem>
+<TabItem value="file" label="settings.json">
+
+```json title="%LOCALAPPDATA%\AltTabPlus\settings.json"
+{ "switcher": { "showDelayMs": 150 } }
+```
+
+</TabItem>
+</Tabs>
+
+<details>
+<summary>More detail</summary>
+
+Hidden until opened.
+
+</details>

@@ -1,0 +1,24 @@
+# Workspaces
+
+`workspaces.json` (schema `workspaces.schema.json`) holds sets of windows to put back. "Save the open windows" (tray > Workspaces, the palette, or Settings > Profiles) writes a new one; you'll mostly only rename them, but they're easy to edit by hand.
+
+```json title="workspaces.json"
+{
+  "version": 1,
+  "workspaces": [
+    { "name": "workspace-1", "displayName": "Desk", "windows": [
+      { "app": "C:\\Windows\\System32\\notepad.exe", "title": "notes.txt", "x": 100, "y": 100, "width": 800, "height": 600 },
+      { "app": "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", "x": 950, "y": 100, "width": 320, "height": 520, "state": "minimized" }
+    ] }
+  ]
+}
+```
+
+- `name`: letters, digits, `-`, `_` and `.`; it's the part after `workspace.restore:`.
+- `app`: the exe path, or a Store app's AppUserModelID. Restoring moves an open window of that app, or starts it.
+- `title`: the title when saved; with several windows of one app, the one with the same title goes to this place.
+- `x`, `y`, `width`, `height`: the visible frame in physical pixels, in the coordinates of the whole desktop (the main monitor's top left is 0, 0). For maximised and minimised windows it's where they go when restored.
+- `state`: `normal` (default), `maximized` or `minimized`.
+- `browser`, `tabs`: a browser window saved while **Workspaces remember browser tabs** was on: the browser's exe, and the addresses to open when the window isn't there any more. Only `http` and `https` addresses, and only in Edge, Chrome, Brave, Vivaldi or Firefox; anything else is ignored.
+
+A profile in `profiles.json` can restore one when it becomes active: `"workspace": "workspace-1"` (also in the profile form in Settings). Virtual desktops aren't saved: Windows has no documented way to move another app's window to a desktop.

@@ -1,0 +1,64 @@
+# Search and filters
+
+Start typing while the switcher is open: the list narrows to the windows that match, best and most recently used first, with the matched letters highlighted. In normal mode you type with <Keys combo="Alt" /> still held; in sticky mode (<Keys combo="Ctrl+Alt+Tab" />) you can let go first.
+
+<Screenshot src="switcher/search.png" alt='The Search List layout after typing "ca": Calculator, Character Map and Control Panel, with the matched letters highlighted' />
+
+## How matching works
+
+- **Every word must match** the window's title, its app name or another searched field. `code main` finds "main.cpp - Visual Studio Code".
+- **Fuzzy** by default: the letters must appear in order, not necessarily together (`chmp` finds Character Map). The [Search & tabs](../settings/search-tabs.mdx#search) page can switch to *word starts* or plain *substring* matching.
+- **Accents don't matter**: `resume` finds "Résumé" (unless you turn off **Ignore accents**).
+- **Typing mistakes are forgiven**: when nothing matches what you typed, words that are nearly the same do (`chorme` finds Chrome). It needs at least four letters, and the first one right. **Forgive typing mistakes** turns it off.
+- **Chinese by pinyin**: `weixin` or `wx` finds 微信. Characters with several readings go by their most common one, so a few need the other spelling.
+- **What's searched**: titles and app names always; program names, monitor names and desktop names when turned on; under More options, program locations, rule groups and a tab's window title.
+- <Keys combo="Backspace" /> deletes a letter, <Keys combo="Ctrl+Backspace" /> a word.
+- <Keys combo="Ctrl+F" /> moves typing into a real text box, for input methods such as Chinese or Japanese.
+
+## Fast search
+
+Pick a **Fast search key** in [Search & tabs](../settings/search-tabs.mdx#search) (Caps Lock, right Ctrl or right Alt; it's off at first). Then, from any window: hold it, type a letter or two of where you want to go, and let go. You're there, and if you're quick the switcher never appears. It takes the best match that isn't the window you're already in.
+
+- Every letter types, even ones your keymap uses for something else. <Keys combo="Tab" />, the arrow keys, <Keys combo="Backspace" /> and <Keys combo="Esc" /> work as usual.
+- Caps Lock still turns capitals on and off when you press it alone.
+- With right Ctrl, shortcuts such as <Keys combo="Ctrl+C" /> need the left Ctrl key.
+- On keyboards with AltGr, typing `@` or `€` keeps working, but the right Alt key can't be used for fast search there: choose another.
+
+## Filters
+
+Type a filter anywhere in the search, or use its shortcut. Each active filter shows as a chip above the list; click a chip to remove it.
+
+| Type | Shortcut | Shows |
+|---|---|---|
+| `@2` | <Keys combo="Ctrl+Shift+M" /> (current monitor) | Windows on monitor 2. |
+| `#2` or `#work` | <Keys combo="Ctrl+Shift+D" /> (current desktop) | Windows on virtual desktop 2, or the desktop called "work". |
+| `app:code` | <Keys combo="Ctrl+Shift+A" /> (the selected window's app) | One app's windows. |
+| `tab:` | <Keys combo="Ctrl+Shift+T" /> | Tabs only. |
+| `closed:` | <Keys combo="Ctrl+Shift+H" /> | Recently closed windows. |
+| | <Keys combo="Ctrl+Shift+Backspace" /> | Removes every filter. |
+
+<Keys combo="Ctrl+Shift+S" /> sorts the list by app, monitor, desktop or title instead of recent use.
+
+## It learns
+
+- **Learn from what you pick**: when you choose a window after typing something, the same text puts that window first next time.
+- **Favour apps you use often**: apps you use a lot rank higher.
+- [Search & tabs](../settings/search-tabs.mdx#search) > **More options** forgets what's been learned.
+
+## More than open windows
+
+- **Recently closed windows**: the last 30 windows you closed. Type `closed:`, press <Keys combo="Ctrl+Shift+H" />, or show them as the last section of every search. Choosing one starts its app again (the document itself can't come back). Kept only while AltTab+ runs unless **Remember closed windows after a restart** is on.
+- **Apps and desktops in results**: with this on, a plain search also finds apps to start and virtual desktops to go to, after the windows.
+
+## Text on screen
+
+Remember a window by something you read in it? Turn on **Text on screen** ([Search & tabs](../settings/search-tabs.mdx#search) > **What's searched**) and searching also finds windows by the words that were visible in them, with a few of those words next to the app's name. They come after windows whose title or app matches.
+
+- Type at least three letters, from the start of a word.
+- AltTab+ reads a window when you leave it (and every open window once at the start), so it knows what you last saw, not what changed since, and nothing you'd have had to scroll to.
+- Windows does the reading, on your PC, in the languages of your Windows settings that have text recognition. The text stays in memory: see [privacy](../../help/privacy.mdx).
+- Windows that don't allow screenshots, such as many password managers, are never read. [Fast search](#fast-search) ignores the text.
+
+## Hint keys
+
+Press <Keys combo=";" /> and each window gets one or two letters; type them to switch straight to it. **Hint keys** on [Keyboard & mouse](../settings/keyboard-mouse.mdx#keyboard) can show them every time instead, and **Letters to use** (open the **Hint keys** card) picks the letters used.

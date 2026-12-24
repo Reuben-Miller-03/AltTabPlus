@@ -1,0 +1,11 @@
+namespace AltTabPlus_UI
+{
+    // Settings > Gallery (GalleryPage.xaml): packages of themes and
+    // layouts from the gallery's index, with previews, installed through the normal package
+    // checks. Goes online only while this page is shown. UI thread only.
+    [default_interface]
+    runtimeclass GalleryPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        GalleryPage();
+    }
+}

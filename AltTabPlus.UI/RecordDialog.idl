@@ -1,0 +1,12 @@
+namespace AltTabPlus_UI
+{
+    // Records a new shortcut for a command (RecordDialog.xaml), opened from ShortcutsPage. While
+    // it's open the engine's hook swallows every key and reports the chord, so Alt+Tab, Win+E or
+    // Caps Lock+Tab can be recorded without acting. Recording stops when all keys are released;
+    // Enter then saves, or "Record again" starts over. UI thread only.
+    [default_interface]
+    runtimeclass RecordDialog : Microsoft.UI.Xaml.Controls.ContentDialog
+    {
+        RecordDialog();
+    }
+}

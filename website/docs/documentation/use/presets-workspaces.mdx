@@ -1,0 +1,24 @@
+# Presets and workspaces
+
+## Switcher presets
+
+A preset is a switcher of your own on a shortcut of its own, with its own layout, theme, what it lists and how it's sorted. For example:
+
+- a **Search List** of browser tabs on <Keys combo="Ctrl+Alt+T" />;
+- a **Preview Wall** of every virtual desktop's windows, sorted by desktop;
+- a switcher for just the current monitor and desktop;
+- a switcher for the windows a [per-app rule](../customize/rules.mdx) puts in a group such as "Work".
+
+Add them on [Keyboard & mouse › All shortcuts](../settings/keyboard-mouse.mdx#switchers-of-your-own) (**Add a switcher**), and give each a shortcut there. Held keys work as with Alt+Tab: release them to switch. Presets are saved in `presets.json`; the [file format](../../reference/file-formats/switcher-presets.mdx) lists every option.
+
+## Workspaces
+
+A workspace remembers where your windows are, to put them back later: open windows are moved back into place, and apps that aren't open are started and their windows placed.
+
+- **Save**: tray > **Workspaces** > **Save the open windows**, **Save the open windows** on Settings > Input > Workspaces, or the command palette.
+- **Restore**: tray > **Workspaces** > **Restore …**, the command palette, a shortcut (bind `workspace.restore:<name>` on Settings > Input > Workspaces), or a [profile](../customize/profiles.mdx) becoming active.
+- **Rename, bind or remove** them on Settings > Input > **Workspaces**.
+
+Workspaces are saved in `workspaces.json` ([file format](../../reference/file-formats/workspaces.mdx)). With the browser extension, a workspace can also [remember your browser tabs](tabs.mdx#workspaces-that-reopen-tabs) and open them again.
+
+Virtual desktops aren't saved, since Windows can't move other apps' windows between desktops.

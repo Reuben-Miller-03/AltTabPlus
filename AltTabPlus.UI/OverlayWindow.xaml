@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The switcher overlay. Deliberately empty of colours, sizes and fonts: everything visual comes
+    from the active theme (brushes generated from its tokens) and every position from the C++
+    layout engine (AltTabPlus.Customization), applied in OverlayWindow.xaml.cpp.
+    The fixed parts (search bar, filter chips, "no results", the banner and the cheat sheet) are
+    declared here; the cards, the featured preview and a layout's panel template are generated
+    from the layout in code.
+-->
+<Window
+    x:Class="AltTabPlus_UI.OverlayWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    Title="AltTabPlus">
+
+    <Grid x:Name="Root">
+        <!-- The theme's or layout's background layer (picture, video, gradient), behind everything. -->
+        <Canvas x:Name="BackgroundHost" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" />
+        <!-- The search bar, in overlay coordinates. The text box is for text input mode (IME); the
+             label shows the search the rest of the time (the keyboard stays with the hook). -->
+        <Canvas x:Name="Chrome">
+            <Border x:Name="SearchBar" Visibility="Collapsed">
+                <Grid>
+                    <TextBlock x:Name="SearchLabel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <TextBox
+                        x:Name="SearchBox"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        IsTextScaleFactorEnabled="False"
+                        AutomationProperties.Name="{local:Loc Id='overlay.searchBox', Text='Search windows'}" />
+                </Grid>
+            </Border>
+        </Canvas>
+        <!-- The cards, in content coordinates; scrolls when the layout overflows. -->
+        <ScrollViewer
+            x:Name="Scroller"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            HorizontalScrollMode="Auto"
+            VerticalScrollMode="Auto"
+            HorizontalScrollBarVisibility="Hidden"
+            VerticalScrollBarVisibility="Auto"
+            ZoomMode="Disabled"
+            IsTabStop="False">
+            <Canvas x:Name="Cards" HorizontalAlignment="Left" VerticalAlignment="Top" />
+        </ScrollViewer>
+        <!-- Generated from the layout: its panel template's text and shapes, the featured preview. -->
+        <Canvas x:Name="Overlays" />
+        <!-- Fixed parts on top of everything, placed from the layout geometry. -->
+        <Canvas x:Name="Messages">
+            <!-- Filters in effect and the sort order; clicking a chip removes it. -->
+            <StackPanel x:Name="ChipRow" Orientation="Horizontal" Visibility="Collapsed" />
+            <TextBlock x:Name="NoResults" TextAlignment="Center" TextWrapping="WrapWholeWords" Visibility="Collapsed" />
+            <!-- e.g. the "End process?" confirmation, along the bottom. -->
+            <Border x:Name="Banner" Visibility="Collapsed">
+                <TextBlock x:Name="BannerText" TextWrapping="Wrap" />
+            </Border>
+            <!-- The shortcut cheat sheet: keys, then what they do. -->
+            <Border x:Name="CheatSheet" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" IsTabStop="False">
+                    <Grid x:Name="CheatSheetLines">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                </ScrollViewer>
+            </Border>
+        </Canvas>
+    </Grid>
+</Window>

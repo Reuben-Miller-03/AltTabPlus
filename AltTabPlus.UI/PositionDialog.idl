@@ -1,0 +1,10 @@
+namespace AltTabPlus_UI
+{
+    // One window position (PositionDialog.xaml): its name, and where it is, drawn on a small
+    // monitor with the mouse or set with the number boxes. UI thread only.
+    [default_interface]
+    runtimeclass PositionDialog : Microsoft.UI.Xaml.Controls.ContentDialog
+    {
+        PositionDialog();
+    }
+}

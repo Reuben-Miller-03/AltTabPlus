@@ -1,0 +1,10 @@
+namespace AltTabPlus_UI
+{
+    // Backing up, moving and sharing settings (BackupPage.xaml). The settings window attaches its
+    // SettingsHost before showing it. UI thread only.
+    [default_interface]
+    runtimeclass BackupPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        BackupPage();
+    }
+}

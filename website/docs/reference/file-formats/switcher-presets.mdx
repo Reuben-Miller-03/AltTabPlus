@@ -1,0 +1,21 @@
+# Switcher presets
+
+`presets.json` (schema `presets.schema.json`, edited on Settings > Keyboard & mouse > All shortcuts) defines switchers of their own, each opened by `switcher.open:<name>` with whatever keys you bind to it. Held modifiers work as with Alt+Tab: release them to switch.
+
+```json title="presets.json"
+{
+  "version": 1,
+  "presets": [
+    { "name": "tabs", "displayName": "Browser tabs", "layout": "search-list", "scope": "tabs" },
+    { "name": "wall", "displayName": "Every desktop", "layout": "preview-wall", "scope": "windows", "sort": "desktop" },
+    { "name": "here", "filter": { "currentMonitor": true, "currentDesktop": true } },
+    { "name": "work", "theme": "nord", "filter": { "ruleGroup": "Work" } }
+  ]
+}
+```
+
+- `name`: letters, digits, `-`, `_` and `.`; it's the part after `switcher.open:`. `displayName` is what Settings shows.
+- `layout`, `theme`: a layout or theme by name (built-in, yours or from a package). Left out: the ones in settings.
+- `scope`: `windowsAndTabs` (default: like the normal switcher), `windows` (no tabs), `tabs` (every tab of the apps whose tabs are read, Settings > Search & tabs), `apps` (apps to start), `palette` (the command palette).
+- `filter`: `currentMonitor` (the switcher's monitor), `currentDesktop` (the desktop that's showing), `currentApp` (the app in front, like Alt+\`), `ruleGroup` (windows a per-app rule puts in that group). All given must hold.
+- `sort`: `recent`, `app`, `monitor`, `desktop` or `title`. Left out: `switcher.sort`.

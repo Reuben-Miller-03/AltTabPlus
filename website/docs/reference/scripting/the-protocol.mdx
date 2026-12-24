@@ -1,0 +1,33 @@
+# The protocol
+
+- **Pipe:** `\\.\pipe\AltTabPlus.Automation.<session>`, where `<session>` is your Windows session id (usually 1; in PowerShell `(Get-Process -Id $PID).SessionId`). A manual-reset event `Local\AltTabPlus.Automation.Ready.<session>` is set while AltTab+ listens, so a program can wait for it instead of retrying.
+- **Messages:** the pipe is message-mode. Each message you write is one UTF-8 JSON request (at most 1 MB); each message you read is one response or one event.
+- **Requests:** `{"id": 1, "method": "windows.list", "params": {...}}`. `id` (a number or string) comes back in the response; `params` is optional.
+- **Responses:** `{"id": 1, "result": ...}` or `{"id": 1, "error": {"code": "notFound", "message": "..."}}`. Every request gets exactly one, in order.
+- **Events:** `{"event": "foreground", ...}`. They can arrive between your request and its response, so read until you see your `id`.
+
+## Methods (API version 1)
+
+| Method | Params | Result |
+|---|---|---|
+| `hello` | `plugin` (optional): your plugin's name | `{"app": "AltTabPlus", "version": "0.11.0", "api": 1, "plugin": ...}` |
+| `windows.list` | | The windows the switcher lists now, most recent first (rules applied, no tabs): `[{"hwnd", "title", "app", "exePath", "appId", "minimized", "maximized", "otherDesktop", "elevated", "hung", "monitor"?, "desktop"?}]`. `app` is the name the switcher shows; `monitor` and `desktop` are 1-based and left out when unknown. |
+| `windows.activate` | `hwnd`: a handle from `windows.list` | `{"ok": true}`. Only listed windows; others are `notFound`. |
+| `commands.list` | | `[{"id", "name", "description", "global"}]`: every command, including your plugins' actions. `global: false` commands only do something while the switcher is open. |
+| `commands.run` | `command`: a command id | `{"ok": true}` once it's queued. Same as pressing its shortcut. |
+| `switcher.state` | | `{"open": true}` while the switcher is showing. |
+| `events.subscribe` / `events.unsubscribe` | `events`: a list of `"foreground"`, `"switcher"` | `{"events": [...]}`, what this connection now gets. |
+| `actions.register` | `action`, `name`, `description` (optional) | `{"command": "plugin.run:<plugin>.<action>"}`. Needs `hello` with a plugin name first. |
+| `actions.unregister` | `action` | `{"ok": true}` |
+
+Error codes: `badRequest`, `unknownMethod`, `unknownCommand`, `notFound`, `needsHello`, `nameTaken`, `badName`, `refused`.
+
+## Events
+
+- `{"event": "foreground", "window": {...}}`: a window the switcher lists came to the front (same fields as `windows.list`).
+- `{"event": "switcher", "open": true}`: the switcher appeared or went away.
+- `{"event": "action", "command": "plugin.run:notes.new", "action": "new", "window": {...}}`: sent only to the plugin that registered the action, when the user runs it. `window` is the listed window the user was in, if any.
+
+## Compatibility
+
+The API version is in `hello`'s result. New methods, fields and events may be added within a version; anything removed or changed in meaning raises it. Unknown fields in requests are ignored.

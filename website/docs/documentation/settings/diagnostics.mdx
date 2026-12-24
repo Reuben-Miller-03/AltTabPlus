@@ -1,0 +1,30 @@
+# Diagnostics
+
+Whether everything is working, why a window is or isn't listed, and a report to attach to a bug report. Open it from [System](system.mdx).
+
+<Screenshot src="settings/light/07-System--Diagnostics.png" dark="settings/dark/07-System--Diagnostics.png" alt="The Diagnostics page" />
+
+## Is everything working?
+
+The card at the top says **Everything is working**, or what needs attention. Open it for the details:
+
+| Card | Shows |
+|---|---|
+| **Keyboard** | Whether AltTab+ sees Alt+Tab, whether you've paused it, and how often it had to reconnect since the start. |
+| **Hot corner, screen edge and mouse button** | Whether AltTab+ is watching the mouse (only while one of them is set). |
+| **Shortcuts** | The keymap in use and any problems in it. |
+| **Layout, theme** | The layout and theme in use, and any problems in their files. |
+| **Active profile** | Which profile applies now. |
+| **Time to show** | How long the switcher took to appear, the last 20 times. |
+| **Monitors** | Each monitor's size and scaling, and which is the main one. |
+| **Virtual desktops** | The desktops, and which is current. |
+
+How each app's tabs are doing is shown next to its switch on [Search & tabs](search-tabs.mdx#tabs).
+
+## Why isn't my window listed?
+
+**Check every window** lists each window on screen with the reason it is or isn't in the switcher: a tool window, a dialog of another window, on another desktop, hidden by one of your rules, and so on. Windows left out come first. Where a rule would fix it, **Always show it** adds that rule.
+
+## Diagnostic report
+
+**Export diagnostics…** saves a zip with the log, your settings, rules and profiles and this page. Window titles are replaced by codes unless you tick **Include window titles**; the last crash dump is only added if you tick it. Nothing is sent anywhere: you choose where the file goes.

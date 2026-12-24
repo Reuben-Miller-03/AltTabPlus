@@ -1,0 +1,7 @@
+# Version manifest. Copy this folder, replace {{VERSION}} and {{SHA256}} (see README.md), and
+# submit the three files to microsoft/winget-pkgs under manifests/r/Reuben-Miller-03/AltTabPlus/{{VERSION}}/.
+PackageIdentifier: Reuben-Miller-03.AltTabPlus
+PackageVersion: {{VERSION}}
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.6.0

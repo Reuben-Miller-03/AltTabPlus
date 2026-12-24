@@ -1,0 +1,850 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus layout",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "description": "File format version"
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Unique name (the file name)"
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Name shown in the app"
+    },
+    "basedOn": {
+      "type": "string",
+      "description": "Name of the built-in or user file this one changes"
+    },
+    "arrangement": {
+      "type": "string",
+      "enum": [
+        "list",
+        "row",
+        "grid",
+        "wrap",
+        "filmstrip",
+        "spread",
+        "canvas",
+        "carousel"
+      ]
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "monitor": {
+          "type": "string",
+          "enum": [
+            "foreground",
+            "cursor",
+            "primary",
+            "each"
+          ]
+        },
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "center",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "cursor"
+          ]
+        },
+        "maxWidth": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?%$"
+            }
+          ],
+          "description": "A size in DIPs (e.g. 900) or a percentage of the screen (e.g. \"80%\")"
+        },
+        "maxHeight": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 20000
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?%$"
+            }
+          ],
+          "description": "A size in DIPs (e.g. 900) or a percentage of the screen (e.g. \"80%\")"
+        },
+        "maxColumns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "maxRows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "margin": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "screenMargin": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 400.0
+        },
+        "overflow": {
+          "type": "string",
+          "enum": [
+            "scroll",
+            "shrink"
+          ]
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 16.0,
+          "maximum": 4000.0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 16.0,
+          "maximum": 4000.0
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "padding": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 200.0
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "icon",
+              "title",
+              "appName",
+              "preview",
+              "badges",
+              "closeButton",
+              "hintKey"
+            ]
+          }
+        },
+        "iconPosition": {
+          "type": "string",
+          "enum": [
+            "left",
+            "top"
+          ]
+        },
+        "titleLines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "previewAspect": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5.0
+        },
+        "template": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Layout format 2: the card as a tree of elements",
+          "properties": {
+            "root": {
+              "$ref": "#/$defs/element"
+            },
+            "accessibleName": {
+              "type": "string",
+              "description": "What Narrator reads for a card"
+            }
+          }
+        },
+        "iconSize": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 256.0,
+          "description": "App icon size in DIPs; 0 keeps the arrangement's own. Also used by template icons that don't set a size."
+        }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Layout format 2: where the overlay's search box, cards and text go",
+      "properties": {
+        "template": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The overlay as a tree of elements around one \"content\" element (the cards)",
+          "properties": {
+            "root": {
+              "$ref": "#/$defs/element"
+            },
+            "accessibleName": {
+              "type": "string",
+              "description": "What Narrator reads for a card"
+            }
+          }
+        }
+      }
+    },
+    "groupBy": {
+      "type": "string",
+      "enum": [
+        "none",
+        "app",
+        "monitor",
+        "desktop"
+      ]
+    },
+    "sectionHeaderHeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "hidden",
+            "onType",
+            "always"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom"
+          ]
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "height": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 200.0
+        }
+      }
+    },
+    "behaviour": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "showDelayMs": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 1000
+        },
+        "wrapAround": {
+          "type": "boolean"
+        },
+        "sticky": {
+          "type": "boolean"
+        }
+      }
+    },
+    "previews": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "type": "string",
+          "enum": [
+            "live",
+            "snapshot",
+            "icon"
+          ]
+        },
+        "maxLive": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        }
+      }
+    },
+    "filmstrip": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "featuredFraction": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.9
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "snap": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 200.0
+        }
+      }
+    },
+    "carousel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "row",
+            "stack"
+          ]
+        },
+        "sideCards": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "sideScale": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1.0
+        },
+        "tilt": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 75.0
+        },
+        "overlap": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.95
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "none",
+            "image",
+            "animatedImage",
+            "video",
+            "gradient"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "description": "The image or video: a path relative to this file, or \"asset:<path>\" inside a package. Never a URL."
+        },
+        "poster": {
+          "type": "string",
+          "description": "Video only: the still shown when the video can't play."
+        },
+        "gradient": {
+          "enum": [
+            "linear",
+            "radial"
+          ],
+          "type": "string"
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "description": "2-8 colours, each a colour spec or {\"color\": spec, \"offset\": 0-1}",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "color"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "type": "string"
+                  },
+                  "offset": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -360.0,
+          "maximum": 360.0
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "fill",
+            "fit",
+            "tile",
+            "center",
+            "stretch"
+          ]
+        },
+        "alignment": {
+          "enum": [
+            "center",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "topLeft",
+            "topRight",
+            "bottomLeft",
+            "bottomRight"
+          ],
+          "type": "string"
+        },
+        "crop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 1.0
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 1.0
+            }
+          }
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20.0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "blur": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "description": "Blur radius in pixels, for still pictures (applied once when the theme loads; not to videos or animations)."
+        },
+        "tint": {
+          "type": "string"
+        },
+        "tintOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "scrim": {
+          "type": "string",
+          "description": "\"none\", \"auto\" (keeps textPrimary readable, WCAG AA) or a colour drawn over the background at scrimOpacity"
+        },
+        "scrimOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "playbackRate": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4.0
+        },
+        "muted": {
+          "type": "boolean",
+          "const": true,
+          "description": "Always true: backgrounds have no sound."
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "icon",
+            "thumbnail",
+            "badges",
+            "hint",
+            "shape",
+            "stack",
+            "button",
+            "content",
+            "search",
+            "status",
+            "noResults",
+            "image"
+          ]
+        },
+        "width": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(auto|fill|[0-9.]+%|[0-9.]+\\*)$"
+            }
+          ]
+        },
+        "height": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(auto|fill|[0-9.]+%|[0-9.]+\\*)$"
+            }
+          ]
+        },
+        "align": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ]
+        },
+        "anchor": {
+          "enum": [
+            "topLeft",
+            "top",
+            "topRight",
+            "left",
+            "center",
+            "right",
+            "bottomLeft",
+            "bottom",
+            "bottomRight"
+          ]
+        },
+        "margin": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "padding": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "direction": {
+          "enum": [
+            "horizontal",
+            "vertical",
+            "layers"
+          ]
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string",
+          "description": "Fields in braces: {title}, {appName}, …"
+        },
+        "fallback": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "title",
+            "appName",
+            "search",
+            "hint"
+          ]
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "trim": {
+          "enum": [
+            "end",
+            "middle"
+          ]
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0
+        },
+        "command": {
+          "type": "string"
+        },
+        "glyph": {
+          "type": "string"
+        },
+        "tooltip": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "description": "Image: a picture file, relative to this layout file (or asset:name in a package). Drawn to fit its box; \"size\" makes it a square."
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "background": {
+              "type": "string"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cornerRadius": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "states": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hover": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "background": {
+                  "type": "string"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "cornerRadius": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "selected": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "background": {
+                  "type": "string"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "cornerRadius": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "pressed": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "background": {
+                  "type": "string"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "cornerRadius": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "focused": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "background": {
+                  "type": "string"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "cornerRadius": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "visible": {
+          "$ref": "#/$defs/condition"
+        },
+        "use": {
+          "type": "string",
+          "description": "A component's name"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "enum": [
+            "title",
+            "appName",
+            "processName",
+            "exePath",
+            "pid",
+            "className",
+            "state",
+            "isActive",
+            "monitor.number",
+            "monitor.name",
+            "desktop.number",
+            "desktop.name",
+            "bounds.size",
+            "elevated",
+            "hung",
+            "pinned",
+            "group.name",
+            "hintLabel",
+            "ordinal",
+            "tab.title",
+            "tab.parentTitle",
+            "tab.index",
+            "tab.count",
+            "kind",
+            "lastActivatedAgo"
+          ]
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "notEmpty": {
+          "type": "boolean"
+        },
+        "all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "not": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    }
+  }
+}

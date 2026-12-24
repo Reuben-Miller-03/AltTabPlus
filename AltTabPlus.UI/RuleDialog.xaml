@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form for one per-app rule: which windows it picks and what it does to them. The title is
+    set from code (new or edit); an error from checking the rule shows in ErrorText.
+-->
+<ContentDialog
+    x:Class="AltTabPlus_UI.RuleDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AltTabPlus_UI"
+    CloseButtonText="{local:Loc Id='settings2.cancel2', Text='Cancel'}"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnSave"
+    PrimaryButtonText="{local:Loc Id='settings2.save2', Text='Save'}"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <ScrollViewer MaxHeight="520">
+        <StackPanel MinWidth="420" Spacing="8">
+            <TextBox
+                x:Name="NameBox"
+                Header="{local:Loc Id='settings2.name', Text='Name'}"
+                PlaceholderText="{local:Loc Id='settings3.eGHideTeamsNotifications', Text='e.g. Hide Teams notifications'}" />
+
+            <TextBlock Style="{StaticResource SettingsDialogSectionStyle}" Text="{local:Loc Id='settings2.whichWindowsFillInAt', Text='Which windows (fill in at least one; * and ? are wildcards)'}" />
+            <TextBox x:Name="ProcessBox" Header="{local:Loc Id='settings2.process', Text='Process'}" PlaceholderText="chrome.exe" />
+            <TextBox x:Name="PathBox" Header="{local:Loc Id='settings2.programPath', Text='Program path'}" PlaceholderText="C:\Games\*" />
+            <TextBox x:Name="AumidBox" Header="{local:Loc Id='settings2.appIdStoreApps', Text='App ID (Store apps)'}" PlaceholderText="Microsoft.WindowsTerminal_*" />
+            <TextBox x:Name="ClassBox" Header="{local:Loc Id='settings2.windowClass', Text='Window class'}" />
+            <TextBox x:Name="TitleBox" Header="{local:Loc Id='settings2.titleRegularExpression', Text='Title (regular expression)'}" PlaceholderText="^Notification" />
+
+            <TextBlock Style="{StaticResource SettingsDialogSectionStyle}" Text="{local:Loc Id='settings2.whatToDo', Text='What to do'}" />
+            <CheckBox x:Name="HideBox" Content="{local:Loc Id='settings2.hideFromTheSwitcher', Text='Hide from the switcher'}" />
+            <CheckBox x:Name="AlwaysShowBox" Content="{local:Loc Id='settings2.alwaysShowEvenToolWindows', Text='Always show (even tool windows and popups)'}" />
+            <CheckBox x:Name="PassAltTabBox" Content="{local:Loc Id='settings2.letWindowsHandleAltTab', Text=&quot;Let Windows handle Alt+Tab while it's in front (needs a plain process name)&quot;}" />
+            <CheckBox x:Name="PinBox" Content="{local:Loc Id='settings2.pinToTheFront', Text='Pin to the front'}" />
+            <TextBox
+                x:Name="GroupBox"
+                Header="{local:Loc Id='settings2.groupWithLayoutsGroupedBy', Text='Group with (layouts grouped by app)'}"
+                PlaceholderText="{local:Loc Id='settings3.eGBrowsers', Text='e.g. Browsers'}" />
+            <TextBox
+                x:Name="DisplayNameBox"
+                Header="{local:Loc Id='settings2.showAs', Text='Show as'}"
+                PlaceholderText="{local:Loc Id='settings3.aDifferentAppName', Text='a different app name'}" />
+            <TextBox x:Name="IconBox" Header="{local:Loc Id='settings2.iconFileIcoExeOr', Text='Icon file (.ico, .exe or .dll)'}" />
+            <TextBox x:Name="AccentBox" Header="{local:Loc Id='settings2.cardColour', Text='Card colour'}" PlaceholderText="#FF8800" />
+            <NumberBox
+                x:Name="PositionBox"
+                Header="{local:Loc Id='settings2.fixedPlaceInTheList', Text='Fixed place in the list (1 = first)'}"
+                Minimum="1"
+                SpinButtonPlacementMode="Compact" />
+
+            <TextBlock
+                x:Name="ErrorText"
+                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                Style="{StaticResource BodyTextBlockStyle}"
+                Visibility="Collapsed" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

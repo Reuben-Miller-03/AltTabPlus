@@ -1,0 +1,53 @@
+# Packages
+
+A package (`.alttabpack`) is a zip file holding themes, layouts, keymaps and card parts (components) together with the pictures and videos they use. Make one with **Make a pack…** (Settings > Appearance > More themes and layouts, the theme, layout and shortcut editors, or the layout designer's Export menu), and install one with Backup & sync > Packages > **Install…**.
+
+Inside:
+
+```text title="dusk.alttabpack"
+package.json                the manifest
+themes\dusk.json
+layouts\dusk-cards.json
+keymaps\…  components\…
+assets\sky.jpg              pictures and videos
+```
+
+`package.json`:
+
+```json title="package.json"
+{
+  "formatVersion": 1,
+  "id": "com.example.dusk",
+  "name": "Dusk",
+  "version": "1.2.0",
+  "author": "Example Studio",
+  "description": "Warm evening colours with big cards",
+  "minAppVersion": "0.11.0",
+  "contents": {
+    "themes": ["dusk"],
+    "layouts": ["dusk-cards"],
+    "components": ["badge"]
+  },
+  "pairs": [{ "name": "Dusk", "theme": "dusk", "layout": "dusk-cards" }]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique, reverse-domain style (lower-case letters, digits, `-`, at least one dot). Installing a package with the same id replaces it, so keep it when you publish a new version. |
+| `version` | SemVer (`1.2.0`, `2.0.0-beta.1`). An install refuses an older version than the one installed; the same version reinstalls (repairs) it. |
+| `minAppVersion` | The oldest AltTab+ that can install it; older ones say which version is needed. "Save as package" fills in the version that made it. |
+| `contents` | The names of the files to install, per folder. Files in the zip that aren't listed are reported and left out. `presets`, `profiles` and `rules` are reserved: they're reported and skipped for now. |
+| `pairs` | Looks: a theme and a layout used together. The first-run window offers them. |
+
+Files in a package refer to their pictures and videos as `"asset:sky.jpg"` (relative to `assets\`); "Save as package" copies every file a theme, layout or card part uses and rewrites the references for you. `basedOn` may name a built-in or another file in the same package (Save as package folds everything else in). Card parts a layout uses (`{"use": "badge"}`) are added automatically.
+
+Installing checks everything before writing anything, and refuses the package when something is wrong:
+
+- The zip itself: at most 1,000 files, 50 MB per file, 200 MB in all; no encryption, links, zip64, absolute paths, `..`, drive letters, reserved names (`con`, `nul`, …) or names that clash when case is ignored; compressed files that expand suspiciously far (zip bombs) or don't match their checksums.
+- `package.json` and every listed file, with the same loaders that read your own files (errors block the install; warnings are shown).
+- Assets: pictures and videos only, recognised by their content, not their extension. Fonts, programs and scripts can't be included.
+- References: only `asset:` files that are in the package; nothing outside it.
+- Names: a package can't use a built-in name. If you have your own file with the same name, yours is used and the install tells you.
+
+An installed package lives in `packages\<id>\` and is read-only: its themes and layouts appear in the lists after the built-ins and your own files, and editing one saves your own `-custom` copy (based on it). Uninstall removes the folder; anything that used it falls back to the defaults with a warning, and your `-custom` copies stay. The schema for `package.json` is [`schemas/package.schema.json`](https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/schemas/package.schema.json).

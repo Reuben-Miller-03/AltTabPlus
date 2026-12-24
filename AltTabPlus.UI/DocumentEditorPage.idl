@@ -1,0 +1,72 @@
+namespace AltTabPlus_UI
+{
+    // View models for DocumentEditorPage. Immutable: the page is built again after changes that
+    // add, remove or re-label rows; sliders and text keep their controls while you edit.
+
+    // One of a layout card's parts (icon, title, preview…) as a check box.
+    runtimeclass PartChoice
+    {
+        String Pointer{ get; };
+        String Name{ get; };  // the value in the file ("appName")
+        String Title{ get; }; // shown ("App name")
+        Boolean IsChecked{ get; };
+    }
+
+    // One field of the theme or layout being edited, at a JSON pointer ("/shape/cardRadius").
+    // Kind picks the template (EditorFieldTemplateSelector): "colour", "choice", "slider",
+    // "toggle", "file", "parts", or "text" / "size" (a number of DIPs or a percentage) /
+    // "stops" (gradient colours separated by commas), which share the text template.
+    runtimeclass EditorField
+    {
+        String Pointer{ get; };
+        String Kind{ get; };
+        String Title{ get; };
+        String Note{ get; };
+        // The document sets this field itself (not inherited), so it can be reset.
+        Boolean CanReset{ get; };
+        String ResetName{ get; };
+
+        Windows.Foundation.Collections.IVector<Object> Choices{ get; }; // shown; the values are in C++
+        Int32 SelectedIndex{ get; };
+        Double Minimum{ get; };
+        Double Maximum{ get; };
+        Double Step{ get; };
+        Double Value{ get; };
+        String Text{ get; };
+        Boolean IsOn{ get; };
+        Windows.UI.Color Color{ get; };
+        Windows.Foundation.Collections.IVector<Object> Parts{ get; };
+    }
+
+    // A heading with its fields.
+    runtimeclass EditorSection
+    {
+        String Title{ get; };
+        String Note{ get; };
+        Boolean HasNote{ get; };
+        Windows.Foundation.Collections.IVector<Object> Fields{ get; };
+    }
+
+    runtimeclass EditorFieldTemplateSelector : Microsoft.UI.Xaml.Controls.DataTemplateSelector
+    {
+        EditorFieldTemplateSelector();
+        Microsoft.UI.Xaml.DataTemplate Colour;
+        Microsoft.UI.Xaml.DataTemplate Choice;
+        Microsoft.UI.Xaml.DataTemplate Slider;
+        Microsoft.UI.Xaml.DataTemplate Toggle;
+        Microsoft.UI.Xaml.DataTemplate File;
+        Microsoft.UI.Xaml.DataTemplate Parts;
+        Microsoft.UI.Xaml.DataTemplate Text;
+    }
+
+    // The theme editor (Appearance page) or the layout editor (Layouts page), under the page's
+    // settings (DocumentEditorPage.xaml): a live preview, then every field of the current theme
+    // or layout. Every change is saved (after a short pause for sliders and text) and the
+    // switcher reloads it; a built-in becomes your own "-custom" copy on the first change. The
+    // settings window attaches its SettingsHost and the kind before showing it. UI thread only.
+    [default_interface]
+    runtimeclass DocumentEditorPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        DocumentEditorPage();
+    }
+}

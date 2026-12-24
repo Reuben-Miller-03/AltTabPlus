@@ -1,0 +1,36 @@
+# Plugins
+
+A plugin is a connection that names itself with `hello` and registers **actions**. Each action becomes a command, `plugin.run:<plugin>.<action>`, which the user can:
+
+- find in the command palette (<Keys combo="Ctrl+Alt+Space" />), with the plugin's name as its badge;
+- bind to a shortcut in a keymap, like any command (`{ "keys": "Ctrl+Alt+N", "command": "plugin.run:notes.new" }`). The binding is kept while the plugin isn't running and works again as soon as it registers the action;
+- run from [Keyboard & mouse › All shortcuts](../../documentation/settings/keyboard-mouse.mdx#all-shortcuts) or `commands.run`.
+
+Running the command sends the plugin an `action` event; the plugin does the work itself. Plugin and action names are 1–32 lower-case letters, digits and `-`; one connection is one plugin, a name can be used by one connection at a time, and a plugin can have up to 50 actions. When the plugin disconnects its actions leave the palette, and their commands do nothing until it comes back.
+
+## Example: a plugin in PowerShell
+
+```powershell title="notes-plugin.ps1"
+# Ctrl+Alt+N (once bound) opens a note named after the window you were in.
+$session = (Get-Process -Id $PID).SessionId
+$pipe = [System.IO.Pipes.NamedPipeClientStream]::new('.', "AltTabPlus.Automation.$session", 'InOut')
+$pipe.Connect(2000)
+$pipe.ReadMode = 'Message'
+function Send($object) { $bytes = [Text.Encoding]::UTF8.GetBytes(($object | ConvertTo-Json -Compress -Depth 5)); $pipe.Write($bytes, 0, $bytes.Length) }
+function Receive {
+    $buffer = New-Object byte[] 65536; $stream = [IO.MemoryStream]::new()
+    do { $n = $pipe.Read($buffer, 0, $buffer.Length); $stream.Write($buffer, 0, $n) } while (-not $pipe.IsMessageComplete)
+    [Text.Encoding]::UTF8.GetString($stream.ToArray()) | ConvertFrom-Json
+}
+Send @{ id = 1; method = 'hello'; params = @{ plugin = 'notes' } }; Receive | Out-Null
+Send @{ id = 2; method = 'actions.register'; params = @{ action = 'new'; name = 'New note for this window' } }; Receive | Out-Null
+while ($pipe.IsConnected) {
+    $message = Receive
+    if ($message.event -eq 'action' -and $message.action -eq 'new') {
+        $title = if ($message.window) { $message.window.title } else { 'Untitled' }
+        $file  = Join-Path $env:TEMP 'alttab-note.txt'
+        Set-Content $file "Notes on: $title"
+        Start-Process notepad.exe $file
+    }
+}
+```

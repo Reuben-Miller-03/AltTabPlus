@@ -1,0 +1,54 @@
+---
+title: File formats
+---
+
+# File formats
+
+Everything AltTab+ draws comes from three kinds of JSON file: a **theme** (colours, backdrop, shape, fonts, motion), a **layout** (where the cards go and what's on them) and a **keymap** (which keys do what). The built-in ones are read-only; yours live in the settings folder:
+
+```text title="The settings folder"
+%LOCALAPPDATA%\AltTabPlus\
+    settings.json
+    themes\<name>.json
+    layouts\<name>.json
+    keymaps\<name>.json
+    rules.json
+    profiles.json
+    presets.json
+    workspaces.json
+    packages\<id>\    installed packages (read-only, see Packages below)
+```
+
+(Portable copies use `data\` next to the exe; Settings > Open settings folder finds it either way.)
+
+The easiest start is the editors in Settings: they save only what you changed, as a file `basedOn` the one you started from. To write files by hand:
+
+- The file name and `name` must match (`themes/dusk.json` → `"name": "dusk"`), and can't be a built-in name.
+- Every file has `"version": 1`.
+- `basedOn` names a built-in or another of your files; yours then only needs the differences. Objects merge key by key; anything else replaces.
+- Comments (`//`, `/* */`) are allowed.
+- Files saved from Settings link their JSON Schema (`"$schema"`), so VS Code completes and checks them. [Files and folders](../files.mdx) links each file's schema.
+- Changes apply as soon as you save. A file with problems never breaks the switcher: bad values are skipped (or the default is used) and Settings lists what's wrong.
+
+Pick them in `settings.json`:
+
+```json title="settings.json"
+{
+  "appearance": { "theme": "dusk", "layout": "big-grid" },
+  "input": { "keymap": "mine" }
+}
+```
+
+## The formats
+
+<Cards>
+<Card href="/reference/file-formats/themes" title="Themes">Colour tokens, backdrops, shape, type, motion and backgrounds.</Card>
+<Card href="/reference/file-formats/layouts" title="Layouts">Arrangement, placement, cards, and version 2 card and panel templates.</Card>
+<Card href="/reference/file-formats/keymaps" title="Keymaps">Key names, commands and removing inherited shortcuts.</Card>
+<Card href="/reference/file-formats/rules-and-profiles" title="Rules and profiles">`rules.json` and `profiles.json`.</Card>
+<Card href="/reference/file-formats/switcher-presets" title="Switcher presets">`presets.json`: switchers of your own.</Card>
+<Card href="/reference/file-formats/workspaces" title="Workspaces">`workspaces.json`: windows to put back.</Card>
+<Card href="/reference/file-formats/sharing" title="Sharing">Exporting and importing single files.</Card>
+<Card href="/reference/file-formats/packages" title="Packages">`.alttabpack` files and their checks.</Card>
+<Card href="/reference/file-formats/the-gallery" title="The gallery">The gallery's `index.json`, and publishing a look.</Card>
+</Cards>

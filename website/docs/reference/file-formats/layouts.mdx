@@ -1,0 +1,121 @@
+# Layouts
+
+A layout says where the switcher appears, how the cards are arranged and what each card shows. Yours go in `layouts/<name>.json`.
+
+```json title="layouts/big-grid.json"
+{
+  "version": 1,
+  "name": "big-grid",
+  "basedOn": "grid",
+  "placement": { "maxColumns": 4, "maxWidth": "70%" },
+  "card": { "width": 300, "height": 220, "elements": ["preview", "icon", "title", "hintKey"] },
+  "groupBy": "app"
+}
+```
+
+The built-in ones are `grid`, `search-list`, `compact`, `filmstrip`, `carousel`, `cover-flow`, `stack`, `preview-wall`, `canvas`, `per-monitor`.
+
+| Key | Values |
+|---|---|
+| `arrangement` | `list` (one column), `row`, `grid`, `wrap`, `filmstrip` (one big preview plus a strip), `spread` (every window in proportion, like Task View), `canvas` (you arrange them; positions are remembered per app), `carousel` (the selection in front, the others beside or behind it) |
+| `placement` | `monitor`: `foreground`, `cursor`, `primary`, or `each` (an overlay on every monitor with windows, each showing that monitor's windows; arrows cross between them and only the switcher's own monitor has the search bar); `anchor`: `center`, `top`, `bottom`, `left`, `right`, `cursor`; `maxWidth`/`maxHeight` in DIPs or `"80%"` of the screen; `maxColumns`, `maxRows`; `margin`, `screenMargin`; `overflow`: `scroll` or `shrink` |
+| `card` | `width`, `height`, `spacing`, `padding` (DIPs); `elements`, in drawing order, any of `icon`, `title`, `appName`, `preview`, `badges`, `closeButton`, `hintKey`; `iconPosition`: `left` or `top`; `titleLines`; `previewAspect`; `iconSize` (DIPs; 0 keeps the arrangement's own, also used by template icons without a `size`) |
+| `background` | The layout's own [background](themes.mdx#backgrounds), replacing the theme's |
+| `groupBy` | `none`, `app`, `monitor`, `desktop`, with `sectionHeaderHeight` |
+| `search` | `mode`: `hidden`, `onType` (appears when you type), `always`; `position`: `top`, `bottom`; `placeholder`; `height` |
+| `behaviour` | `showDelayMs` (overrides the setting), `wrapAround`, `sticky` (stays open after Alt is released) |
+| `previews` | `quality`: `live` (live thumbnails; minimised windows show their last saved picture), `snapshot` (saved pictures only, no live thumbnails: lighter, but not moving), `icon`; `maxLive`: how many live previews at once (the rest get their saved picture or icon) |
+| `filmstrip` | `featuredFraction`: share of the panel for the big preview |
+| `canvas` | `snap`: grid size in DIPs when dragging |
+| `carousel` | `shape`: `row` (neighbours on both sides) or `stack` (the next ones behind, up and to the right); `sideCards`: how many on each side or behind (1–8); `sideScale`: each card's size compared with the one before it (0.3–1); `tilt`: degrees the other cards turn away (0–75); `overlap`: how much of a card the one in front covers (0–0.95). `card.width` and `card.height` are the selected card's, made smaller if the whole doesn't fit. Every place is filled, by showing windows more than once if need be (except in a row with `wrapAround` off). Turned or covered cards show saved pictures instead of live previews |
+
+Arrow keys and Page Up/Down follow the geometry, so they move to the card that's really to the left, below and so on.
+
+## Card templates (layout version 2)
+
+A `"version": 2` layout can replace `card.elements` with `card.template`: a tree of elements you place yourself. Everything else in the layout (arrangement, placement, search, …) stays the same, and version 1 files keep loading. A file with a newer version than the app understands is refused with a "needs a newer version" message instead of being drawn wrongly.
+
+```json title="layouts/desk-cards.json"
+{
+  "version": 2,
+  "name": "desk-cards",
+  "basedOn": "grid",
+  "card": {
+    "template": {
+      "accessibleName": "{title}, {appName}, desktop {desktop.number}",
+      "root": {
+        "type": "stack", "direction": "vertical", "padding": 8, "spacing": 6,
+        "children": [
+          { "type": "stack", "align": "stretch", "spacing": 6, "children": [
+              { "type": "icon", "size": 20 },
+              { "type": "text", "text": "{title}", "width": "fill" },
+              { "type": "button", "command": "window.close", "glyph": "E8BB", "tooltip": "Close {title}" }
+          ] },
+          { "type": "thumbnail", "height": "fill", "align": "stretch", "children": [
+              { "type": "hint", "size": 20, "margin": [6, 6, 0, 0] },
+              { "type": "badges", "anchor": "bottomLeft", "margin": 6 }
+          ] },
+          { "type": "text", "text": "{desktop.name}", "fallback": "Desktop {desktop.number}", "role": "appName",
+            "visible": { "field": "desktop.number", "notEmpty": true } },
+          { "type": "shape", "height": 3, "align": "stretch", "style": { "background": "cardBorder" },
+            "states": { "selected": { "background": "selectedOutline" } } }
+        ]
+      }
+    }
+  }
+}
+```
+
+**Elements** (`type`): `text`, `icon` (the app's icon), `thumbnail` (the live preview, with the icon while there's none), `badges` (pinned, admin, minimised, …), `hint` (the hint-key label), `shape` (a filled rectangle for backgrounds and separators), `stack` (a container), `button` (runs a command on that window, e.g. `window.close`, `window.minimize`, `window.togglePin`; `glyph` is a Segoe Fluent Icons code point), `image` (a picture file in `source`, relative to the layout file, drawn to fit its box; with `size` it's a square; also in panel templates, e.g. for a logo).
+
+| Key | Values |
+|---|---|
+| `id` | A name, unique in the template (the designer and error messages use it). |
+| `width`, `height` | `"auto"` (the content's own size), a number of DIPs, `"50%"` of the parent, or in a stack `"fill"` / `"2*"` (a share of what's left). |
+| `direction` | How the element's children are placed: `horizontal`, `vertical` (a stack's default is `horizontal`) or `layers` (on top of each other, by `anchor`; the default for other elements). |
+| `spacing` | Between a stack's children (DIPs). |
+| `align` | Across a stack's direction: `start`, `center` (default), `end`, `stretch`. |
+| `anchor` | In a `layers` parent: `topLeft` (default), `top`, `topRight`, `left`, `center`, `right`, `bottomLeft`, `bottom`, `bottomRight`. |
+| `margin`, `padding` | A number, `[horizontal, vertical]` or `[left, top, right, bottom]`. |
+| `text` | A format string with fields: `"{appName} — {desktop.name}"`. `fallback` is shown when every field in it is empty. |
+| `role` | The theme's text style: `title` (default), `appName`, `search`, `hint`. `lines` (1–5) wraps; `"trim": "middle"` puts the "…" in the middle (paths). |
+| `size` | Icon, hint and button size in DIPs. |
+| `tooltip` | A format string, shown on hover. |
+| `style` | `color` and `background` (a [colour token](themes.mdx#colours) such as `textSecondary` or `selectedOutline`, or `"#RRGGBB"`), `opacity` (0–1), `cornerRadius`. Text drawn in a typed `#RRGGBB` colour, or on a typed background, is checked against the active theme (normal and selected): below WCAG AA (4.5:1) you get a warning in Settings > Diagnostics. |
+| `states` | Style overrides for `selected`, `focused` (the selected card when the keyboard moved the selection last, like a browser's focus ring; a mouse hover or click takes it away), `hover` and `pressed`. They apply in that order, each over the last. States never move anything. |
+| `visible` | A condition: `{ "field": "state", "is": "minimized" }`; tests `is`, `isNot`, `empty`, `notEmpty`, `greater`, `less`; combine with `{ "all": [...] }`, `{ "any": [...] }`, `{ "not": {...} }`. A hidden element takes no room. |
+| `use` | The name of a component: `{ "use": "badge-row" }` is replaced by `components/badge-row.json` from your settings folder (an element as JSON). A component can't use itself, directly or through others. |
+
+**Fields:** `title`, `appName`, `processName`, `exePath`, `pid`, `className`, `state` (`normal`, `minimized`, `maximized`), `isActive`, `monitor.number`, `monitor.name` (the model name Windows reports, e.g. `DELL U2720Q`; empty for remote and virtual displays), `desktop.number`, `desktop.name`, `bounds.size`, `elevated`, `hung`, `pinned` (`true`/`false`), `group.name`, `hintLabel`, `ordinal`, `kind` (`window`, `tab`), `tab.title`, `tab.parentTitle`, `tab.index`, `tab.count`, `lastActivatedAgo` (`just now`, `7 min`, `2 h`, `3 d`; empty for windows not used since AltTab+ started). A text bound to exactly `{title}` or `{appName}` highlights search matches.
+
+**Limits:** at most 64 elements per card and 6 levels of nesting, so a layout can't slow the switcher down.
+
+To start from a built-in card, open the layout in the [card designer](../../documentation/settings/customise.mdx#card) (Settings > Appearance > Customise this look > Card) and save, or run `AltTabPlus.Tests.exe --layout-v2 grid my-grid` in a developer build, which prints the Grid layout as a version 2 file with the equivalent template.
+
+## Panel templates (layout version 2)
+
+`panel.template` places the overlay's own parts: the cards, the search box, the "This monitor only" chip and the "No windows match" message, plus text and shapes of your own. It uses the same elements, sizes, stacks and styles as card templates, with four slot types instead of the card-only ones (`icon`, `thumbnail`, `badges`, `hint`, `button`):
+
+| Type | What goes there |
+|---|---|
+| `content` | The cards. Exactly one. It's as big as the cards need; the overlay grows around the panel. |
+| `search` | The search box (`search.height` tall). Takes no room while the layout hides the search box. |
+| `status` | The "This monitor only" chip, aligned to the slot's right edge. Without one, the chip goes in the top-right corner. |
+| `noResults` | The "No windows match" message. Without one, it's centred over the cards. |
+
+Panel text can use `{count}` (windows shown), `{total}` (before searching), `{query}`, `{selection.title}`, `{selection.appName}` and `{layout.name}`. Panel elements have no `visible` conditions: the panel's size is worked out before any of these have a value.
+
+```json
+"panel": { "template": { "root": {
+  "type": "stack", "direction": "vertical", "padding": 16, "spacing": 10,
+  "children": [
+    { "type": "stack", "direction": "horizontal", "children": [
+      { "type": "text", "text": "Switch to", "width": "fill" },
+      { "type": "text", "text": "{count} of {total}", "role": "appName", "width": 120 } ] },
+    { "type": "shape", "height": 1, "style": { "background": "cardBorder" } },
+    { "type": "content", "align": "stretch" },
+    { "type": "search" }
+  ] } } }
+```
+
+Without `panel`, a layout keeps the version 1 arrangement: `placement.margin` around everything and the search box above or below the cards (`search.position`). A panel with errors (no `content`, a card-only element) is ignored in favour of that arrangement, with the problem reported.

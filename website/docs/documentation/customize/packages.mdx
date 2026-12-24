@@ -1,0 +1,31 @@
+# Packages and sharing
+
+## Sharing one file
+
+**Export** on [More themes and layouts](../settings/more-looks.mdx) saves a single theme, layout or keymap as a self-contained file (whatever it's `basedOn` is folded in, except the built-ins). **Import** adds one someone gave you: it's checked first and never replaces one you have.
+
+A single file doesn't carry the pictures or videos a theme uses. For that, make a package.
+
+## Packages
+
+A package (`.alttabpack`) holds themes, layouts, keymaps and card parts (components) together with their pictures and videos, in one file.
+
+### Installing
+
+- **Install…**, or **Install** in the gallery, both on [More themes and layouts](../settings/more-looks.mdx).
+- Before anything is installed you see what the package adds and anything wrong with it.
+- A newer version of the same package replaces the old one.
+- Its themes and layouts appear on the Appearance page. They're read-only: editing one saves your own copy.
+- **Uninstall** is next to each installed package on **More themes and layouts**.
+
+Packages are only data: they can't run anything. Every file in one is checked (names, sizes, contents) before it's installed under `packages\<id>\` in the settings folder.
+
+### Making one
+
+**Make a pack…** is on **More themes and layouts**; **Share this look…** on **Customise this look**, **Share these shortcuts…** on **All shortcuts** and the card designer's **Export** menu do the same. It asks for:
+
+- a **name** and **version** (such as `1.0.0`);
+- an **id**, which identifies the package across versions (such as `com.example.ember`);
+- which of your themes, layouts, keymaps and components to include; the pictures and videos they use come along.
+
+[The package format](../../reference/file-formats/packages.mdx) describes the manifest, for building packages by hand.

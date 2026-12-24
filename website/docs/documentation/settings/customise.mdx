@@ -1,0 +1,80 @@
+# Customise this look
+
+Everything about how the switcher looks, on one page with three tabs: **Colours**, **Layout** and **Card**. Open it from [Appearance](appearance.mdx). The preview stays in view while you change things, and changing a built-in look makes your own copy, so the built-ins never change. **Share this look…** puts it in a [pack](../customize/packages.mdx).
+
+## Colours
+
+The theme: its colours, background, shape, text and motion.
+
+- **Colours**: every colour token (background, cards, selection, text, badges, search highlight, scrollbar and more), each with an **eyedropper** to pick a colour from the screen. Colours can follow the Windows accent colour. Contrast problems are pointed out for light and dark.
+- **Backdrop**: Mica, Acrylic, solid, transparent, none or an image, and how strong the tint is. **None** shows only the window cards, with the desktop behind them; **Transparent** shows the desktop through the tint.
+- **Background**: a picture, animated picture, video or gradient behind the cards, with fit, opacity, blur, tint and **Keep text readable** (a scrim that keeps text at a readable contrast).
+- **Shape**: corner radius, borders, shadows and the focus ring.
+- **Spacing and type**: spacing scale, fonts, title and app name sizes, monochrome or app icons.
+- **Motion**: opening and closing animations, their length, the selection effect (slide, grow, glow), the hover effect (tint, lift), animating the selection and its springiness.
+
+<Screenshot src="settings/light/02-Appearance--Customise-this-look-Colours.png" dark="settings/dark/02-Appearance--Customise-this-look-Colours.png" alt="Customise this look › Colours" />
+
+Themes are JSON files; [the theme format](../../reference/file-formats/themes.mdx) describes every token if you'd rather edit them by hand.
+
+## Layout
+
+How the cards are arranged and where the switcher appears.
+
+- **Arrangement**: `list`, `row`, `grid`, `wrap`, `filmstrip`, `spread`, `canvas` or `carousel`; **Group by** none, app, monitor or desktop, with the height of the section headings.
+- **Placement**: which monitor the switcher opens on (the one in front, the pointer's, the main one, or **each** monitor), where on it (centre, an edge, or at the pointer), its largest size in pixels or percent of the screen, most columns and rows, margins, and whether too many windows scroll or shrink.
+- **Card**: width, height, spacing and padding, which parts it shows, where the icon goes, how many lines of title, the preview's shape and the icon size. The **Card** tab goes further.
+- **Search**: hidden, shown once you type, or always; at the top or bottom; its placeholder text and height.
+- **Behaviour**: this layout's own show delay, wrapping around at the ends, and opening sticky.
+- **Previews**: live previews, pictures only (`snapshot`) or icons; how many live previews at most.
+- **Filmstrip**, **Canvas** and **Carousel**: the featured preview's share of a filmstrip, snapping on a canvas, and a carousel's shape, side cards, tilt and overlap.
+- **Background**: a background for this layout that replaces the theme's (kind, fit, opacity, blur, tint, scrim, gradient and angle, picture or video).
+
+<Screenshot src="settings/light/02-Appearance--Customise-this-look.png" dark="settings/dark/02-Appearance--Customise-this-look.png" alt="Customise this look › Layout" />
+
+**Canvas** layouts can be arranged by dragging the cards in the switcher (**Arrange the canvas…**); **Auto-arrange canvas** in a card's right-click menu tidies them.
+
+Layouts are JSON files; [the layout format](../../reference/file-formats/layouts.mdx) describes every field.
+
+## Card
+
+Build a card, and the switcher around it, from elements you place yourself. You can look at other pages and come back to unsaved work, and closing the window asks to save it.
+
+<Screenshot src="designer/card.png" alt="The layout designer on the Grid layout's card: Quick parts on the left, the canvas in the middle, Properties on the right" />
+
+### The parts of the page
+
+| Where | What's there |
+|---|---|
+| **Along the top** | **Undo** and **Redo** (<Keys combo="Ctrl+Z" />, <Keys combo="Ctrl+Y" />), **Duplicate** (<Keys combo="Ctrl+D" />), **Delete**, **Arrange**, **Import**, **Export**; the **…** menu has **Reset** (the selected element back as the built-in has it) and **Start again**. **Try it** and **Save** (<Keys combo="Ctrl+S" />) are on the right. |
+| **Card / Panel** | The card is one window's card; the panel is the switcher around the cards (search box, headings, separators, the "This monitor only" chip). Next to it, the selected element and its parents: click one to select it. |
+| **Preview button** | The sample windows (one, six, sixty, long titles, minimised/hung/admin, other monitors and desktops, tabs, or **your windows**), the card state (normal, selected, pointer over it, pressed, search with highlighted letters, selected with the mouse), light, dark or high contrast, 100, 150 or 200 %, and outlining every element. |
+| **Left: Quick** | The parts of each card (icon, window title, close button, preview, badges…) with a switch each. Turn one off and it disappears from every card; turn it on and it's back where it was. |
+| **Left: Layers** | The element tree: select, move up or down, out of its container or into the one above, or drag a row onto another (the top of a row puts it before, the bottom after, the middle of a stack, shape or preview puts it inside). A mark means the element shows only when a condition holds. |
+| **Left: Add** | Element types: click to add to the selected container (or after the selected element), or drag onto the canvas or a layer. **Text showing a field** adds text with a window's title, app, desktop, monitor, how long ago you used it, and so on. **Your components** lists parts you saved. |
+| **Middle: the canvas** | The card, zoomed to fit (**−**, **+** and **Fit** below it). **The whole switcher** below shows every card. |
+| **Right: Properties** | What the selected element is for, and only what applies to it: **Content** (its text, with a button to insert a field; a button's command and icon; the picture), **Size and position** (automatic, fixed, percent of the parent or a share of the space left; alignment; the space around and inside it), **Look** (colours from the theme or `#RRGGBB`, opacity, corner radius), **Hover, selected and pressed**, **When it shows** (always, or when a field passes a test), and **Name and tooltip**. **Default** puts a property back. **Edit as JSON** shows the element as the file has it and applies anything typed there, so every option of the file format is in reach. |
+| **Bottom line** | The cost: elements per card and the estimated time to the first frame with 32 windows, against the budget. |
+
+### Working on the canvas
+
+- Point at an element to outline it and see its name; click to select the innermost one; **click again** to reach the one underneath (its container, and so on out to the card).
+- Drag to move: it snaps to the edges and centres of its container and neighbours, with guide lines. Drag the handles on the right edge, bottom edge or corner to resize.
+- <Keys combo="Esc" /> selects the parent, the arrow keys nudge by 1 (with <Keys combo="Shift" />, 10), <Keys combo="Delete" /> removes.
+- Right-click lists every element under the pointer, plus **Duplicate**, **Delete** and **Save as a component**.
+- **Arrange** lines the selection up with its container (left, centre, right, top, middle, bottom) and spreads elements out evenly. In a row or column the order places elements along it, so only the other direction can be aligned; spreading out a row or column clears the gaps you added.
+
+### The panel
+
+**Panel** designs the switcher around the cards: where the search box goes, a heading, separators and status text.
+
+<Screenshot src="designer/panel.png" alt="The designer with the panel open" />
+
+### Saving, trying and sharing
+
+- **Save** writes the layout; a built-in layout is saved as your own copy ("grid-custom") and switched to.
+- **Try it** saves and opens the switcher with your windows.
+- **Import** takes the card (or panel) from another layout file, version 1 or 2, as one step you can undo, or adds a component.
+- **Export** saves a self-contained copy of the layout, saves the selected element as a component (`components/<name>.json`, then usable from any layout with `{ "use": "<name>" }`), or saves a [package](../customize/packages.mdx).
+
+A card can have at most 64 elements, 6 levels deep; the cost line warns before a design gets too heavy to open quickly. The designer writes the same version 2 layout files described in [the layout format](../../reference/file-formats/layouts.mdx), so you can switch between it and a text editor.

@@ -1,0 +1,27 @@
+# Command-line switches
+
+Switches for `AltTabPlus_UI.exe`. Only one copy of AltTab+ runs at a time: starting it again while it's running just says it's already running (look for its tray icon).
+
+| Switch | What it does |
+|---|---|
+| *(none)* | Starts AltTab+ in the notification area. |
+| `--settings` | Starts AltTab+ and opens the settings window. |
+| `--safe-mode` | Starts in [safe mode](../help/index.mdx#safe-mode): the built-in look and no extras. |
+| `--normal-mode` | Starts normally, leaving safe mode. |
+| `--uninstall` | Removes Start with Windows, the browser extension's registration, logs, crash dumps, search memory and closed windows; asks about your settings. See [Uninstall](../documentation/get-started/uninstall.mdx). |
+| `--uninstall --remove-settings` | The same, removing your settings without asking. |
+| `--uninstall --keep-settings` | The same, keeping your settings without asking. |
+
+## For developers
+
+These are for testing and building the documentation; you won't need them day to day.
+
+| Switch | What it does |
+|---|---|
+| `--snapshot <file.png> [--search <text>]` | Opens the switcher, saves it as a picture, quits. |
+| `--settings-snapshot <folder> [--width N] [--theme light\|dark]` | Saves every settings page as a picture, and lists controls without an accessible name. |
+| `--designer-snapshot <file.png> [--designer-panel]` | Saves the layout designer as a picture. |
+| `--preview-snapshot <file.png> [--width N]` | Saves the current theme and layout over made-up sample windows. |
+| `--benchmark <report.md> [--benchmark-layouts a,b]` | Measures how fast the switcher appears with every built-in layout and theme. |
+| `--accept-injected-input` | Lets simulated key presses (`SendInput`) drive the switcher, for scripted tests. |
+| `--soak <minutes> <report.csv>` | Records memory and handle use over time. |

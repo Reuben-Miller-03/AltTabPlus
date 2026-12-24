@@ -1,0 +1,47 @@
+import Settings from '../../_partials/settings/system.mdx';
+
+# System
+
+Starting with Windows, administrator rights, the language, updates, backups and help.
+
+<Screenshot src="settings/light/07-System.png" dark="settings/dark/07-System.png" alt="The System page" />
+
+## Startup and permissions
+
+- **Start with Windows** starts AltTab+ when you sign in. (It isn't kept in `settings.json`: it's an entry Windows keeps for your account, removed again by `--uninstall`.)
+- **Administrator rights** is there when AltTab+ runs without them: **Restart as administrator** gives them to it until you close it. The installed version always has them.
+
+## Language and updates
+
+AltTab+'s own windows are in English, German, French, Spanish or Simplified Chinese; **Use Windows setting** picks the one Windows uses. Open **Check for updates** for **Install updates automatically** and **Check now**.
+
+## Backup and restore
+
+**Settings folder** shows where your settings are kept. **Change…** moves them, for example into OneDrive, to use the same settings on several PCs. Logs and crash dumps stay on each PC.
+
+- **Back up…** saves your settings, rules, profiles, presets, workspaces, the canvas arrangement and all your themes, layouts, keymaps and card parts in one `.alttabplus` file.
+- **Restore…** replaces your settings, rules, profiles, presets and workspaces with the backup's, and adds its themes, layouts, keymaps and card parts. What you have now is backed up first. Backups from older versions still restore; what they don't contain is left as it is.
+
+Backups don't include installed packages or the pictures and videos your themes use: keep the `.alttabpack` files, or move the settings folder to a synced folder, which takes them along. What search has learned and your recently closed windows are never in a backup or a synced folder.
+
+## Help and more
+
+- **Diagnostics** says whether everything is working and why a window isn't listed. See [Diagnostics](diagnostics.mdx).
+- **Advanced** is described below.
+- **About AltTab+** has the version, how this copy was installed, and links to the release notes, problems and ideas, and privacy.
+
+## Advanced
+
+- **Scripts and plugins** lets your own programs drive AltTab+ over a local pipe that only programs running as you can open. Off by default, and always off in safe mode. See [Scripts and plugins](../../reference/scripting/index.mdx) and the [command-line tool](../../reference/cli.mdx).
+- **Show performance numbers** draws how long the switcher took to appear.
+- **Log detail** sets how much goes into the log (`%LOCALAPPDATA%\AltTabPlus\logs`). Raise it when reporting a problem.
+- **Gallery address** is where [the gallery](more-looks.mdx#the-gallery) reads its list.
+- **Skip the welcome steps**: turn it off to see the [welcome steps](../get-started/first-run.mdx) again.
+- **Edit as JSON** opens `settings.json` in your editor. It links its JSON Schema, so VS Code completes and checks it. Changes made there show up in the window straight away. The [settings reference](../../reference/settings/index.mdx) lists every key.
+- **Open settings folder** opens the folder with all your files in File Explorer.
+
+<Screenshot src="settings/light/07-System--Advanced.png" dark="settings/dark/07-System--Advanced.png" alt="System › Advanced" />
+
+## Every setting on this page
+
+<Settings />

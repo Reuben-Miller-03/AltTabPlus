@@ -1,0 +1,742 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AltTabPlus theme",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "description": "File format version"
+    },
+    "name": {
+      "type": "string",
+      "description": "Unique name (the file name)"
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Name shown in the app"
+    },
+    "basedOn": {
+      "type": "string",
+      "description": "Name of the built-in or user file this one changes"
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "overlayBackground": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "overlayBorder": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "cardBackground": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "cardHover": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "cardSelected": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "cardPressed": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "cardBorder": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "selectedOutline": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "textPrimary": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "textSecondary": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "searchBackground": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "searchText": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "searchPlaceholder": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "matchHighlight": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "badgeBackground": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "badgeText": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "hintBackground": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "hintText": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "closeButton": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "scrollbar": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "shadow": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        },
+        "focusOutline": {
+          "type": "string",
+          "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overlayBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "overlayBorder": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardHover": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardSelected": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardPressed": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardBorder": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "selectedOutline": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "textPrimary": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "textSecondary": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "searchBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "searchText": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "searchPlaceholder": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "matchHighlight": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "badgeBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "badgeText": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "hintBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "hintText": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "closeButton": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "scrollbar": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "shadow": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "focusOutline": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            }
+          }
+        }
+      }
+    },
+    "dark": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "overlayBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "overlayBorder": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardHover": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardSelected": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardPressed": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "cardBorder": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "selectedOutline": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "textPrimary": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "textSecondary": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "searchBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "searchText": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "searchPlaceholder": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "matchHighlight": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "badgeBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "badgeText": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "hintBackground": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "hintText": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "closeButton": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "scrollbar": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "shadow": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            },
+            "focusOutline": {
+              "type": "string",
+              "description": "#RRGGBB, #RRGGBBAA, a system colour like \"accent\", or another token"
+            }
+          }
+        }
+      }
+    },
+    "backdrop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "mica",
+            "micaAlt",
+            "acrylic",
+            "solid",
+            "transparent",
+            "image",
+            "none"
+          ],
+          "description": "\"transparent\" shows what's behind the switcher through the tint; \"image\" is a solid tint with backdrop.image over it (newer files use \"background\"); \"none\" shows only the cards, with the desktop behind them."
+        },
+        "tint": {
+          "type": "string"
+        },
+        "tintOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "luminosity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "blur": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 200.0,
+          "description": "Blur of the \"image\" backdrop's picture. Mica and Acrylic use Windows' own blur."
+        },
+        "image": {
+          "type": "string"
+        },
+        "imageFit": {
+          "enum": [
+            "fill",
+            "fit",
+            "tile",
+            "center"
+          ],
+          "type": "string"
+        },
+        "imageOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "none",
+            "image",
+            "animatedImage",
+            "video",
+            "gradient"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "description": "The image or video: a path relative to this file, or \"asset:<path>\" inside a package. Never a URL."
+        },
+        "poster": {
+          "type": "string",
+          "description": "Video only: the still shown when the video can't play."
+        },
+        "gradient": {
+          "enum": [
+            "linear",
+            "radial"
+          ],
+          "type": "string"
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "description": "2-8 colours, each a colour spec or {\"color\": spec, \"offset\": 0-1}",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "color"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "type": "string"
+                  },
+                  "offset": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -360.0,
+          "maximum": 360.0
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "fill",
+            "fit",
+            "tile",
+            "center",
+            "stretch"
+          ]
+        },
+        "alignment": {
+          "enum": [
+            "center",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "topLeft",
+            "topRight",
+            "bottomLeft",
+            "bottomRight"
+          ],
+          "type": "string"
+        },
+        "crop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 1.0
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 1.0
+            }
+          }
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20.0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "blur": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "description": "Blur radius in pixels, for still pictures (applied once when the theme loads; not to videos or animations)."
+        },
+        "tint": {
+          "type": "string"
+        },
+        "tintOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "scrim": {
+          "type": "string",
+          "description": "\"none\", \"auto\" (keeps textPrimary readable, WCAG AA) or a colour drawn over the background at scrimOpacity"
+        },
+        "scrimOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "playbackRate": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4.0
+        },
+        "muted": {
+          "type": "boolean",
+          "const": true,
+          "description": "Always true: backgrounds have no sound."
+        }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "overlayRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 64.0
+        },
+        "cardRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 64.0
+        },
+        "thumbnailRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 64.0
+        },
+        "searchRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 64.0
+        },
+        "borderThickness": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 8.0
+        },
+        "shadowDepth": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 64.0,
+          "description": "Card shadows in the shadow colour: blur shadowDepth/2, dropped shadowDepth/8 (0 = none). Drawn when 60 cards or fewer show."
+        },
+        "spacingScale": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2.0
+        },
+        "focusThickness": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 8.0
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontFamily": {
+          "type": "string"
+        },
+        "title": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 6.0,
+              "maximum": 72.0
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            }
+          }
+        },
+        "appName": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 6.0,
+              "maximum": 72.0
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            }
+          }
+        },
+        "search": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 6.0,
+              "maximum": 72.0
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            }
+          }
+        },
+        "hint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 6.0,
+              "maximum": 72.0
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            }
+          }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "type": "string",
+          "enum": [
+            "none",
+            "fade",
+            "scale",
+            "slide"
+          ]
+        },
+        "close": {
+          "type": "string",
+          "enum": [
+            "none",
+            "fade",
+            "scale",
+            "slide"
+          ]
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "accelerate",
+            "decelerate",
+            "standard",
+            "spring"
+          ],
+          "type": "string"
+        },
+        "animateSelection": {
+          "type": "boolean",
+          "description": "Whether the selection and hover effects move (false: they jump). Off under reduced motion."
+        },
+        "springStiffness": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5000.0,
+          "description": "The spring of the \"slide\" selection: higher is snappier."
+        },
+        "selection": {
+          "type": "string",
+          "enum": [
+            "none",
+            "slide",
+            "grow",
+            "glow"
+          ]
+        },
+        "hover": {
+          "type": "string",
+          "enum": [
+            "none",
+            "lift",
+            "tint"
+          ]
+        }
+      }
+    },
+    "perAppAccent": {
+      "type": "boolean"
+    },
+    "mode": {
+      "enum": [
+        "auto",
+        "light",
+        "dark"
+      ],
+      "type": "string"
+    },
+    "iconStyle": {
+      "type": "string",
+      "enum": [
+        "app",
+        "monochrome"
+      ]
+    }
+  }
+}

@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Styles for the settings window, its editors and dialogs. They follow the Windows 11 Settings
+    look (Fluent type ramp, card fill and stroke brushes) and use only theme resources, so light,
+    dark and high contrast all work. The switcher overlay doesn't use these: its look comes from
+    the active theme file.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+    <!-- The page column: 32 either side of the content, inside SettingsColumnMaxWidth. -->
+    <Thickness x:Key="SettingsTitleMargin">32,16,32,12</Thickness>
+    <Thickness x:Key="SettingsBarMargin">32,0,32,4</Thickness>
+    <Thickness x:Key="SettingsRowsPadding">32,8,32,40</Thickness>
+
+    <!-- A Windows Settings card: filled, outlined, rounded. -->
+    <Style x:Key="SettingsCardStyle" TargetType="Grid">
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="MinHeight" Value="68" />
+    </Style>
+
+    <!-- The page's content stops growing here, so cards stay readable on a wide window
+         (Microsoft's app settings guidance: about 1000 px): 1000 and the 32 on each side. -->
+    <x:Double x:Key="SettingsColumnMaxWidth">1064</x:Double>
+
+    <!-- A card's icon (Segoe Fluent Icons, 20 px), as in Windows Settings. -->
+    <Style x:Key="SettingsCardIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Margin" Value="2,0,20,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+    </Style>
+
+    <!-- A card that is an expander's header row: the expander draws the fill and outline. -->
+    <Style x:Key="SettingsExpanderHeaderCardStyle" TargetType="Grid">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0,16,0,16" />
+        <Setter Property="MinHeight" Value="68" />
+    </Style>
+
+    <!-- A setting inside an open expander card: a divider above, the text lined up with the
+         header's text (past its icon), the control lined up with the header's control. -->
+    <Style x:Key="SettingsNestedCardStyle" TargetType="Grid">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="58,8,60,8" />
+        <Setter Property="MinHeight" Value="52" />
+    </Style>
+
+    <!-- A card that opens a page inside this one: the whole card is the button. -->
+    <Style x:Key="SettingsLinkCardStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="MinHeight" Value="68" />
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+    </Style>
+    <!-- The › at the end of such a card. -->
+    <Style x:Key="SettingsChevronStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="16,0,4,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+    </Style>
+
+    <!-- The page header's breadcrumb ("Appearance > Customise this look"): Title size, like Windows Settings. -->
+    <FontWeight x:Key="SettingsBreadcrumbFontWeight">SemiBold</FontWeight>
+    <x:Double x:Key="SettingsBreadcrumbChevronSize">16</x:Double>
+    <Thickness x:Key="SettingsBreadcrumbChevronPadding">12,6,12,0</Thickness>
+
+    <!-- A tile on the Home page: icon, page name and what's on it; the whole tile is the button. -->
+    <Style x:Key="SettingsHomeTileStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+    </Style>
+    <Style x:Key="SettingsHomeTileIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+    </Style>
+    <Style x:Key="SettingsHomeHeroIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+    </Style>
+
+    <!-- A package in the gallery: preview, name, byline, description, status and button. -->
+    <Style x:Key="GalleryCardStyle" TargetType="Grid">
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="RowSpacing" Value="6" />
+    </Style>
+    <Style x:Key="GalleryPreviewStyle" TargetType="Grid">
+        <Setter Property="Height" Value="150" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+    </Style>
+    <Style x:Key="GalleryPlaceholderIconStyle" TargetType="FontIcon">
+        <Setter Property="Glyph" Value="&#xE790;" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+    </Style>
+
+    <!-- The same card for a stack of controls (a preset, a workspace). -->
+    <Style x:Key="SettingsCardPanelStyle" TargetType="StackPanel">
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Spacing" Value="8" />
+    </Style>
+
+    <!-- A group of cards ("Backups", "Your profiles"): BodyStrong, like Windows Settings. -->
+    <Style x:Key="SettingsSectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+        <!-- 32 above and 8 below, with the 4 between cards on each side. -->
+        <Setter Property="Margin" Value="1,28,0,4" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+    </Style>
+
+    <!-- A small glyph beside text in a button, e.g. the × on a shortcut chip. -->
+    <Style x:Key="SettingsSmallIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <!-- A group heading inside a form dialog (RuleDialog, ProfileDialog). -->
+    <Style x:Key="SettingsDialogSectionStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+        <Setter Property="Margin" Value="0,8,0,0" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level3" />
+    </Style>
+
+    <Style x:Key="SettingsPageTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+    </Style>
+
+    <!-- A card's title and its explanation. -->
+    <Style x:Key="SettingsCardHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="SettingsCardDescriptionStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- Text that explains a section, under its header. -->
+    <Style x:Key="SettingsSecondaryTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- The small "Saved, Undo" message at the bottom of the page. -->
+    <Style x:Key="SettingsToastStyle" TargetType="StackPanel">
+        <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SurfaceStrokeColorFlyoutBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Padding" Value="16,8,8,8" />
+        <Setter Property="Spacing" Value="12" />
+        <Setter Property="Margin" Value="0,0,0,24" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+
+    <!-- "On" or "Off" beside a switch. -->
+    <Style x:Key="SettingsStateTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,12,0" />
+        <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+    </Style>
+
+    <!-- "Preview" after a card's title. -->
+    <Style x:Key="SettingsBadgeStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="6,0,6,1" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- A tick box row inside an open card, lined up like the settings inside one. -->
+    <Style x:Key="SettingsTickRowStyle" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="56,6,16,6" />
+        <Setter Property="MinHeight" Value="48" />
+    </Style>
+
+    <!-- An app or a window position in a list. -->
+    <Style x:Key="SettingsAppRowStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="MinHeight" Value="56" />
+    </Style>
+
+    <!-- A small monitor, and a window on it (window positions). -->
+    <Style x:Key="SettingsMonitorStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorTertiaryBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource ControlStrongStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="SettingsMonitorWindowStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
+    <!-- A key drawn as on the keyboard. -->
+    <Style x:Key="SettingsKeyStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource ControlFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource ControlStrongStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1,1,1,2" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="8,2,8,3" />
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- The button around a shortcut's keys: nothing but the keys until you point at it. -->
+    <Style x:Key="SettingsKeysButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="{ThemeResource SubtleFillColorTransparentBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SubtleFillColorTransparentBrush}" />
+    </Style>
+
+    <!-- Picture tiles (themes, layouts): the picture, then the name. -->
+    <Style x:Key="SettingsLookTileStyle" TargetType="GridViewItem" BasedOn="{StaticResource DefaultGridViewItemStyle}">
+        <Setter Property="Width" Value="196" />
+        <Setter Property="Height" Value="152" />
+        <Setter Property="Margin" Value="0,0,8,8" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="SettingsTileNameStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="Margin" Value="2,8,2,0" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="MaxLines" Value="1" />
+    </Style>
+    <!-- Behind a preview of the switcher: a quiet piece of desktop. -->
+    <Style x:Key="SettingsPreviewStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorTertiaryBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
+        <Setter Property="Padding" Value="24" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="SettingsTilePictureStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorTertiaryBrush}" />
+        <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="8" />
+    </Style>
+
+    <!-- Buttons side by side inside a card. -->
+    <Style x:Key="SettingsActionPanelStyle" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Spacing" Value="8" />
+    </Style>
+</ResourceDictionary>

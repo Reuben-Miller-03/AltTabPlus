@@ -1,0 +1,83 @@
+{/* The settings of this settings page, shown by its guide page and its reference page. Every <Setting> is checked against the settings registry by the DocsReference tests. */}
+
+### Keyboard
+
+<Setting id="input.keymap" name="Shortcut set" type="Text" default='"windows"'>
+The set of shortcuts to start from. Changing a single shortcut makes your own copy of the set.
+</Setting>
+
+<Setting id="input.winTab" name="Win+Tab opens the switcher too" type="On/off" default="false">
+Instead of Windows' Task View (its taskbar button still works). Add Shift to go backwards.
+</Setting>
+
+<Setting id="hints.mode" name="Hint keys" type="Choice" default="onKey">
+Letters on each window: type one to switch to it.
+
+<Choice value="off">Off</Choice>
+<Choice value="onKey">After pressing ;</Choice>
+<Choice value="always">Always</Choice>
+</Setting>
+
+<Setting id="hints.alphabet" name="Letters to use" type="Text" default='"asdfghjkl"' inside="Hint keys">
+The letters the labels are made from, easiest to reach first.
+</Setting>
+
+### Mouse
+
+<Setting id="mouse.hotCorner" name="Hot corner" type="Choice" default="none">
+Push the pointer into this corner to open the switcher.
+
+<Choice value="none">Off</Choice>
+<Choice value="topLeft">Top left</Choice>
+<Choice value="topRight">Top right</Choice>
+<Choice value="bottomLeft">Bottom left</Choice>
+<Choice value="bottomRight">Bottom right</Choice>
+</Setting>
+
+<Setting id="mouse.screenEdge" name="Screen edge" type="Choice" default="none">
+Push the pointer against this edge to open the switcher.
+
+<Choice value="none">Off</Choice>
+<Choice value="top">Top</Choice>
+<Choice value="bottom">Bottom</Choice>
+<Choice value="left">Left</Choice>
+<Choice value="right">Right</Choice>
+</Setting>
+
+<Setting id="mouse.triggerButton" name="Side button" type="Choice" default="none">
+Opens the switcher; the button then no longer goes back or forward in apps.
+
+<Choice value="none">Off</Choice>
+<Choice value="back">Back button</Choice>
+<Choice value="forward">Forward button</Choice>
+</Setting>
+
+<Setting id="mouse.hoverSelect" name="Select by hovering" type="On/off" default="false">
+Rest the pointer on a window to select it.
+</Setting>
+
+<Setting id="mouse.hoverDelayMs" name="Wait before selecting" type="Whole number" default="250" range="0 to 2000" inside="Select by hovering">
+How long the pointer rests on a window before it's selected. In the file, in milliseconds: None is `0`, Short is `100`, Normal is `250`, Long is `500`. **Custom** takes any number in the range.
+</Setting>
+
+### Touch and controller
+
+<Setting id="gestures.touchpad" name="Touchpad swipe" type="Choice" default="off">
+Swipe sideways to open the switcher, keep going to choose, let go to switch. Swipe up to leave it open. Windows uses these swipes too: set the same number of fingers to **Nothing** in Windows Settings > Bluetooth & devices > Touchpad. Greyed out on a PC without a precision touchpad.
+
+<Choice value="off">Off</Choice>
+<Choice value="threeFingers">Three fingers</Choice>
+<Choice value="fourFingers">Four fingers</Choice>
+</Setting>
+
+<Setting id="gestures.touchScreen" name="Touch screen swipe" type="Choice" default="off">
+The same swipes on a touch screen. Turn off **Three- and four-finger touch gestures** in Windows Settings > Bluetooth & devices > Touch. Greyed out on a PC without a touch screen.
+
+<Choice value="off">Off</Choice>
+<Choice value="threeFingers">Three fingers</Choice>
+<Choice value="fourFingers">Four fingers</Choice>
+</Setting>
+
+<Setting id="gestures.controller" name="Game controller" type="On/off" default="false">
+Press View and Menu together (Create and Options on PlayStation controllers) to open or close the switcher; the stick or D-pad chooses, A switches. A game in front sees the buttons too. Greyed out until a controller is connected.
+</Setting>

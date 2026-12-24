@@ -1,0 +1,15 @@
+---
+title: '0.11.0'
+sidebar_label: '0.11.0'
+---
+
+# 0.11.0 — hardening
+
+- Every built-in layout and theme measured against its first-frame budget; cards are reused between openings (Canvas went from 60 ms to about 22 ms, Search List from 19 to about 14).
+- Idle CPU and memory cut: the backdrop is detached while hidden, constant window-change events are no longer watched, and memory is given back after 5 minutes unused.
+- Recovers from lock/unlock, sleep/resume, Remote Desktop connect/disconnect, user switching and DWM restarts.
+- Safe mode after three crashes in ten minutes (or `--safe-mode`), with "Restart normally" in the tray.
+- The settings, theme, layout and keymap loaders are fuzzed; a huge number in a file no longer throws.
+- Narrator announces the selection; Windows' text size scales the switcher.
+- Every string is translatable (`strings/<language>.json`), with a pseudo-locale for testing.
+- Optional on-overlay performance readout (advanced setting).

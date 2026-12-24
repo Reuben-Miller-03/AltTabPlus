@@ -1,0 +1,252 @@
+/* The site's theme: the app's Windows 11 look.
+   Colours follow the app's windows-default theme (Customization/Theme.cpp): the Mica page
+   colour, translucent cards with hairline borders, the accent as Windows uses it in each mode
+   (accentDark1 on light, accentLight2 on dark, here for Windows' default blue). Everything is
+   CSS variables: Infima's, plus --atp-* for the Fluent surfaces the components and home page
+   share. No component is swizzled for looks. */
+
+:root {
+  /* Accent: Windows' default blue, accentDark1 for text and fills on light. */
+  --ifm-color-primary: #005fb8;
+  --ifm-color-primary-dark: #0056a6;
+  --ifm-color-primary-darker: #00519c;
+  --ifm-color-primary-darkest: #004381;
+  --ifm-color-primary-light: #0068ca;
+  --ifm-color-primary-lighter: #006dd4;
+  --ifm-color-primary-lightest: #007bef;
+  --atp-on-accent: #ffffff;
+
+  /* Surfaces: Mica's base, cards on it, the hairline between them. */
+  --ifm-background-color: #f3f3f3;
+  --ifm-background-surface-color: #f9f9f9;
+  --atp-card: rgba(255, 255, 255, 0.7);
+  --atp-card-hover: rgba(249, 249, 249, 0.5);
+  --atp-card-solid: #fbfbfb;
+  --atp-stroke: rgba(0, 0, 0, 0.0578);
+  --atp-stroke-strong: rgba(0, 0, 0, 0.1);
+  --atp-subtle-fill: rgba(0, 0, 0, 0.0373);
+  --atp-text-secondary: rgba(0, 0, 0, 0.62);
+  --atp-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --atp-shadow-raised: 0 8px 16px rgba(0, 0, 0, 0.1), 0 32px 64px rgba(0, 0, 0, 0.12);
+  --atp-hero-glow: radial-gradient(60% 80% at 50% 0%, rgba(0, 95, 184, 0.12), transparent 70%);
+
+  --ifm-font-color-base: #1a1a1a;
+  --ifm-heading-color: #1a1a1a;
+
+  /* Type: Windows 11's Segoe UI Variable, Cascadia for code; system fonts elsewhere. */
+  --ifm-font-family-base: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --atp-font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-heading-font-family: var(--atp-font-display);
+  --ifm-font-family-monospace: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+  --ifm-heading-font-weight: 600;
+  --ifm-line-height-base: 1.6;
+  --ifm-code-font-size: 90%;
+
+  /* Shape: 4 px controls, 8 px cards and overlays, as in Windows. */
+  --ifm-global-radius: 4px;
+  --atp-radius-card: 8px;
+  --ifm-code-border-radius: 4px;
+  --ifm-button-border-radius: 4px;
+  --ifm-pagination-nav-border-radius: 8px;
+  --ifm-alert-border-radius: 8px;
+  --ifm-card-border-radius: 8px;
+
+  --ifm-navbar-background-color: rgba(243, 243, 243, 0.85);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-height: 3.5rem;
+  --ifm-footer-background-color: #ebebeb;
+  --ifm-footer-link-color: var(--ifm-font-color-base);
+  --ifm-footer-title-color: var(--ifm-font-color-base);
+  --ifm-toc-border-color: var(--atp-stroke-strong);
+  --ifm-hr-background-color: var(--atp-stroke-strong);
+  --ifm-table-border-color: var(--atp-stroke-strong);
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-head-background: var(--atp-subtle-fill);
+  --ifm-code-background: var(--atp-subtle-fill);
+  --ifm-menu-color-background-active: var(--atp-subtle-fill);
+  --ifm-menu-color-background-hover: var(--atp-subtle-fill);
+  --ifm-menu-link-padding-vertical: 0.4rem;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 95, 184, 0.1);
+}
+
+[data-theme='dark'] {
+  /* accentLight2 for text and fills on dark, with black text on it. */
+  --ifm-color-primary: #60cdff;
+  --ifm-color-primary-dark: #3dc2ff;
+  --ifm-color-primary-darker: #2bbcff;
+  --ifm-color-primary-darkest: #00a8f5;
+  --ifm-color-primary-light: #83d8ff;
+  --ifm-color-primary-lighter: #95deff;
+  --ifm-color-primary-lightest: #c9eeff;
+  --atp-on-accent: #000000;
+
+  --ifm-background-color: #202020;
+  --ifm-background-surface-color: #1c1c1c;
+  --atp-card: rgba(255, 255, 255, 0.0512);
+  --atp-card-hover: rgba(255, 255, 255, 0.0837);
+  --atp-card-solid: #2b2b2b;
+  --atp-stroke: rgba(255, 255, 255, 0.0698);
+  --atp-stroke-strong: rgba(255, 255, 255, 0.0837);
+  --atp-subtle-fill: rgba(255, 255, 255, 0.0605);
+  --atp-text-secondary: rgba(255, 255, 255, 0.786);
+  --atp-shadow: 0 2px 4px rgba(0, 0, 0, 0.26), 0 8px 16px rgba(0, 0, 0, 0.26);
+  --atp-shadow-raised: 0 8px 16px rgba(0, 0, 0, 0.26), 0 32px 64px rgba(0, 0, 0, 0.37);
+  --atp-hero-glow: radial-gradient(60% 80% at 50% 0%, rgba(96, 205, 255, 0.12), transparent 70%);
+
+  --ifm-font-color-base: #ffffff;
+  --ifm-heading-color: #ffffff;
+  --ifm-navbar-background-color: rgba(32, 32, 32, 0.85);
+  --ifm-footer-background-color: #1c1c1c;
+  --docusaurus-highlighted-code-line-bg: rgba(96, 205, 255, 0.12);
+}
+
+/* Navbar: Mica-like, translucent over the page with a hairline under it. */
+.navbar {
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--atp-stroke-strong);
+}
+
+.navbar__title {
+  font-family: var(--atp-font-display);
+  font-weight: 600;
+}
+
+.navbar__link {
+  font-weight: 500;
+}
+
+/* Buttons: Windows' accent and standard buttons. */
+.button {
+  font-weight: 500;
+}
+
+.button--primary {
+  --ifm-button-color: var(--atp-on-accent);
+  color: var(--atp-on-accent);
+}
+
+.button--primary:hover {
+  color: var(--atp-on-accent);
+}
+
+.button--secondary {
+  --ifm-button-background-color: var(--atp-card-solid);
+  --ifm-button-border-color: var(--atp-stroke-strong);
+  --ifm-button-color: var(--ifm-font-color-base);
+  color: var(--ifm-font-color-base);
+}
+
+.button--secondary:hover {
+  --ifm-button-background-color: var(--atp-card-hover);
+  color: var(--ifm-font-color-base);
+}
+
+/* Sidebar: Windows Settings' navigation, a filled row with an accent pill for the current page. */
+.menu__link {
+  position: relative;
+  border-radius: 4px;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
+
+.menu__link--active:not(.menu__link--sublist)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--ifm-color-primary);
+}
+
+.theme-doc-sidebar-container {
+  border-right-color: var(--atp-stroke-strong) !important;
+}
+
+/* Content: cards for tables, code and notes. */
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  letter-spacing: -0.01em;
+}
+
+/* Block, as Infima has it, so a wide table scrolls inside itself instead of widening the page
+   (on a phone that zooms the whole page out). */
+.markdown table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--atp-stroke-strong);
+  border-radius: var(--atp-radius-card);
+  background: var(--atp-card);
+}
+
+.markdown table th,
+.markdown table td {
+  border-width: 0 0 1px 0;
+}
+
+.markdown table tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown table tr {
+  border: 0;
+}
+
+/* A long key or id in a table may break, but only when it can't fit on its own line. */
+.markdown table code {
+  overflow-wrap: break-word;
+}
+
+div[class*='codeBlockContainer'] {
+  border: 1px solid var(--atp-stroke-strong);
+  border-radius: var(--atp-radius-card);
+  box-shadow: none;
+}
+
+.theme-admonition {
+  border: 1px solid var(--atp-stroke-strong);
+  border-left-width: 4px;
+  box-shadow: none;
+}
+
+.pagination-nav__link {
+  border-color: var(--atp-stroke-strong);
+  background: var(--atp-card);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--atp-stroke-strong);
+  background: var(--atp-card-hover);
+}
+
+.footer {
+  border-top: 1px solid var(--atp-stroke-strong);
+}
+
+/* Search box (the local search plugin) as a Windows text box. */
+.navbar__search-input {
+  border: 1px solid var(--atp-stroke-strong);
+  border-bottom-color: var(--atp-text-secondary);
+  border-radius: 4px;
+  background-color: var(--atp-card-solid);
+}
+
+/* The search box is narrow below desktop width; its Ctrl+K hint would cover the placeholder. */
+@media (max-width: 996px) {
+  .navbar [class*='searchHintContainer'] {
+    display: none;
+  }
+}

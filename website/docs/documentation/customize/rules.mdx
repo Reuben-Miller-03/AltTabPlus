@@ -1,0 +1,58 @@
+# Per-app rules
+
+A rule picks some windows and changes how they're listed: hide them, always show them, let Windows have Alt+Tab while they're in front, pin them, group them, or show them under another name, icon or colour.
+
+Add and edit rules on the [Apps & games](../settings/apps-games.mdx#rules-for-apps) settings page (**Add a rule…**). Rules apply at once.
+
+## The rule form
+
+**Name**: anything that tells you what the rule is for, such as "Hide Teams notifications".
+
+**Which windows** (fill in at least one; all you fill in must match; `*` and `?` are wildcards):
+
+| Field | Matches | Example |
+|---|---|---|
+| **Process** | The program's file name. | `chrome.exe`, `*game*.exe` |
+| **Program path** | The program's full path. | `C:\Games\*` |
+| **App ID (Store apps)** | A Store app's AppUserModelID. | `Microsoft.WindowsCalculator_8wekyb3d8bbwe!App` |
+| **Window class** | The window's class name. | `CabinetWClass` |
+| **Title (regular expression)** | The window's title. | `^Picture-in-picture$` |
+
+**What to do** (any number of these):
+
+| Action | Effect |
+|---|---|
+| **Hide from the switcher** | The windows aren't listed. |
+| **Always show** | Listed even when they're tool windows or popups Windows would leave out. |
+| **Let Windows handle Alt+Tab while it's in front** | Alt+Tab goes to Windows while one of these windows is in front. Needs a plain process name. |
+| **Pin to the front** | Always first in the list. |
+| **Group with** | Puts the windows in a named group, for layouts grouped by app (e.g. "Browsers"). Presets and search can also use the group. |
+| **Show as** | A different app name. |
+| **Icon file** | An `.ico`, or an icon from an `.exe` or `.dll`. |
+| **Card colour** | A colour for their cards. |
+| **Fixed place in the list** | 1 = first. |
+
+For each action, the first rule that sets it wins, so put specific rules above general ones.
+
+:::tip
+
+[Diagnostics](../settings/diagnostics.mdx) > **Check every window** offers an **Always show it** rule for a window that's left out.
+
+:::
+
+## In the file
+
+Rules are kept in `rules.json` in the settings folder:
+
+```json
+{
+  "version": 1,
+  "rules": [
+    { "name": "Games keep Alt+Tab", "match": { "process": "*game*.exe" }, "passAltTab": true },
+    { "name": "Terminals together", "match": { "process": "WindowsTerminal.exe" }, "group": "Terminals", "pin": true },
+    { "match": { "title": "^Picture-in-picture$" }, "hide": true }
+  ]
+}
+```
+
+`match` takes `process`, `path`, `aumid`, `class` and `title`; the actions are `hide`, `alwaysShow`, `passAltTab`, `pin`, `group`, `displayName`, `icon`, `accent` and `position`. See [the rules format](../../reference/file-formats/rules-and-profiles.mdx).

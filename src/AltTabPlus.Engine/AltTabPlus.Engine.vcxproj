@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{90eae904-b8f4-478c-8e59-a61e585fc1f8}</ProjectGuid>
+    <RootNamespace>AltTabPlusEngine</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Activator.h" />
+    <ClInclude Include="AppConfig.h" />
+    <ClInclude Include="AppRules.h" />
+    <ClInclude Include="AppShortcuts.h" />
+    <ClInclude Include="Appearance.h" />
+    <ClInclude Include="AudioSessions.h" />
+    <ClInclude Include="Automation.h" />
+    <ClInclude Include="AutomationServer.h" />
+    <ClInclude Include="Backup.h" />
+    <ClInclude Include="CanvasStore.h" />
+    <ClInclude Include="Diagnostics.h" />
+    <ClInclude Include="EngineCore.h" />
+    <ClInclude Include="GalleryClient.h" />
+    <ClInclude Include="HintLabels.h" />
+    <ClInclude Include="History.h" />
+    <ClInclude Include="Http.h" />
+    <ClInclude Include="MediaProbe.h" />
+    <ClInclude Include="OverlayModel.h" />
+    <ClInclude Include="Palette.h" />
+    <ClInclude Include="Pinyin.h" />
+    <ClInclude Include="SearchMemory.h" />
+    <ClInclude Include="StartApps.h" />
+    <ClInclude Include="Startup.h" />
+    <ClInclude Include="SafeMode.h" />
+    <ClInclude Include="SampleData.h" />
+    <ClInclude Include="StateSnapshot.h" />
+    <ClInclude Include="Switcher.h" />
+    <ClInclude Include="SystemEvents.h" />
+    <ClInclude Include="SystemRegistry.h" />
+    <ClInclude Include="Uninstall.h" />
+    <ClInclude Include="Updates.h" />
+    <ClInclude Include="UserFiles.h" />
+    <ClInclude Include="WindowActions.h" />
+    <ClInclude Include="WorkspaceRestore.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Activator.cpp" />
+    <ClCompile Include="AppConfig.cpp" />
+    <ClCompile Include="AppRules.cpp" />
+    <ClCompile Include="AppShortcuts.cpp" />
+    <ClCompile Include="Appearance.cpp" />
+    <ClCompile Include="AudioSessions.cpp" />
+    <ClCompile Include="Automation.cpp" />
+    <ClCompile Include="AutomationServer.cpp" />
+    <ClCompile Include="Backup.cpp" />
+    <ClCompile Include="CanvasStore.cpp" />
+    <ClCompile Include="Diagnostics.cpp" />
+    <ClCompile Include="EngineCore.cpp" />
+    <ClCompile Include="GalleryClient.cpp" />
+    <ClCompile Include="HintLabels.cpp" />
+    <ClCompile Include="History.cpp" />
+    <ClCompile Include="Http.cpp" />
+    <ClCompile Include="MediaProbe.cpp" />
+    <ClCompile Include="OverlayModel.cpp" />
+    <ClCompile Include="Palette.cpp" />
+    <ClCompile Include="Pinyin.cpp" />
+    <ClCompile Include="SafeMode.cpp" />
+    <ClCompile Include="SampleData.cpp" />
+    <ClCompile Include="SearchMemory.cpp" />
+    <ClCompile Include="StartApps.cpp" />
+    <ClCompile Include="Startup.cpp" />
+    <ClCompile Include="Switcher.cpp" />
+    <ClCompile Include="SystemEvents.cpp" />
+    <ClCompile Include="SystemRegistry.cpp" />
+    <ClCompile Include="Uninstall.cpp" />
+    <ClCompile Include="Updates.cpp" />
+    <ClCompile Include="UserFiles.cpp" />
+    <ClCompile Include="WindowActions.cpp" />
+    <ClCompile Include="WorkspaceRestore.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AltTabPlus.Common\AltTabPlus.Common.vcxproj">
+      <Project>{1d408ec4-a7dc-4978-9d2e-18c037b6c13f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.Input\AltTabPlus.Input.vcxproj">
+      <Project>{4cce29e3-884e-4d3b-aa9e-6cd944f74880}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.WindowModel\AltTabPlus.WindowModel.vcxproj">
+      <Project>{a4f79c4f-9a4b-4ebf-9cd9-0ef2f21849df}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.Settings\AltTabPlus.Settings.vcxproj">
+      <Project>{75003b7b-ab46-48e9-b775-8427880aed93}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.Customization\AltTabPlus.Customization.vcxproj">
+      <Project>{ab1df2cf-3d0b-45e9-a702-ba07a5bb36d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.Integrations\AltTabPlus.Integrations.vcxproj">
+      <Project>{df6c92f7-a152-4caa-bed2-a3d53667e7e9}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AltTabPlus.Search\AltTabPlus.Search.vcxproj">
+      <Project>{62d29b82-095e-4e78-ad1b-dde49fc8bd0f}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

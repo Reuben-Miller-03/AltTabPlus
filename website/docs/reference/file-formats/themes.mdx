@@ -1,0 +1,103 @@
+# Themes
+
+A theme sets the switcher's colours, backdrop, shape, fonts, background and motion, for light and dark mode. Yours go in `themes/<name>.json`.
+
+```json title="themes/dusk.json"
+{
+  "version": 1,
+  "name": "dusk",
+  "displayName": "Dusk",
+  "basedOn": "dark",
+  "colors": {
+    "selectedOutline": "system:accent",
+    "matchHighlight": "#F5C451",
+    "cardSelected": "{cardBackground}@140",
+    "badgeText": "auto"
+  },
+  "backdrop": { "type": "acrylic", "tintOpacity": 0.4, "blur": 40 },
+  "shape": { "overlayRadius": 12, "cardRadius": 8 },
+  "typography": { "fontFamily": "Segoe UI Variable", "title": { "size": 14, "weight": 600 } },
+  "motion": { "open": "scale", "durationMs": 120, "easing": "decelerate" }
+}
+```
+
+The built-in ones are `windows-default` (follows Windows' light/dark and accent), `light`, `dark`, `oled-black`, `contrast`, `glass`, `nord`, `solarized-light`.
+
+## Colours
+
+`colors` sets tokens for both modes; `light.colors` and `dark.colors` override them for one mode. `"mode": "light"` or `"dark"` pins the theme to one mode (default `"auto"`, follows Windows).
+
+| Token | Used for |
+|---|---|
+| `overlayBackground`, `overlayBorder` | the switcher's panel |
+| `cardBackground`, `cardHover`, `cardSelected`, `cardPressed`, `cardBorder` | each window's card |
+| `selectedOutline` | ring around the selected card |
+| `textPrimary`, `textSecondary` | window title; app name and other small text |
+| `searchBackground`, `searchText`, `searchPlaceholder` | the search box |
+| `matchHighlight` | the letters that matched the search |
+| `badgeBackground`, `badgeText` | pinned / admin / minimised … badges |
+| `hintBackground`, `hintText` | hint-key labels |
+| `closeButton` | the × on a card |
+| `scrollbar` | the scroll bar's thumb |
+| `shadow` | card shadows (`shape.shadowDepth`) |
+| `focusOutline` | the keyboard focus ring (the search box while you type in it) |
+
+A value is one of:
+
+- `#RRGGBB` or `#RRGGBBAA`
+- `system:accent`, `system:accentLight1`–`3`, `system:accentDark1`–`3`: Windows' accent colours
+- `{token}` or `{token}@NN`: another token, at NN % opacity
+- `auto`: black or white, whichever reads better on the background it's drawn on
+- `transparent`
+
+Text tokens that don't reach WCAG AA contrast against their background are reported (Settings shows the warning for both modes). In Windows high contrast mode the system colours are used instead of the theme's.
+
+`"perAppAccent": true` (the default) tints the selected card with each app's icon colour; set it to `false` for a strictly monochrome theme.
+
+## Backdrop, shape, typography, motion
+
+| Section | Keys |
+|---|---|
+| `backdrop` | `type`: `mica`, `micaAlt`, `acrylic` (Windows' materials), `solid` (the tint), `transparent` (what's behind the switcher through the tint at `tintOpacity`, no blur), `none` (nothing: only the cards, with the desktop behind them), `image` (the tint with the theme's `background` over it); `tint`, `tintOpacity`, `luminosity`; `blur` is the old way to blur an `image` backdrop's picture (Mica and Acrylic use Windows' own blur) |
+| `shape` | `overlayRadius`, `cardRadius`, `thumbnailRadius`, `searchRadius`, `borderThickness`, `focusThickness` (the focus ring, DIPs), `shadowDepth` (0 = none; card shadows in the `shadow` colour, drawn for up to 60 cards), `spacingScale` (0.5–2: multiplies the layout's gaps between cards and margins) |
+| `typography` | `fontFamily`; `title`, `appName`, `search`, `hint`, each with `size` and `weight` (100–900). Windows' text size setting scales them. |
+| `motion` | `open`, `close`: `none`, `fade`, `scale`, `slide`; `durationMs`; `easing`: `linear`, `accelerate`, `decelerate`, `standard`, `spring`; `selection`: `none` (default: the outline jumps), `slide` (one outline glides between cards on a spring), `grow` (the other cards shrink a little), `glow` (a halo in `selectedOutline`); `hover`: `tint` (default: `cardHover`), `lift` (the card rises 3 DIPs), `none`; `animateSelection` (false: the effects jump instead of moving); `springStiffness` (how quickly the `slide` spring settles). Windows' "Animation effects" off turns the movement off, never the effects. The switcher hides at once when it closes, so `close` has no visible effect. |
+| `iconStyle` | `app` (default) or `monochrome`: every app icon in `textSecondary`, keeping its shape. |
+
+Older files with `"backdrop": {"type": "image", "image": "…"}` keep working: the picture becomes the theme's `background` (with `imageFit`, `imageOpacity` and `blur`).
+
+## Backgrounds
+
+`background` puts a picture, an animation, a video or a gradient behind the cards, inside the switcher's panel. It's drawn over the backdrop, so a translucent background lets Mica or Acrylic show through.
+
+```json
+"background": {
+  "kind": "image",
+  "source": "assets/aurora.jpg",
+  "fit": "fill", "alignment": "top",
+  "blur": 12, "tint": "#000000", "tintOpacity": 0.2,
+  "scrim": "auto"
+}
+```
+
+| Key | Values |
+|---|---|
+| `kind` | `none`, `image`, `animatedImage` (GIF, animated WebP), `video` (MP4, WebM), `gradient` |
+| `source` | The file, relative to the theme or layout file (`assets/sunset.jpg`), an absolute path, or `asset:name` in a [package](packages.mdx). Web addresses aren't allowed. Settings' "Choose file…" copies the file into `themes/assets/` (or `layouts/assets/`) for you. |
+| `poster` | For videos: a picture shown before the video starts and whenever it can't play. Without one, the video's first frame is used. |
+| `fit` | `fill` (default: cover the panel, cropping), `fit` (whole picture, bars around it), `tile`, `center` (actual size), `stretch` |
+| `alignment` | Which part stays in view when cropped: `center` (default), `top`, `bottom`, `left`, `right`, `topLeft`, … |
+| `crop` | `{ "x": 0.1, "y": 0, "width": 0.8, "height": 1 }`: the part of the picture to use, as fractions |
+| `scale` | Size multiplier for `tile` and `center`; for radial gradients, the radius |
+| `opacity` | 0–1, the whole background |
+| `blur` | Radius in pixels, for still pictures. Applied once when the theme loads (no cost while the switcher is open); not applied to animations and videos. |
+| `tint`, `tintOpacity` | A colour laid over the background, e.g. black at 0.3 to darken it |
+| `scrim` | `none`, `auto` (darkens or lightens just enough for `textPrimary` to reach WCAG AA contrast), or a colour at `scrimOpacity` |
+| `gradient`, `stops`, `angle` | For `kind: "gradient"`: `linear` (default) or `radial`; two or more colours (`["system:accent", "#101018"]`, or `{ "color": …, "offset": 0.3 }`); the angle in degrees (0 = bottom to top, 90 = left to right, 180 = top to bottom, the default) |
+| `loop`, `playbackRate` | Videos: loop (default true); speed 0.25–4. Backgrounds never have sound. |
+
+**Limits:** files up to 50 MB; pictures up to 64 MB once decoded; videos up to 4096 × 2160; animations up to 300 frames. A file over a limit, in an unknown format (checked by its content, not its name) or missing is reported, and the switcher draws without it.
+
+**When it moves:** animations and videos play only while the switcher is open; the video decoder is released as it closes. With reduced motion (the setting or Windows' "Animation effects" off), battery saver or a remote desktop session they show a still picture instead, as does a video Windows has no codec for. In high contrast mode backgrounds are hidden.
+
+A layout can have its own `background` (same keys), which replaces the theme's while that layout is used.

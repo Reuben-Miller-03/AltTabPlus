@@ -1,0 +1,24 @@
+# Monitors and virtual desktops
+
+## Several monitors
+
+- The switcher opens on the monitor you're working on (where the window in front is, or where the pointer is, depending on the layout's placement).
+- **Only show windows on this monitor** ([Switching](../settings/switching.mdx) page) lists just that monitor's windows. <Keys combo="Ctrl+Shift+M" /> or typing `@2` filters by monitor while it's open.
+- <Keys combo="Shift+←" /> / <Keys combo="→" /> moves the selected window to the previous / next monitor; **Move to monitor N** can be bound to a key.
+- **Layout on tall monitors** ([Appearance](../settings/appearance.mdx) page) uses a different layout on a monitor that's taller than it's wide.
+- A [profile](../customize/profiles.mdx) can use a different layout on one particular monitor.
+
+### One per Monitor
+
+The **One per Monitor** layout shows a switcher on every monitor at once, each with that monitor's windows. The arrow keys go from one monitor's switcher to the next, and dragging a card onto another monitor moves its window there.
+
+<Screenshot src="layouts/per-monitor.png" alt="The One per Monitor layout" />
+
+## Virtual desktops
+
+- By default only the windows of the desktop you're on are listed. Turn on **Show windows from other desktops** to see every desktop's windows; those on other desktops get a badge, and choosing one goes to its desktop.
+- <Keys combo="Ctrl+Shift+D" /> filters to the current desktop; typing `#2` or `#work` filters by number or name.
+- **Order of the list** can group by desktop, and layouts can **Group by** desktop with headings.
+- **Go to desktop N** can be bound to a key; the [command palette](palette.mdx) lists desktops to go to.
+
+Windows has no documented way to move another app's window to a different desktop, so AltTab+ doesn't offer it.

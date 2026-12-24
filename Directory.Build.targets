@@ -1,0 +1,81 @@
+<Project>
+  <!--
+    Imported after each project's own settings, so these values override the
+    per-configuration defaults Visual Studio writes into the .vcxproj files.
+  -->
+
+  <!-- Applies to every C++ project, including the WinUI app. -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard Condition="'$(VisualStudioVersion)' &gt;= '18.0'">stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <!-- "Structure was padded due to alignment specifier": deliberate in anything that holds a
+           cache-line aligned queue (Common/Queues.h), and it depends on the platform. -->
+      <DisableSpecificWarnings>4324;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- src/ holds the engine libraries; include them as "AltTabPlus.Common/Log.h". -->
+      <AdditionalIncludeDirectories>$(AltTabPlusRoot)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- vcpkg builds spdlog as a compiled library using the external fmt package. -->
+      <PreprocessorDefinitions>SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>ATP_VERSION_MAJOR=$(AltTabPlusVersionMajor);ATP_VERSION_MINOR=$(AltTabPlusVersionMinor);ATP_VERSION_PATCH=$(AltTabPlusVersionPatch);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- Engine-side projects: strict warnings. The WinUI app is excluded because its XAML-generated code is not /W4 clean. -->
+  <ItemDefinitionGroup Condition="'$(AltTabPlusIsUI)' != 'true'">
+    <ClCompile>
+      <!-- Always C++20 for engine code, whichever toolset builds it (v145, or v143 on VS 2022). -->
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <!-- Headers included with <...> (Windows SDK, vcpkg libraries) are external: no warnings from them. -->
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <TreatLinkerWarningAsErrors>true</TreatLinkerWarningAsErrors>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- The key updates are checked with (Engine/Updates.h), once the owner has made one. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'AltTabPlus.Engine' and Exists('$(AltTabPlusRoot)packaging\update-key.pub')">
+    <AltTabPlusUpdateKey>$([System.IO.File]::ReadAllText('$(AltTabPlusRoot)packaging\update-key.pub').Trim())</AltTabPlusUpdateKey>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(AltTabPlusUpdateKey)' != ''">
+    <ClCompile>
+      <PreprocessorDefinitions>ATP_UPDATE_KEY="$(AltTabPlusUpdateKey)";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- The icon and version details of the exes we ship (resources/App.rc). -->
+  <PropertyGroup>
+    <AltTabPlusFileDescription Condition="'$(MSBuildProjectName)' == 'AltTabPlus.UI'">AltTab+</AltTabPlusFileDescription>
+    <AltTabPlusFileDescription Condition="'$(MSBuildProjectName)' == 'AltTabPlus.Cli'">AltTab+ command line</AltTabPlusFileDescription>
+    <AltTabPlusFileDescription Condition="'$(MSBuildProjectName)' == 'AltTabPlus.TabHost'">AltTab+ browser extension host</AltTabPlusFileDescription>
+    <AltTabPlusFileDescription Condition="'$(MSBuildProjectName)' == 'AltTabPlus.Setup'">AltTab+ setup</AltTabPlusFileDescription>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(AltTabPlusFileDescription)' != ''">
+    <ResourceCompile Include="$(AltTabPlusRoot)resources\App.rc">
+      <AdditionalIncludeDirectories>$(AltTabPlusRoot)resources;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>ATP_VERSION_MAJOR=$(AltTabPlusVersionMajor);ATP_VERSION_MINOR=$(AltTabPlusVersionMinor);ATP_VERSION_PATCH=$(AltTabPlusVersionPatch);ATP_FILE_DESCRIPTION=\"$(AltTabPlusFileDescription)\";ATP_FILE_NAME=\"$(TargetName)\";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemGroup>
+
+  <Import Project="$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.targets"
+          Condition="'$(VcpkgPropsImported)' == 'true' and Exists('$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.targets')" />
+  <!--
+    The app's precompiled header is over 1 GB (WinUI's projections) and every compiler maps its own
+    copy: one per core runs a many-core PC out of memory (C3859, C1076).
+  -->
+  <ItemDefinitionGroup Condition="'$(AltTabPlusIsUI)' == 'true'">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ProcessorNumber>8</ProcessorNumber>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+</Project>

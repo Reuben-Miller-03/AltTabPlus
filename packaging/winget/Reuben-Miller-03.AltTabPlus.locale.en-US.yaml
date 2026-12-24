@@ -1,0 +1,21 @@
+PackageIdentifier: Reuben-Miller-03.AltTabPlus
+PackageVersion: {{VERSION}}
+PackageLocale: en-US
+Publisher: Reuben-Miller-03
+PublisherUrl: https://github.com/Reuben-Miller-03
+PackageName: AltTabPlus
+PackageUrl: https://github.com/Reuben-Miller-03/AltTabPlus
+License: MIT
+LicenseUrl: https://github.com/Reuben-Miller-03/AltTabPlus/blob/master/LICENSE
+ShortDescription: A fast, customisable replacement for the Windows Alt+Tab switcher.
+Description: |-
+  Press Alt+Tab as usual: AltTabPlus shows your windows faster and lets you search them, act on them,
+  and choose from several layouts and themes or make your own. Every exit path hands Alt+Tab back to Windows.
+Tags:
+  - alt-tab
+  - window-switcher
+  - task-switcher
+  - productivity
+ReleaseNotesUrl: https://github.com/Reuben-Miller-03/AltTabPlus/releases/tag/v{{VERSION}}
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,15 @@
+namespace AltTabPlus_UI
+{
+    // Translated text in XAML, through the same Tr() as code:
+    //     Text="{local:Loc Id='settings.undo', Text='Undo'}"
+    // A markup extension rather than an x:Bind function because x:Bind string literals can't
+    // contain a quote; here \' works. Evaluated once when the XAML loads (a language change
+    // needs a restart anyway). String extraction reads these like Tr("id", L"English").
+    [default_interface]
+    runtimeclass Loc : Microsoft.UI.Xaml.Markup.MarkupExtension
+    {
+        Loc();
+        String Id;
+        String Text;
+    }
+}

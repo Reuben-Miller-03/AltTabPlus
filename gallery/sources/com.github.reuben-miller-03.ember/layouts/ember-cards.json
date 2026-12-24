@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "name": "ember-cards",
+  "basedOn": "grid",
+  "card": {
+    "width": 240,
+    "height": 200,
+    "template": {
+      "accessibleName": "{title}, {appName}",
+      "root": {
+        "type": "stack", "direction": "vertical", "padding": 8, "spacing": 6,
+        "children": [
+          { "type": "thumbnail", "height": "fill", "align": "stretch", "children": [
+              { "type": "hint", "size": 20, "margin": [6, 6, 0, 0] },
+              { "type": "badges", "anchor": "bottomRight", "margin": 6 }
+          ] },
+          { "type": "stack", "align": "stretch", "spacing": 6, "children": [
+              { "type": "icon", "size": 18 },
+              { "type": "text", "text": "{title}", "width": "fill" },
+              { "type": "button", "command": "window.close", "glyph": "E8BB", "tooltip": "Close {title}" }
+          ] },
+          { "type": "text", "text": "{appName}", "role": "appName", "align": "stretch" },
+          { "type": "shape", "height": 3, "align": "stretch", "style": { "background": "cardBorder", "cornerRadius": 2 },
+            "states": { "selected": { "background": "selectedOutline" } } }
+        ]
+      }
+    }
+  }
+}

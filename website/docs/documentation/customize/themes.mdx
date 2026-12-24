@@ -1,0 +1,48 @@
+# Themes
+
+A theme sets the switcher's colours, fonts, corners, backdrop, background and motion. Pick one on the [Appearance](../settings/appearance.mdx) page; **Light or dark** there decides which variant shows (or uses the Windows setting). Every theme has a light and a dark variant, and Windows' high contrast mode always wins.
+
+## Built-in themes
+
+Each picture shows the Grid layout; themes that look different in light and dark show both.
+
+<Gallery>
+<Screenshot src="themes/windows-default-light.png" alt="Windows default, light">**Windows (follows system)** `windows-default`, light</Screenshot>
+<Screenshot src="themes/windows-default-dark.png" alt="Windows default, dark">**Windows (follows system)**, dark</Screenshot>
+<Screenshot src="themes/light-light.png" alt="Light">**Light** `light`</Screenshot>
+<Screenshot src="themes/dark-dark.png" alt="Dark">**Dark** `dark`</Screenshot>
+<Screenshot src="themes/oled-black-dark.png" alt="OLED Black">**OLED Black** `oled-black`</Screenshot>
+<Screenshot src="themes/contrast-dark.png" alt="Bold Contrast, dark">**Bold Contrast** `contrast`, dark</Screenshot>
+<Screenshot src="themes/contrast-light.png" alt="Bold Contrast, light">**Bold Contrast**, light</Screenshot>
+<Screenshot src="themes/glass-dark.png" alt="Glass, dark">**Glass** `glass`, dark</Screenshot>
+<Screenshot src="themes/glass-light.png" alt="Glass, light">**Glass**, light</Screenshot>
+<Screenshot src="themes/nord-dark.png" alt="Nord">**Nord** `nord`</Screenshot>
+<Screenshot src="themes/solarized-light-light.png" alt="Solarized Light">**Solarized Light** `solarized-light`</Screenshot>
+</Gallery>
+
+:::note
+
+Screenshots can't capture Mica and Acrylic, so themes using them show their tint colour instead; on screen they let the desktop show through.
+
+:::
+
+## Make your own
+
+- **In the settings window**: change anything on [Customise this look › Colours](../settings/customise.mdx#colours). Your own copy is saved and used straight away.
+- **By hand**: create `themes/<name>.json` in the settings folder, usually `basedOn` a built-in so it holds only your changes:
+
+  ```json
+  {
+    "version": 1,
+    "name": "dusk",
+    "displayName": "Dusk",
+    "basedOn": "dark",
+    "colors": {
+      "selectedOutline": "system:accent",
+      "matchHighlight": "#F5C451"
+    }
+  }
+  ```
+
+  Then pick it on the Appearance page, or set `"appearance": { "theme": "dusk" }`. [The theme format](../../reference/file-formats/themes.mdx) lists every token, `system:accent` colours, `{token}@NN` opacity, backdrops and backgrounds.
+- **From others**: the [gallery](../settings/more-looks.mdx#the-gallery), or a [package](packages.mdx) someone gave you.

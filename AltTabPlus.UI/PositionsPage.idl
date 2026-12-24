@@ -1,0 +1,10 @@
+namespace AltTabPlus_UI
+{
+    // Your window positions (PositionsPage.xaml): each drawn on a small monitor, with Edit and
+    // Remove, and Add position. UI thread only.
+    [default_interface]
+    runtimeclass PositionsPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        PositionsPage();
+    }
+}

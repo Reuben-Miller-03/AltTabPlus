@@ -1,0 +1,10 @@
+namespace AltTabPlus_UI
+{
+    // The form for one per-app rule (RuleDialog.xaml), opened from RulesPage. Saving checks the
+    // rule the way the app reads rules.json and keeps the dialog open on an error. UI thread only.
+    [default_interface]
+    runtimeclass RuleDialog : Microsoft.UI.Xaml.Controls.ContentDialog
+    {
+        RuleDialog();
+    }
+}

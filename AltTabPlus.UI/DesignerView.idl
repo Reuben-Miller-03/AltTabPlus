@@ -1,0 +1,117 @@
+namespace AltTabPlus_UI
+{
+    // View models for DesignerView, made in C++ and rebuilt after each edit. Immutable.
+
+    // A row of the Layers list: one element of the template, indented by its depth.
+    runtimeclass LayerRow
+    {
+        Int32 Index{ get; }; // into the designer's list of paths
+        String Glyph{ get; };
+        String Title{ get; };  // "Text"
+        String Detail{ get; }; // its id and, for text, what it shows
+        Microsoft.UI.Xaml.Thickness Indent{ get; };
+        Boolean IsHidden{ get; }; // has a "visible" condition
+    }
+
+    // A row of the Quick tab: one part of the card (the icon, the title, the close button…) with
+    // whether it's shown.
+    runtimeclass PartRow
+    {
+        Int32 Index{ get; }; // into the designer's list of parts
+        String Glyph{ get; };
+        String Title{ get; };  // "Close button"
+        String Detail{ get; }; // what it shows, or its id
+        Boolean IsShown{ get; };
+    }
+
+    // Something the Add pane can put in the template: an element type, a field, a component.
+    runtimeclass PaletteItem
+    {
+        Int32 Index{ get; };
+        String Glyph{ get; };
+        String Title{ get; };
+        String Tip{ get; };
+    }
+
+    // One property in the Properties pane. Editor picks the template (InspectorTemplateSelector):
+    // "text", "format", "number", "choice", "toggle", "size", "edges", "colour", "glyph",
+    // "file", "style", "condition".
+    runtimeclass InspectorItem
+    {
+        String Key{ get; };
+        String Editor{ get; };
+        String Title{ get; };
+        String Help{ get; };
+        Boolean IsSet{ get; }; // written in the file (so "Default" puts it back)
+        String ResetName{ get; };
+
+        String Text{ get; };
+        Boolean CanInsertField{ get; }; // a format string: the "insert a field" button
+        String GlyphText{ get; };       // glyph: the icon itself, for the preview
+        Double Number{ get; }; // NaN when not set
+        Double Minimum{ get; };
+        Double Maximum{ get; };
+        Double Step{ get; };
+        Windows.Foundation.Collections.IVector<Object> Choices{ get; }; // shown
+        Int32 SelectedIndex{ get; };
+        Boolean IsOn{ get; };
+
+        // size: the kind (0 default, 1 automatic, 2 fixed, 3 percent, 4 fill) and its number
+        Boolean HasAmount{ get; };
+        // edges
+        Double Left{ get; };
+        Double Top{ get; };
+        Double Right{ get; };
+        Double Bottom{ get; };
+        // colour: the swatch
+        Windows.UI.Color Swatch{ get; };
+        Boolean HasSwatch{ get; };
+        // style (a state): its text colour, background and opacity
+        String Color{ get; };
+        String Background{ get; };
+        Windows.Foundation.Collections.IVector<Object> Tokens{ get; }; // theme colours to pick from
+        // condition: field, test and value; Simple is false for "all"/"any"/"not" (IsCombined)
+        Boolean Simple{ get; };
+        Boolean IsCombined{ get; };
+        Boolean ShowTest{ get; };  // a field is chosen
+        Boolean HasValue{ get; };  // the test takes a value
+        Int32 FieldIndex{ get; };
+        Windows.Foundation.Collections.IVector<Object> Fields{ get; };
+    }
+
+    // A group of properties ("Layout"), open or closed.
+    runtimeclass InspectorGroup
+    {
+        String Title{ get; };
+        Boolean IsExpanded{ get; };
+        Windows.Foundation.Collections.IVector<Object> Items{ get; };
+    }
+
+    runtimeclass InspectorTemplateSelector : Microsoft.UI.Xaml.Controls.DataTemplateSelector
+    {
+        InspectorTemplateSelector();
+        Microsoft.UI.Xaml.DataTemplate Text;
+        Microsoft.UI.Xaml.DataTemplate Number;
+        Microsoft.UI.Xaml.DataTemplate Choice;
+        Microsoft.UI.Xaml.DataTemplate Toggle;
+        Microsoft.UI.Xaml.DataTemplate Size;
+        Microsoft.UI.Xaml.DataTemplate Edges;
+        Microsoft.UI.Xaml.DataTemplate Colour;
+        Microsoft.UI.Xaml.DataTemplate Glyph;
+        Microsoft.UI.Xaml.DataTemplate File;
+        Microsoft.UI.Xaml.DataTemplate Style;
+        Microsoft.UI.Xaml.DataTemplate Condition;
+    }
+
+    // The layout designer, the content of its window:
+    // a command bar; Layers and Add on the left; the card or panel on a zoomable canvas with a
+    // breadcrumb of the selection's parents and the whole switcher under it; the selection's
+    // properties on the right, grouped, with its JSON for anything else. LayoutDesigner creates
+    // it and calls Open. Every edit goes through Customization::TemplateDesigner; geometry comes
+    // from the C++ solver; the canvas is drawn in code. UI thread only.
+    [default_interface]
+    runtimeclass DesignerView : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        DesignerView();
+    }
+}

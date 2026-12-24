@@ -1,0 +1,45 @@
+# Command-line tool
+
+`AltTabPlus.Cli.exe` sits next to `AltTabPlus_UI.exe` and drives a running AltTab+ from a terminal or a script. It uses the [automation API](scripting/index.mdx), so first turn on **Scripts and plugins** on the [System › Advanced](../documentation/settings/system.mdx#advanced) page.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `AltTabPlus.Cli windows` | Lists the switcher's windows, most recent first. |
+| `AltTabPlus.Cli commands` | Lists every command id with its name, plugin actions included. |
+| `AltTabPlus.Cli run <command>` | Runs any command, as if you pressed its shortcut. |
+| `AltTabPlus.Cli activate <text>` | Switches to the first window whose title or app contains the text. |
+| `AltTabPlus.Cli activate <handle>` | Switches to a window by the handle `windows` printed. |
+| `AltTabPlus.Cli watch` | Prints foreground and switcher events until <Keys combo="Ctrl+C" />. |
+| `AltTabPlus.Cli call <method> [params]` | Sends any request of the [protocol](scripting/the-protocol.mdx#methods-api-version-1), with params as JSON. |
+
+Add `--json` to print the raw responses.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | Done. |
+| 1 | AltTab+ refused; the reason is printed. |
+| 2 | Bad usage. |
+| 3 | AltTab+ isn't running, or automation is off. |
+
+## Examples
+
+```powershell
+# Switch to the mail window, or say so if there is none
+.\AltTabPlus.Cli.exe activate mail
+if ($LASTEXITCODE -eq 1) { "No mail window open" }
+
+# Open the switcher in sticky mode from a script or a Stream Deck button
+.\AltTabPlus.Cli.exe run switcher.openSticky
+
+# Every window as objects
+.\AltTabPlus.Cli.exe windows --json | ConvertFrom-Json
+
+# Say hello as a plugin
+.\AltTabPlus.Cli.exe call hello '{\"plugin\":\"me\"}'
+```
+
+Command ids are in the [command reference](commands/index.mdx). For longer-lived scripts that react to events or add their own actions, talk to the pipe directly: see [Automation API and plugins](scripting/index.mdx).

@@ -1,0 +1,91 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/AltTabPlus.TestBed/">
+    <Project Path="AltTabPlus.TestBed/AltTabPlus.TestBed.vcxproj" Id="29fbc6de-db3a-4f2a-b271-d3b00fff8ef8">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Input/AltTabPlus.Input.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.WindowModel/AltTabPlus.WindowModel.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Settings/AltTabPlus.Settings.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Customization/AltTabPlus.Customization.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Engine/AltTabPlus.Engine.vcxproj" />
+    </Project>
+  </Folder>
+  <Folder Name="/AltTabPlus.Cli/">
+    <Project Path="AltTabPlus.Cli/AltTabPlus.Cli.vcxproj" Id="3c8e5b2a-7d41-4f0e-9a6b-1e2f5c8d9a70">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+    </Project>
+  </Folder>
+  <Folder Name="/AltTabPlus.Setup/">
+    <Project Path="AltTabPlus.Setup/AltTabPlus.Setup.vcxproj" Id="b5d0f7c1-52a8-4c3e-8f6d-90e4a7b31c2e">
+    </Project>
+  </Folder>
+  <Folder Name="/AltTabPlus.TabHost/">
+    <Project Path="AltTabPlus.TabHost/AltTabPlus.TabHost.vcxproj" Id="07af4bc0-9f4b-4684-97e0-4da9ac0258cb">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Integrations/AltTabPlus.Integrations.vcxproj" />
+    </Project>
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" Id="1d408ec4-a7dc-4978-9d2e-18c037b6c13f">
+    </Project>
+    <Project Path="src/AltTabPlus.Input/AltTabPlus.Input.vcxproj" Id="4cce29e3-884e-4d3b-aa9e-6cd944f74880">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+    </Project>
+    <Project Path="src/AltTabPlus.WindowModel/AltTabPlus.WindowModel.vcxproj" Id="a4f79c4f-9a4b-4ebf-9cd9-0ef2f21849df">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+    </Project>
+    <Project Path="src/AltTabPlus.Settings/AltTabPlus.Settings.vcxproj" Id="75003b7b-ab46-48e9-b775-8427880aed93">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+    </Project>
+    <Project Path="src/AltTabPlus.Customization/AltTabPlus.Customization.vcxproj" Id="ab1df2cf-3d0b-45e9-a702-ba07a5bb36d2">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Input/AltTabPlus.Input.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Settings/AltTabPlus.Settings.vcxproj" />
+    </Project>
+    <Project Path="src/AltTabPlus.Search/AltTabPlus.Search.vcxproj" Id="62d29b82-095e-4e78-ad1b-dde49fc8bd0f">
+    </Project>
+    <Project Path="src/AltTabPlus.Thumbnails/AltTabPlus.Thumbnails.vcxproj" Id="7f329736-dca9-4aaf-b4f5-12a2099a0960">
+    </Project>
+    <Project Path="src/AltTabPlus.Integrations/AltTabPlus.Integrations.vcxproj" Id="df6c92f7-a152-4caa-bed2-a3d53667e7e9">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.WindowModel/AltTabPlus.WindowModel.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Settings/AltTabPlus.Settings.vcxproj" />
+    </Project>
+    <Project Path="src/AltTabPlus.Engine/AltTabPlus.Engine.vcxproj" Id="90eae904-b8f4-478c-8e59-a61e585fc1f8">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Input/AltTabPlus.Input.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.WindowModel/AltTabPlus.WindowModel.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Settings/AltTabPlus.Settings.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Customization/AltTabPlus.Customization.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Search/AltTabPlus.Search.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Integrations/AltTabPlus.Integrations.vcxproj" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TabFixture/TabFixture.vcxproj" Id="d9491569-43a9-486b-8341-299fda493365">
+    </Project>
+    <Project Path="tests/AltTabPlus.Tests/AltTabPlus.Tests.vcxproj" Id="60c188c0-2e5f-4d11-a24c-6458cd70a3ce">
+      <BuildDependency Project="src/AltTabPlus.Common/AltTabPlus.Common.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Input/AltTabPlus.Input.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.WindowModel/AltTabPlus.WindowModel.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Settings/AltTabPlus.Settings.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Customization/AltTabPlus.Customization.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Engine/AltTabPlus.Engine.vcxproj" />
+      <BuildDependency Project="tests/TabFixture/TabFixture.vcxproj" />
+      <BuildDependency Project="AltTabPlus.Cli/AltTabPlus.Cli.vcxproj" />
+      <BuildDependency Project="AltTabPlus.TabHost/AltTabPlus.TabHost.vcxproj" />
+    </Project>
+  </Folder>
+  <Folder Name="/AltTabPlus.UI/">
+    <Project Path="AltTabPlus.UI/AltTabPlus.UI.vcxproj" Id="1a93a101-93ea-4815-aeec-efde618c1eef">
+      <BuildDependency Project="src/AltTabPlus.Engine/AltTabPlus.Engine.vcxproj" />
+      <BuildDependency Project="src/AltTabPlus.Thumbnails/AltTabPlus.Thumbnails.vcxproj" />
+      <BuildDependency Project="AltTabPlus.Cli/AltTabPlus.Cli.vcxproj" />
+      <BuildDependency Project="AltTabPlus.TabHost/AltTabPlus.TabHost.vcxproj" />
+    </Project>
+  </Folder>
+</Solution>

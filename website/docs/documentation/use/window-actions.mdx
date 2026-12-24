@@ -1,0 +1,75 @@
+# Acting on windows
+
+You don't have to switch to a window to do something with it. Select it in the switcher and press a shortcut, or right-click its card.
+
+## Shortcuts
+
+| Keys | Action |
+|---|---|
+| <Keys combo="Ctrl+W" /> or <Keys combo="Delete" /> | Close the window (or the tab). |
+| <Keys combo="Ctrl+Q" /> | Close every window of the app. |
+| <Keys combo="Ctrl+M" /> | Minimise. |
+| <Keys combo="Ctrl+X" /> | Maximise, or restore. |
+| <Keys combo="Ctrl+Shift+←" /> <Keys combo="→" /> <Keys combo="↑" /> <Keys combo="↓" /> | Put it on the left, right, top or bottom half of its monitor. |
+| <Keys combo="Ctrl+1" /> <Keys combo="2" /> <Keys combo="3" /> | Put it on the left, middle or right third. |
+| <Keys combo="Ctrl+4" /> <Keys combo="5" /> | Put it on the left or right two thirds. |
+| <Keys combo="Ctrl+Shift+C" /> | Centre it. |
+| <Keys combo="Ctrl+Shift+Z" /> | Put it back where it was before you moved it. |
+| <Keys combo="Shift+←" /> / <Keys combo="→" /> | Move it to the previous / next monitor. |
+| <Keys combo="Ctrl+T" /> | Keep it on top of other windows (it gets a badge). |
+| <Keys combo="Ctrl+U" /> | Mute its app, or let it be heard again. |
+| <Keys combo="Ctrl+Shift+Space" /> | [Peek](index.mdx#peek): show it full size, where it is. |
+| <Keys combo="Ctrl+P" /> | Pin it to the front of the list. |
+| <Keys combo="Ctrl+C" /> | Copy its title. |
+| <Keys combo="Ctrl+N" /> | Start another copy of the app. |
+| <Keys combo="Ctrl+O" /> | Show the app's program in File Explorer. |
+| <Keys combo="Ctrl+Shift+Delete" /> | End the process (asks first). For hung apps. |
+
+More actions have no shortcut until you give them one: quarters of the screen, minimise every other window, close the app's other windows, go to desktop *N*, move to monitor *N*. See the [command reference](../../reference/commands/index.mdx).
+
+:::note
+
+Windows doesn't let one app move another app's windows to a different virtual desktop, so AltTab+ doesn't offer that.
+
+:::
+
+## Several windows at once
+
+Pick windows with <Keys combo="Ctrl+Space" /> or <Keys combo="Ctrl" />+click (<Keys combo="Ctrl+A" /> picks all of them, or none). Picked windows have an outline and, in most layouts, a tick.
+
+- **Close, minimise, maximise, centre, restore position and move to a monitor** then apply to all of them.
+- <Keys combo="Ctrl+E" /> arranges them side by side on the first one's monitor.
+- <Keys combo="Enter" /> brings them all forward, with the selected one in front.
+
+Halves, thirds and positions of your own still move only the selected window. A card's own buttons act on that card, unless it's picked.
+
+## Window sets
+
+Windows that belong together (an editor, a terminal and a browser) can come forward together. Pick them and press <Keys combo="Ctrl+G" />. From then on, switching to one of them brings the others up right behind it. Press <Keys combo="Ctrl+G" /> on one of them to undo the set. Sets last until AltTab+ closes; to reopen apps after a restart use a [workspace](presets-workspaces.mdx).
+
+## Positions of your own
+
+Add them under [Profiles](../settings/profiles.mdx#window-positions) > **Your window positions** with **Add position**: give it a name, then drag over the small monitor or type the left edge, top edge, width and height in percent of the monitor (without the taskbar).
+
+```
+Reading = 20 0 60 100
+Chat = 75 0 25 100
+```
+
+Each one is in the right-click menu's **Position** list and in the [command palette](palette.mdx), and can be given a shortcut on the Shortcuts page (its command is `window.place:Reading`).
+
+## The right-click menu
+
+Right-click a card for every action, with its shortcut:
+
+- **Switch to**
+- **Close window**, **Close app**, **Minimise window**, **Maximise or restore**
+- **Position** ▸ the halves; the quarters; the thirds; your own positions; **Centre**, **Restore position**; **Move to previous monitor**, **Move to next monitor**
+- **Always on top**, **Mute or unmute**, **Pin or unpin**, **Only this app**
+- **Copy title**, **New window**, **Open file location**
+- **Select or deselect**, **Arrange side by side**, **Make or undo a window set**
+- **Minimise others**, **Close other windows of the app**
+- **End process**
+- In a canvas layout: **Auto-arrange canvas**
+
+Apps, desktops and closed windows in the list have no menu: choosing them is their only action.

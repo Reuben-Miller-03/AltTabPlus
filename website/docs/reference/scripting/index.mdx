@@ -1,0 +1,17 @@
+---
+title: Scripting
+---
+
+# Scripts and plugins
+
+AltTab+ can be driven by your own scripts and extended by plugins: small programs that run on their own and talk to AltTab+ over a local pipe. A plugin can't run inside AltTab+ itself, so a crashing plugin can never take the keyboard hook down with it, and there's no scripting language inside the app.
+
+Turn it on with **Scripts and plugins** on the [System › Advanced](../../documentation/settings/system.mdx#advanced) page (`"automation.enabled": true` in `settings.json`). It's off by default and always off in safe mode. Only programs running as you, on this PC, can open the pipe.
+
+## Three ways in
+
+<Cards>
+<Card href="/reference/cli" title="The command-line tool">`AltTabPlus.Cli.exe`: list windows, switch, run commands, from a terminal or a script.</Card>
+<Card href="/reference/scripting/the-protocol" title="The protocol">The pipe, its JSON requests, responses and events, for programs of your own.</Card>
+<Card href="/reference/scripting/plugins" title="Plugins">Add actions of your own to the command palette and your shortcuts.</Card>
+</Cards>

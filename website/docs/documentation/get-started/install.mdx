@@ -1,0 +1,75 @@
+# Install
+
+There are two versions of the same app. Pick one:
+
+| | Installer | Portable zip |
+|---|---|---|
+| Works over [administrator windows](#administrator-windows) | Always | When you restart it as administrator |
+| Updates | By itself, while you're away | You unzip the new version |
+| Where it lives | `C:\Program Files\AltTabPlus`, with a Start menu entry | Any folder, or a USB drive |
+| Needs administrator rights | Once, to install | No |
+
+Both need Windows 11 (Windows 10 21H2 or later should work) and about 70 MB of disk space. Everything else they need is included.
+
+There are files for two kinds of processor. **x64** is right for most PCs (Intel and AMD). Take **arm64** for a PC with an Arm processor, such as a Snapdragon laptop: Settings > System > About says "ARM-based processor" under **System type**.
+
+:::note
+The arm64 files are new and haven't been tried on a real Arm PC yet. If something is wrong, try the x64 ones: Windows 11 on Arm runs those as well.
+:::
+
+## Install it
+
+1. Download `AltTabPlus-<version>-setup-x64.exe` (or `-setup-arm64.exe`) from the [Download](/download) page (it links to the project's GitHub releases).
+2. Run it, allow it to make changes, and choose **Install**. Leave **Start when I sign in to Windows** ticked to have it there every time.
+3. The [welcome steps](first-run.mdx) appear the first time.
+
+AltTab+ now lives in the notification area (see [The tray icon](tray.mdx)). Press <Keys combo="Alt+Tab" /> to try it.
+
+The installed app runs as administrator, so it works whatever is in front. Windows asks for permission when you install and not again: a scheduled task starts the app with its rights. Apps, links and folders you open from AltTab+ still start with your normal rights.
+
+For scripts, `--quiet` installs without questions; add `--no-startup` to leave out starting at sign-in and `--no-launch` to not start it afterwards.
+
+## Use the portable zip
+
+1. Download `AltTabPlus-<version>-portable-x64.zip` (or `-portable-arm64.zip`) from the same page.
+2. Unzip it into a folder of your own, for example `C:\Tools\AltTabPlus`. Keep the folder: the app runs from it.
+3. Run `AltTabPlus_UI.exe`.
+
+To start it every time you sign in, tick the box in the welcome steps, or turn on **Start with Windows** on the [System](../settings/system.mdx) settings page.
+
+## What's in the folder
+
+| File or folder | What it is |
+|---|---|
+| `AltTabPlus_UI.exe` | The app. Only one copy runs at a time. |
+| `AltTabPlus.Cli.exe` | The [command-line tool](../../reference/cli.mdx) for scripts. |
+| `AltTabPlus.TabHost.exe` | The helper the [browser extension](../use/tabs.mdx#browsers-with-the-alttab-extension) talks to. |
+| `browser-extension\` | The browser extension for Edge, Chrome, Brave, Vivaldi and Firefox. |
+| Everything else | The Windows App SDK runtime and the app's resources. |
+
+## Where your settings go
+
+Settings, themes, layouts and keymaps are kept in `%LOCALAPPDATA%\AltTabPlus`. You can move them to a synced folder such as OneDrive on the [System](../settings/system.mdx#backup-and-restore) page. [Files and folders](../../reference/files.mdx) lists everything AltTab+ writes.
+
+### Fully portable
+
+Put an empty file called `portable` (no extension) next to `AltTabPlus_UI.exe`. AltTab+ then keeps its settings, logs and crash dumps in a `data` folder beside the exe and writes nothing to your user profile, so you can carry it on a USB drive.
+
+## Updating
+
+Once a week AltTab+ asks GitHub whether a newer version is out.
+
+- **Installed:** it downloads the new version, checks that it's genuine (it's signed with the project's own key) and installs it once nobody has used the PC for five minutes. The tray menu shows **Install update** if you'd rather do it now.
+- **Portable:** the tray menu shows **Update available**, which opens the release page. Quit AltTab+, unzip the new version over the old folder and start it again.
+
+Your settings are kept either way. **Check for updates** and **Install updates automatically** on the [System](../settings/system.mdx) page turn this off. **Check now** is in the same card.
+
+## Administrator windows
+
+While a window running as administrator is in front, Windows doesn't let a program without those rights see the keyboard, so Alt+Tab there opens Windows' own switcher. The installed version always has the rights. The portable version says so the first time it happens; choose **Restart as administrator** in the tray menu or on the System page.
+
+Neither can appear over the permission prompt itself or the lock screen: Windows keeps those to itself. If your account has no administrator rights, the installed version runs without them, like the portable one.
+
+## Uninstall
+
+**Settings > Apps > Installed apps** in Windows, then AltTab+. It asks whether to remove your settings too. For the portable version, quit it and delete the folder.

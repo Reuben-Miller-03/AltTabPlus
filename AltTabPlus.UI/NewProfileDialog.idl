@@ -1,0 +1,11 @@
+namespace AltTabPlus_UI
+{
+    // Asks for the name of a new profile made from the current settings (NewProfileDialog.xaml),
+    // opened from ProfilesPage. Create stays disabled until a name is typed. UI thread only.
+    [default_interface]
+    runtimeclass NewProfileDialog : Microsoft.UI.Xaml.Controls.ContentDialog
+    {
+        NewProfileDialog();
+        String ProfileName{ get; };
+    }
+}

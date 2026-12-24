@@ -1,0 +1,46 @@
+# Troubleshooting
+
+## Get Windows' Alt+Tab back
+
+- Right-click the tray icon > **Pause (use Windows' Alt+Tab)**. Choose it again to resume.
+- Or quit AltTab+. Whenever it stops, crashes included, Windows' own Alt+Tab is back immediately: the keyboard hook is removed on every exit path.
+
+## A window is missing
+
+[Diagnostics](../documentation/settings/diagnostics.mdx) > **Check every window** lists every window on screen with the reason it is or isn't in the switcher. Common reasons:
+
+- It's on another virtual desktop: turn on **Show windows from other desktops** on the [Switching](../documentation/settings/switching.mdx) page.
+- **Only windows on the switcher's monitor** is on, or a filter chip is active.
+- One of your [rules](../documentation/customize/rules.mdx) hides it.
+- It's a tool window or popup Windows also leaves out: **Always show it** adds a rule.
+
+## Alt+Tab opens Windows' switcher
+
+That happens on purpose when:
+
+- the app in front is in **Apps that keep Windows' Alt+Tab** (Remote Desktop, by default) or matches a rule that lets Windows handle Alt+Tab;
+- an exclusive full-screen game is in front and **Leave fullscreen games alone** is on;
+- AltTab+ is paused;
+- a window running **as administrator** is in front: Windows doesn't let a normal app see the keyboard then. The installed version isn't affected; in the portable one, choose **Restart as administrator** in the tray menu.
+
+## Safe mode
+
+If AltTab+ crashes three times within ten minutes, it starts in **safe mode**: the built-in look and no extras (no previews, rules, profiles, mouse triggers or plugins). The tray menu says so and offers **Restart normally**. `AltTabPlus_UI.exe --safe-mode` starts it that way on purpose.
+
+If it keeps crashing, the crash dumps in `%LOCALAPPDATA%\AltTabPlus\crashes` help find out why: attach one to a bug report.
+
+## A settings file has a mistake
+
+A broken file never stops the switcher. Bad values are ignored (the default is used) and the settings window lists what's wrong. A file that can't be read at all is kept as `<name>.invalid.json`, and the last good version is used.
+
+## Reporting a problem
+
+1. On the [System › Advanced](../documentation/settings/system.mdx#advanced) page, raise **Log detail**, then make the problem happen again.
+2. On the [Diagnostics](../documentation/settings/diagnostics.mdx) page, **Export diagnostics…** saves a zip with the log, your settings and the diagnostics. Window titles are replaced by codes unless you tick **Include window titles**.
+3. Attach the zip to a [new issue](https://github.com/Reuben-Miller-03/AltTabPlus/issues/new) on GitHub.
+
+Nothing is ever sent automatically.
+
+## More answers
+
+The [FAQ](faq.mdx) covers administrator windows, games, Remote Desktop, CPU use, privacy, tabs and keyboard layouts.
